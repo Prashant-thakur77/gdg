@@ -66,6 +66,8 @@ CREATE TABLE if not exist sophomore_interviews (
   -- Motivation
   why_join_gdg            TEXT NOT NULL,
   why_take_you            TEXT,                      -- required in the form, nullable for legacy rows
+  additional_info         TEXT,                      -- optional "anything else that boosts your chances"
+  -- DEPRECATED (2026-07-30): replaced by additional_info, retained for old rows
   expectations            TEXT,
 
   -- Availability & History
@@ -157,3 +159,11 @@ CREATE POLICY "Allow own read on sophomore_interviews"
 -- ─────────────────────────────────────────────
 DROP POLICY IF EXISTS "Allow authenticated insert on members" ON members;
 DROP POLICY IF EXISTS "Allow authenticated update on members" ON members;
+
+-- ─────────────────────────────────────────────
+-- MIGRATION 4: step-3 rework
+-- (2026-07-30 — prior_experience / achievements / expectations replaced
+-- by a single optional additional_info question; old columns retained)
+-- ─────────────────────────────────────────────
+ALTER TABLE sophomore_interviews
+  ADD COLUMN IF NOT EXISTS additional_info TEXT;

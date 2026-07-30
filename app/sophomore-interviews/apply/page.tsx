@@ -68,13 +68,10 @@ export default function SophomoreInterviewApplyPage() {
     other_technical_domain: "",
     non_technical_domains: [] as string[],
     other_non_technical_domain: "",
-    skills: "",
     resume_url: "",
-    prior_experience: "",
-    achievements: "",
     why_join_gdg: "",
     why_take_you: "",
-    expectations: "",
+    additional_info: "",
     available_year_round: true,
     part_of_other_clubs: false,
     other_clubs_details: "",
@@ -270,13 +267,10 @@ export default function SophomoreInterviewApplyPage() {
           linkedin_url: formData.linkedin_url,
           technical_domains: finalTechDomains,
           non_technical_domain: nonTechDomainString,
-          skills: formData.skills,
           resume_url: formData.resume_url,
-          prior_experience: formData.prior_experience,
-          achievements: formData.achievements,
           why_join_gdg: formData.why_join_gdg,
           why_take_you: formData.why_take_you,
-          expectations: formData.expectations,
+          additional_info: formData.additional_info,
           available_year_round: formData.available_year_round,
           part_of_other_clubs: formData.part_of_other_clubs,
           other_clubs_details: formData.other_clubs_details,
@@ -296,19 +290,16 @@ export default function SophomoreInterviewApplyPage() {
           LinkedIn: formData.linkedin_url,
           "Technical Domains": finalTechDomains.join(", "),
           "Non-Technical Domains": nonTechDomainString,
-          Skills: formData.skills,
           "Resume URL": formData.resume_url,
-          "Prior Experience": formData.prior_experience,
-          Achievements: formData.achievements,
           "Why Join GDG": formData.why_join_gdg,
           "Why Should We Take You": formData.why_take_you,
-          Expectations: formData.expectations,
+          "Anything Else": formData.additional_info,
           "Available Year Round": formData.available_year_round ? "Yes" : "No",
           "Part of Other Clubs": formData.part_of_other_clubs ? "Yes" : "No",
           "Other Clubs Details": formData.other_clubs_details,
         };
 
-        await fetch("https://script.google.com/macros/s/AKfycbzCVLla7R1jxLBm83RZGt-nKBnRDIA1G-nLJv2OoenQjkoM20XB4ct_6zXnKReYgPt8UA/exec", {
+        await fetch("https://script.google.com/macros/s/AKfycbysZeWQmHBEcpI81NlCAAqw7100Eq3H_JBVd7vK8meOcN0uExUseF5uO9FeFxgGfo1O-g/exec", {
           method: "POST",
           mode: "no-cors",
           headers: {
@@ -545,23 +536,16 @@ export default function SophomoreInterviewApplyPage() {
                     )}
                   </div>
 
-                  <div className="space-y-3">
-                    <Label className="text-sm md:text-base">List your Top Skills / Tools</Label>
-                    <Textarea 
-                      placeholder="e.g. React, Node.js, Figma, Python, Video Editing..."
-                      value={formData.skills} onChange={(e) => setFormData({...formData, skills: e.target.value})}
-                    />
-                  </div>
-
                   <div className="space-y-3 p-4 md:p-5 bg-[#34A853]/5 border border-[#34A853]/20 rounded-2xl">
                     <Label className="text-sm md:text-base font-semibold text-foreground">Google Drive Resume Link <span className="text-red-500">*</span></Label>
                     <p className="text-xs text-muted-foreground">Please ensure link access is set to "Anyone with the link".</p>
-                    <Input 
+                    <Input
                       placeholder="https://drive.google.com/file/d/..."
                       value={formData.resume_url} onChange={(e) => setFormData({...formData, resume_url: e.target.value})}
                       className="bg-background h-10 md:h-12"
                     />
                   </div>
+
 
                 </div>
               </div>
@@ -572,22 +556,6 @@ export default function SophomoreInterviewApplyPage() {
                 <h2 className="text-xl md:text-2xl font-bold mb-6">Experience & Motivation</h2>
                 <div className="space-y-6">
                   
-                  <div className="space-y-3">
-                    <Label className="text-sm md:text-base">Prior Experience / Projects</Label>
-                    <Textarea 
-                      placeholder="Tell us about any projects you've built or prior experience you have..."
-                      value={formData.prior_experience} onChange={(e) => setFormData({...formData, prior_experience: e.target.value})}
-                    />
-                  </div>
-
-                  <div className="space-y-3">
-                    <Label className="text-sm md:text-base">Achievements</Label>
-                    <Textarea
-                      placeholder="Hackathon wins, open-source contributions, competitions, certifications, published work..."
-                      value={formData.achievements} onChange={(e) => setFormData({...formData, achievements: e.target.value})}
-                    />
-                  </div>
-
                   <div className="space-y-3">
                     <Label className="text-sm md:text-base">Why do you want to join GDG? <span className="text-red-500">*</span></Label>
                     <Textarea
@@ -605,10 +573,10 @@ export default function SophomoreInterviewApplyPage() {
                   </div>
 
                   <div className="space-y-3">
-                    <Label className="text-sm md:text-base">What do you expect from GDG?</Label>
+                    <Label className="text-sm md:text-base">Anything else that boosts your chances of selection?</Label>
                     <Textarea
-                      placeholder="Workshops, mentorship, projects, community..."
-                      value={formData.expectations} onChange={(e) => setFormData({...formData, expectations: e.target.value})}
+                      placeholder="Achievements, projects, hackathons, links — anything you'd like us to know..."
+                      value={formData.additional_info} onChange={(e) => setFormData({...formData, additional_info: e.target.value})}
                     />
                   </div>
 
