@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 // Heavy animation library removed – using plain CSS transitions instead
 import { toast } from "react-hot-toast";
-import { Loader2, ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { Loader2, ArrowRight, ArrowLeft, CheckCircle2, LogOut } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
@@ -52,12 +53,17 @@ export default function SophomoreInterviewApplyPage() {
   const [step, setStep] = useState(1);
   const [hasApplied, setHasApplied] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [signingIn, setSigningIn] = useState(false);
   
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     roll_no: "",
     contact_no: "",
+    github_url: "",
+    linkedin_url: "",
     technical_domains: [] as string[],
     other_technical_domain: "",
     non_technical_domains: [] as string[],
@@ -65,11 +71,11 @@ export default function SophomoreInterviewApplyPage() {
     skills: "",
     resume_url: "",
     prior_experience: "",
+    achievements: "",
     why_join_gdg: "",
+    why_take_you: "",
     expectations: "",
     available_year_round: true,
-    attended_gdg_events: false,
-    attended_events_list: "",
     part_of_other_clubs: false,
     other_clubs_details: "",
     confirmed_accurate: false,
@@ -93,9 +99,73 @@ export default function SophomoreInterviewApplyPage() {
           if (parsed.step) setStep(parsed.step);
         } catch(e) {}
       }
+      // Surface auth errors passed back from the OAuth callback
+      const params = new URLSearchParams(window.location.search);
+      const authError = params.get("auth_error");
+      if (authError === "domain") {
+        toast.error("Please sign in with your college Google account (@nith.ac.in)");
+      } else if (authError === "failed") {
+        toast.error("Sign-in failed. Please try again.");
+      }
+      if (authError) {
+        window.history.replaceState({}, "", window.location.pathname);
+      }
     }
     setMounted(true);
   }, []);
+
+  // Auth session + duplicate-application check
+  useEffect(() => {
+    let cancelled = false;
+
+    const handleUser = async (u: User | null) => {
+      if (cancelled) return;
+      setUser(u);
+      if (u?.email) {
+        setFormData(prev => ({ ...prev, email: u.email! }));
+        const { data } = await supabase
+          .from("sophomore_interviews")
+          .select("id")
+          .eq("user_id", u.id)
+          .maybeSingle();
+        if (!cancelled && data) setHasApplied(true);
+      }
+      if (!cancelled) setAuthLoading(false);
+    };
+
+    supabase.auth.getUser().then(({ data }) => handleUser(data.user));
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      handleUser(session?.user ?? null);
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSignIn = async () => {
+    setSigningIn(true);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?next=/sophomore-interviews/apply`,
+        queryParams: { hd: "nith.ac.in", prompt: "select_account" },
+      },
+    });
+    if (error) {
+      toast.error("Could not start sign-in. Please try again.");
+      setSigningIn(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    setFormData(prev => ({ ...prev, email: "" }));
+    setHasApplied(false);
+  };
 
   // Save to local storage on change
   useEffect(() => {
@@ -152,6 +222,10 @@ export default function SophomoreInterviewApplyPage() {
       toast.error("Please tell us why you want to join");
       return;
     }
+    if (step === 3 && !formData.why_take_you) {
+      toast.error("Please tell us why we should take you");
+      return;
+    }
     
     setStep(s => Math.min(s + 1, 4));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -187,20 +261,23 @@ export default function SophomoreInterviewApplyPage() {
       const { error } = await supabase
         .from("sophomore_interviews")
         .insert([{
+          user_id: user?.id,
           name: formData.name,
-          email: formData.email,
+          email: user?.email ?? formData.email,
           roll_no: formData.roll_no,
           contact_no: formData.contact_no,
+          github_url: formData.github_url,
+          linkedin_url: formData.linkedin_url,
           technical_domains: finalTechDomains,
           non_technical_domain: nonTechDomainString,
           skills: formData.skills,
           resume_url: formData.resume_url,
           prior_experience: formData.prior_experience,
+          achievements: formData.achievements,
           why_join_gdg: formData.why_join_gdg,
+          why_take_you: formData.why_take_you,
           expectations: formData.expectations,
           available_year_round: formData.available_year_round,
-          attended_gdg_events: formData.attended_gdg_events,
-          attended_events_list: formData.attended_events_list,
           part_of_other_clubs: formData.part_of_other_clubs,
           other_clubs_details: formData.other_clubs_details,
           confirmed_accurate: formData.confirmed_accurate,
@@ -215,16 +292,18 @@ export default function SophomoreInterviewApplyPage() {
           Email: formData.email,
           "Roll Number": formData.roll_no,
           "Contact Number": formData.contact_no,
+          GitHub: formData.github_url,
+          LinkedIn: formData.linkedin_url,
           "Technical Domains": finalTechDomains.join(", "),
           "Non-Technical Domains": nonTechDomainString,
           Skills: formData.skills,
           "Resume URL": formData.resume_url,
           "Prior Experience": formData.prior_experience,
+          Achievements: formData.achievements,
           "Why Join GDG": formData.why_join_gdg,
+          "Why Should We Take You": formData.why_take_you,
           Expectations: formData.expectations,
           "Available Year Round": formData.available_year_round ? "Yes" : "No",
-          "Attended GDG Events": formData.attended_gdg_events ? "Yes" : "No",
-          "Attended Events List": formData.attended_events_list,
           "Part of Other Clubs": formData.part_of_other_clubs ? "Yes" : "No",
           "Other Clubs Details": formData.other_clubs_details,
         };
@@ -246,7 +325,14 @@ export default function SophomoreInterviewApplyPage() {
       if (typeof window !== "undefined") localStorage.removeItem("sophomore_form_draft");
       toast.success("Application submitted successfully!");
     } catch (err: any) {
-      toast.error(err.message || "Failed to submit application");
+      // 23505 = unique_violation → this account already has an application
+      if (err?.code === "23505") {
+        setHasApplied(true);
+        if (typeof window !== "undefined") localStorage.removeItem("sophomore_form_draft");
+        toast.error("You have already submitted an application with this account.");
+      } else {
+        toast.error(err.message || "Failed to submit application");
+      }
     } finally {
       setSubmitting(false);
     }
@@ -255,6 +341,48 @@ export default function SophomoreInterviewApplyPage() {
   // Do not render anything until mounted to prevent hydration errors
   if (!mounted) {
     return <div className="min-h-screen bg-background"></div>;
+  }
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background p-4 relative overflow-hidden">
+        <BackgroundDecorativeCircles />
+        <div className="bg-card p-8 md:p-10 rounded-3xl border shadow-xl max-w-lg w-full text-center relative z-10 mx-auto">
+          <h1 className="text-2xl md:text-3xl font-bold mb-3">Sophomore Application</h1>
+          <p className="text-muted-foreground mb-2 text-sm md:text-base">
+            Sign in with your college Google account to apply.
+          </p>
+          <p className="text-xs text-muted-foreground mb-8">
+            Only <span className="font-medium">@nith.ac.in</span> accounts are accepted.
+          </p>
+          <Button
+            onClick={handleSignIn}
+            disabled={signingIn}
+            className="w-full rounded-xl bg-[#4285F4] hover:bg-[#3367D6] text-white dark:bg-[#4285F4] dark:text-white dark:hover:bg-[#3367D6] h-12 text-sm md:text-base font-medium shadow-md gap-3"
+          >
+            {signingIn ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : (
+              <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#fff" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/>
+                <path fill="#fff" opacity=".8" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/>
+                <path fill="#fff" opacity=".6" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/>
+                <path fill="#fff" opacity=".9" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+            )}
+            Continue with Google
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   if (hasApplied) {
@@ -293,6 +421,12 @@ export default function SophomoreInterviewApplyPage() {
         <div className="text-center mb-10">
           <h1 className="text-3xl md:text-5xl font-bold mb-4">Sophomore Application</h1>
           <p className="text-muted-foreground text-sm md:text-base">Join the next generation of GDG leaders and developers.</p>
+          <div className="flex items-center justify-center gap-2 mt-4 text-xs md:text-sm text-muted-foreground">
+            <span>Signed in as <span className="font-medium text-foreground">{user.email}</span></span>
+            <button onClick={handleSignOut} className="inline-flex items-center gap-1 text-[#EA4335] hover:underline">
+              <LogOut className="w-3.5 h-3.5" /> Sign out
+            </button>
+          </div>
         </div>
 
         {/* Progress Bar */}
@@ -324,7 +458,8 @@ export default function SophomoreInterviewApplyPage() {
                     </div>
                     <div className="space-y-2">
                       <Label>Email <span className="text-red-500">*</span></Label>
-                      <Input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="e.g. 25XXXXXX@nith.ac.in" />
+                      <Input type="email" value={formData.email} readOnly disabled className="opacity-70 cursor-not-allowed" />
+                      <p className="text-xs text-muted-foreground">Verified via Google sign-in</p>
                     </div>
                     <div className="space-y-2">
                       <Label>Roll Number <span className="text-red-500">*</span></Label>
@@ -333,6 +468,14 @@ export default function SophomoreInterviewApplyPage() {
                     <div className="space-y-2">
                       <Label>Contact Number <span className="text-red-500">*</span></Label>
                       <Input value={formData.contact_no} onChange={(e) => setFormData({...formData, contact_no: e.target.value})} placeholder="e.g. 9876543210" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>GitHub Profile</Label>
+                      <Input value={formData.github_url} onChange={(e) => setFormData({...formData, github_url: e.target.value})} placeholder="https://github.com/username" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>LinkedIn Profile</Label>
+                      <Input value={formData.linkedin_url} onChange={(e) => setFormData({...formData, linkedin_url: e.target.value})} placeholder="https://linkedin.com/in/username" />
                     </div>
                   </div>
                 </div>
@@ -438,24 +581,27 @@ export default function SophomoreInterviewApplyPage() {
                   </div>
 
                   <div className="space-y-3">
+                    <Label className="text-sm md:text-base">Achievements</Label>
+                    <Textarea
+                      placeholder="Hackathon wins, open-source contributions, competitions, certifications, published work..."
+                      value={formData.achievements} onChange={(e) => setFormData({...formData, achievements: e.target.value})}
+                    />
+                  </div>
+
+                  <div className="space-y-3">
                     <Label className="text-sm md:text-base">Why do you want to join GDG? <span className="text-red-500">*</span></Label>
-                    <Textarea 
+                    <Textarea
                       placeholder="Your motivation and what you hope to achieve with us..."
                       value={formData.why_join_gdg} onChange={(e) => setFormData({...formData, why_join_gdg: e.target.value})}
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 p-4 md:p-5 bg-muted/30 rounded-2xl border">
-                    <div className="flex items-center justify-between col-span-1 md:col-span-2">
-                      <Label className="text-sm md:text-base">Have you attended any GDG events before?</Label>
-                      <input type="checkbox" className="w-5 h-5 accent-[#EA4335]" checked={formData.attended_gdg_events} onChange={(e) => setFormData({...formData, attended_gdg_events: e.target.checked})} />
-                    </div>
-                    {formData.attended_gdg_events && (
-                      <div className="col-span-1 md:col-span-2 space-y-2 mt-2 md:mt-0">
-                        <Label className="text-sm md:text-base">Event Details</Label>
-                        <Input placeholder="Which events did you attend?" value={formData.attended_events_list} onChange={(e) => setFormData({...formData, attended_events_list: e.target.value})} />
-                      </div>
-                    )}
+                  <div className="space-y-3">
+                    <Label className="text-sm md:text-base">Why should we take you? <span className="text-red-500">*</span></Label>
+                    <Textarea
+                      placeholder="What makes you a strong fit — the skills, mindset or work you'd bring to the team..."
+                      value={formData.why_take_you} onChange={(e) => setFormData({...formData, why_take_you: e.target.value})}
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 p-4 md:p-5 bg-muted/30 rounded-2xl border">

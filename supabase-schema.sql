@@ -49,12 +49,15 @@ CREATE POLICY "Allow public read on members"
 CREATE TABLE if not exist sophomore_interviews (
   id                      UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   submitted_at            TIMESTAMPTZ DEFAULT now() NOT NULL,
+  user_id                 UUID REFERENCES auth.users(id) UNIQUE,  -- one application per Google account
 
   -- Personal Info
   email                   TEXT NOT NULL,
   name                    TEXT NOT NULL,
   roll_no                 TEXT NOT NULL,
   contact_no              TEXT NOT NULL,
+  github_url              TEXT,                      -- optional profile link
+  linkedin_url            TEXT,                      -- optional profile link
 
   -- Domain Preferences
   technical_domains       TEXT[] NOT NULL,          -- multi-select → array
@@ -64,15 +67,18 @@ CREATE TABLE if not exist sophomore_interviews (
   skills                  TEXT,                      -- free-text list of skills/tools
   technical_proficiency   INTEGER CHECK (technical_proficiency BETWEEN 1 AND 10),
   prior_experience        TEXT,                      -- projects / experience description
+  achievements            TEXT,                      -- hackathon wins, OSS, competitions
   hackathon_participation BOOLEAN DEFAULT false,
   hackathon_details       TEXT,                      -- event names & role/achievement
 
   -- Motivation
   why_join_gdg            TEXT NOT NULL,
+  why_take_you            TEXT,                      -- required in the form, nullable for legacy rows
   expectations            TEXT,
 
   -- Availability & History
   available_year_round    BOOLEAN DEFAULT true,
+  -- DEPRECATED: no longer collected by the form, retained for existing submissions
   attended_gdg_events     BOOLEAN DEFAULT false,
   attended_events_list    TEXT,                      -- which events attended
   part_of_other_clubs     BOOLEAN DEFAULT false,
@@ -90,14 +96,63 @@ CREATE TABLE if not exist sophomore_interviews (
 -- Enable RLS
 ALTER TABLE sophomore_interviews ENABLE ROW LEVEL SECURITY;
 
--- Allow inserts for anyone (anon and authenticated)
-CREATE POLICY "Allow public insert on sophomore_interviews"
+-- Applicants must be signed in with a college Google account,
+-- may only insert a row for themselves, and only with their verified email
+CREATE POLICY "Allow own insert on sophomore_interviews"
   ON sophomore_interviews FOR INSERT
-  TO public
-  WITH CHECK (true);
+  TO authenticated
+  WITH CHECK (
+    auth.uid() = user_id
+    AND lower(email) = lower(auth.jwt() ->> 'email')
+    AND lower(auth.jwt() ->> 'email') LIKE '%@nith.ac.in'
+  );
 
--- Restrict reads to authenticated users only (admin/team leads)
-CREATE POLICY "Allow authenticated read on sophomore_interviews"
+-- Applicants can only read their own application (used for the
+-- "already applied" check). Admin review happens via the Supabase
+-- dashboard, which uses the service role and bypasses RLS.
+CREATE POLICY "Allow own read on sophomore_interviews"
   ON sophomore_interviews FOR SELECT
   TO authenticated
-  USING (true);
+  USING (auth.uid() = user_id);
+
+-- ─────────────────────────────────────────────
+-- MIGRATION: run this on an existing project
+-- (2026-07-30 — GitHub/LinkedIn, achievements, why_take_you)
+-- Safe to re-run; existing rows get NULL for the new columns.
+-- ─────────────────────────────────────────────
+ALTER TABLE sophomore_interviews
+  ADD COLUMN IF NOT EXISTS github_url   TEXT,
+  ADD COLUMN IF NOT EXISTS linkedin_url TEXT,
+  ADD COLUMN IF NOT EXISTS achievements TEXT,
+  ADD COLUMN IF NOT EXISTS why_take_you TEXT;
+
+-- ─────────────────────────────────────────────
+-- MIGRATION 2: Google sign-in
+-- (2026-07-30 — user_id, one-application-per-account, tightened RLS)
+-- Run in the SQL Editor BEFORE deploying the Google sign-in build.
+-- ─────────────────────────────────────────────
+ALTER TABLE sophomore_interviews
+  ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id);
+
+-- One application per Google account (existing rows have NULL user_id,
+-- which the unique index ignores)
+CREATE UNIQUE INDEX IF NOT EXISTS sophomore_interviews_user_id_key
+  ON sophomore_interviews (user_id);
+
+-- Replace the open policies with per-user ones
+DROP POLICY IF EXISTS "Allow public insert on sophomore_interviews" ON sophomore_interviews;
+DROP POLICY IF EXISTS "Allow authenticated read on sophomore_interviews" ON sophomore_interviews;
+
+CREATE POLICY "Allow own insert on sophomore_interviews"
+  ON sophomore_interviews FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    auth.uid() = user_id
+    AND lower(email) = lower(auth.jwt() ->> 'email')
+    AND lower(auth.jwt() ->> 'email') LIKE '%@nith.ac.in'
+  );
+
+CREATE POLICY "Allow own read on sophomore_interviews"
+  ON sophomore_interviews FOR SELECT
+  TO authenticated
+  USING (auth.uid() = user_id);
