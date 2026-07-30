@@ -23,18 +23,10 @@ CREATE TABLE if not exist members (
 -- Enable RLS
 ALTER TABLE members ENABLE ROW LEVEL SECURITY;
 
--- Allow authenticated insert
-CREATE POLICY "Allow authenticated insert on members"
-  ON members FOR INSERT
-  TO authenticated
-  WITH CHECK (auth.uid() = user_id);
-
--- Allow authenticated update
-CREATE POLICY "Allow authenticated update on members"
-  ON members FOR UPDATE
-  TO authenticated
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
+-- NOTE (2026-07-30): the insert/update policies that used to be here were
+-- dropped (see MIGRATION 3). With Google sign-in live, they would have let
+-- any signed-in applicant write to this table. The table is read-only from
+-- the client; membership will be rebuilt from auth.users if needed later.
 
 -- Allow public read on members
 CREATE POLICY "Allow public read on members"
@@ -156,3 +148,12 @@ CREATE POLICY "Allow own read on sophomore_interviews"
   ON sophomore_interviews FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
+
+-- ─────────────────────────────────────────────
+-- MIGRATION 3: lock down members table
+-- (2026-07-30 — Google sign-in made these policies reachable by any
+-- signed-in applicant; the site has no membership feature, so client
+-- writes are removed entirely. Public read stays for a future count.)
+-- ─────────────────────────────────────────────
+DROP POLICY IF EXISTS "Allow authenticated insert on members" ON members;
+DROP POLICY IF EXISTS "Allow authenticated update on members" ON members;
