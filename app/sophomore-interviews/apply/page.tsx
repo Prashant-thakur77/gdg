@@ -604,6 +604,14 @@ export default function SophomoreInterviewApplyPage() {
                     />
                   </div>
 
+                  <div className="space-y-3">
+                    <Label className="text-sm md:text-base">What do you expect from GDG?</Label>
+                    <Textarea
+                      placeholder="Workshops, mentorship, projects, community..."
+                      value={formData.expectations} onChange={(e) => setFormData({...formData, expectations: e.target.value})}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 p-4 md:p-5 bg-muted/30 rounded-2xl border">
                     <div className="flex items-center justify-between col-span-1 md:col-span-2">
                       <Label className="text-sm md:text-base">Are you part of other clubs/societies?</Label>
