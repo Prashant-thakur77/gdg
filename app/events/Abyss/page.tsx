@@ -208,7 +208,7 @@ const SuitIcon = ({ suit }: { suit: Suit }) => {
   }
 };
 
-// Time unit component for countdown
+// Time unit componentcountdown
 const TimeUnit = ({ value, label, isSeconds = false }: { value: number; label: string; isSeconds?: boolean }) => (
   <div className="flex flex-col items-center">
     <motion.div
