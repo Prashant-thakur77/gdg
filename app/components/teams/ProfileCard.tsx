@@ -156,10 +156,10 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
             <img
               src={image}
               alt={name}
-              className="absolute inset-0 w-full h-full object-cover blur-xl scale-125 opacity-25 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover blur-lg scale-110 pointer-events-none"
             />
           )}
-          <div className="absolute inset-0 bg-neutral-950/85 backdrop-blur-md pointer-events-none" />
+          <div className="absolute inset-0 bg-black/60 pointer-events-none" />
 
           {/* Top Row: Colored Dot + Flip Button */}
           <div className="relative z-10 flex items-center justify-between w-full">

@@ -85,15 +85,19 @@ const GlitchText: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
+const CATEGORIES = [
+  { id: "Leadership", label: "Leadership", icon: "⭐" },
+  { id: "Events", label: "Events", icon: "📅" },
+  { id: "Tech", label: "Tech", icon: "💻" },
+  { id: "PR & Outreach", label: "PR & Outreach", icon: "📣" },
+  { id: "Finance", label: "Finance", icon: "💰" },
+  { id: "Partnerships", label: "Partnerships", icon: "🤝" }
+];
+
 const TeamSelector: React.FC = () => {
-  const glitch = useGlitch({
-    timing: {
-      duration: 3950,
-    },
-    shake: false,
-  });
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [activeCategory, setActiveCategory] = useState("Leadership");
 
   // Fetch team data from JSON file
   useEffect(() => {
@@ -121,6 +125,16 @@ const TeamSelector: React.FC = () => {
       (yearOrder[b.year as keyof typeof yearOrder] || 5)
   );
 
+  const filteredMembers = sortedTeamMembers.filter(member => {
+    if (member.category === activeCategory) return true;
+    
+    // Fallback: If JSON categories are mostly empty, map 'Leadership' to leads/executives for now so the page isn't empty
+    if (activeCategory === "Leadership" && (!member.category || member.category === "") && (member.position?.toLowerCase().includes("lead") || member.position?.toLowerCase().includes("executive"))) {
+      return true;
+    }
+    return false;
+  });
+
   return (
     <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -128,10 +142,31 @@ const TeamSelector: React.FC = () => {
           <span className="text-neutral-900 dark:text-white">Meet Our</span>{" "}
           <GlitchText text="Team" />
         </h1>
+          
         <p className="text-center text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto mb-12 text-base sm:text-lg">
           "No wind moves a ship without someone reading the water.
           Meet the ones who keep this chapter on course."
         </p>
+        {/* Filters */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+          {CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  isActive
+                    ? "bg-[#4285F4] text-white shadow-[0_0_15px_rgba(66,133,244,0.4)] border border-[#4285F4]"
+                    : "bg-white dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600"
+                }`}
+              >
+                <span>{cat.icon}</span>
+                <span>{cat.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Team Members Display */}
         <div className="flex justify-center">
@@ -141,7 +176,7 @@ const TeamSelector: React.FC = () => {
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 w-full justify-items-center">
-              {sortedTeamMembers.map((member, index) => (
+              {filteredMembers.map((member, index) => (
                 <div key={index} className="flex justify-center w-full">
                   <ProfileCard
                     image={member.image}
@@ -163,10 +198,15 @@ const TeamSelector: React.FC = () => {
         </div>
 
         {/* No Results Message */}
-        {!isLoading && sortedTeamMembers.length === 0 && (
-          <p className="text-center text-neutral-500 dark:text-neutral-400 text-lg mt-6">
-            No team members found.
-          </p>
+        {!isLoading && filteredMembers.length === 0 && (
+          <div className="text-center mt-12">
+            <p className="text-neutral-500 dark:text-neutral-400 text-lg">
+              No team members found for this category.
+            </p>
+            <p className="text-neutral-400 dark:text-neutral-500 text-sm mt-2">
+              (Update public/assets/team-data.json with correct categories)
+            </p>
+          </div>
         )}
       </div>
     </div>
