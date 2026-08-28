@@ -1,48 +1,86 @@
 import type { EventData } from "../types/events";
 
+export interface UpcomingEvent extends EventData {
+  category: string;
+  buttonText?: string;
+}
+
+export const upcomingEvents: UpcomingEvent[] = [
+  {
+    id: "Genesis 2k26",
+    year: "2026",
+    title: "Genesis 2k26",
+    category: "Orientation",
+    date: "26th August, 2026",
+    image: "/images/events/genesis.png",
+    description: "Join us for Genesis 2k26- GDG Flagship Orientation for Freshers.",
+    details: "Genesis is the flagship conference of GDG NIT Hamirpur.",
+    registerUrl: "https://gdg.community.dev",
+    buttonText: "Get Notified",
+  },
+];
+
 export const events: (EventData & { id?: string })[] = [
   // 2026 Events
+  {
+    id: "vibe-coding-2026",
+    year: "2026",
+    title: "Vibe Check- Vibe Coding",
+    category: "EVENT",
+    description: "Interactive live coding, pair programming, and vibe coding session.",
+    date: "18th Apr, 2026",
+    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Experience vibe coding with modern AI-assisted workflows and pair programming with fellow developers.",
+  },
+  {
+    id: "iwd-2026",
+    year: "2026",
+    title: "IWD- Break the Pattern",
+    category: "EVENT",
+    description: "International Women's Day celebration & tech talks empowering diversity in tech.",
+    date: "28th Mar, 2026",
+    image: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Celebrating women in tech with inspiring keynotes, panel discussions, and interactive workshops.",
+  },
+  {
+    id: "hackfest-2026",
+    year: "2026",
+    title: "HackFest 2.0 with TurgonAI",
+    category: "HACKATHON",
+    description: "48-hour hackathon building cutting-edge AI solutions.",
+    date: "Feb 21-22, 2026",
+    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Build innovative AI projects in a 48-hour intense hackathon with mentorship and cash prizes.",
+  },
   {
     id: "ai-ml-2026",
     year: "2026",
     title: "AI & Machine Learning Conference 2026",
+    category: "CONFERENCE",
     description: "Exploring the future of artificial intelligence",
     date: "February 20-21, 2026",
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Dive deep into the latest AI advancements, from GPT models to computer vision. Network with AI researchers and practitioners. Hands-on workshops on neural networks and deep learning frameworks.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Dive deep into the latest AI advancements, from GPT models to computer vision.",
   },
   {
-    "id": "cloud-summit-2026",
-    "year": "2026",
-    "title": "Global Cloud Computing Summit 2026",
-    "description": "Scalable architecture and serverless solutions",
-    "date": "March 15-16, 2026",
-    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    "details": "Explore the latest in cloud infrastructure, microservices, and DevOps practices. Learn how to build resilient, scalable applications using AWS, Azure, and Google Cloud."
+    id: "cloud-summit-2026",
+    year: "2026",
+    title: "Global Cloud Computing Summit 2026",
+    category: "CONFERENCE",
+    description: "Scalable architecture and serverless solutions",
+    date: "March 15-16, 2026",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Explore the latest in cloud infrastructure, microservices, and DevOps practices.",
   },
   {
     id: "web3-summit-2026",
     year: "2026",
     title: "Web3 Developer Summit",
+    category: "EVENT",
     description: "Building the decentralized web",
     date: "March 10-12, 2026",
-    image:
-      "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Learn about blockchain development, smart contracts, and DeFi. Connect with Web3 pioneers and discover opportunities in the decentralized ecosystem. Workshops on Solidity, Rust, and dApp development.",
-  },
-  {
-    id: "devops-cloud-2026",
-    year: "2026",
-    title: "DevOps & Cloud Native Conference",
-    description: "Modern infrastructure and deployment strategies",
-    date: "April 15-16, 2026",
-    image:
-      "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Master Kubernetes, Docker, and CI/CD pipelines. Learn about GitOps, observability, and security best practices. Real-world case studies from leading tech companies.",
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Learn about blockchain development, smart contracts, and DeFi.",
   },
 
   // 2025 Events
@@ -50,34 +88,31 @@ export const events: (EventData & { id?: string })[] = [
     id: "mobile-dev-2025",
     year: "2025",
     title: "Mobile Dev Summit 2025",
+    category: "CONFERENCE",
     description: "Cross-platform mobile development",
     date: "June 5-7, 2025",
-    image:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Explore Flutter, React Native, and Swift. Build amazing mobile experiences with the latest tools and frameworks. Sessions on app optimization, monetization, and user retention strategies.",
+    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Explore Flutter, React Native, and Swift.",
   },
   {
     id: "cybersecurity-2025",
     year: "2025",
     title: "Cybersecurity Tech Talk",
+    category: "WORKSHOP",
     description: "Protecting the digital world",
     date: "August 18-19, 2025",
-    image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Learn about threat detection, penetration testing, and security architecture. Industry experts share insights on zero-trust security and compliance. Hands-on labs for ethical hacking.",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Learn about threat detection, penetration testing, and security architecture.",
   },
   {
     id: "data-science-2025",
     year: "2025",
     title: "Data Science Workshop",
+    category: "WORKSHOP",
     description: "Analytics and insights for decision making",
     date: "September 22-23, 2025",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Master data visualization, statistical analysis, and predictive modeling. Work with Python, R, and modern data tools. Real-world projects using big data and machine learning.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Master data visualization, statistical analysis, and predictive modeling.",
   },
 
   // 2024 Events
@@ -85,63 +120,62 @@ export const events: (EventData & { id?: string })[] = [
     id: "tech-innovation-2024",
     year: "2024",
     title: "Tech Innovation Summit",
+    category: "CONFERENCE",
     description: "Annual gathering of tech leaders and innovators",
     date: "March 15-16, 2024",
-    image:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Join us for two days of inspiring talks, workshops, and networking opportunities. Learn about the latest trends in AI, blockchain, and sustainable technology. Featured speakers include industry leaders from top tech companies worldwide.",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    details: "Join us for two days of inspiring talks, workshops, and networking opportunities.",
   },
   {
+    id: "cloud-2024",
     year: "2024",
     title: "Cloud Computing Conference",
+    category: "CONFERENCE",
     description: "Scaling applications in the cloud era",
     date: "May 20-21, 2024",
-    image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Explore AWS, Azure, and Google Cloud platforms. Learn about serverless architecture, microservices, and container orchestration. Network with cloud architects and DevOps engineers.",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Explore AWS, Azure, and Google Cloud platforms.",
   },
   {
+    id: "fullstack-2024",
     year: "2024",
     title: "Full Stack Developer Bootcamp",
+    category: "WORKSHOP",
     description: "Modern web development practices",
     date: "October 10-12, 2024",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Build complete web applications with React, Node.js, and databases. Learn about authentication, API design, and deployment. Hands-on coding sessions with experienced mentors.",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Build complete web applications with React, Node.js, and databases.",
   },
 
   // 2023 Events
   {
+    id: "open-source-2023",
     year: "2023",
     title: "Open Source Contribution Fest",
+    category: "EVENT",
     description: "Contributing to open source projects",
     date: "April 8-9, 2023",
-    image:
-      "https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Get started with open source contributions. Learn Git, GitHub workflows, and collaboration best practices. Connect with maintainers and contribute to real projects.",
+    image: "https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Get started with open source contributions.",
   },
   {
+    id: "uiux-2023",
     year: "2023",
     title: "UI/UX Design Workshop",
+    category: "WORKSHOP",
     description: "Creating beautiful and functional interfaces",
     date: "July 14-15, 2023",
-    image:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Master Figma, design systems, and user research. Learn about accessibility, responsive design, and prototyping. Portfolio review sessions with industry designers.",
+    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Master Figma, design systems, and user research.",
   },
   {
+    id: "gamedev-2023",
     year: "2023",
     title: "Game Development Meetup",
+    category: "EVENT",
     description: "Building immersive gaming experiences",
     date: "November 25-26, 2023",
-    image:
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
-    details:
-      "Explore Unity, Unreal Engine, and game design principles. Create 2D and 3D games with expert guidance. Showcase your projects and get feedback from game developers.",
+    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Explore Unity, Unreal Engine, and game design principles.",
   },
 ];

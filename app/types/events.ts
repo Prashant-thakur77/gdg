@@ -14,10 +14,15 @@ export interface Event {
 }
 
 export interface EventData {
+  id?: string;
   year: string;
   title: string;
   description: string;
   date: string;
   image: string;
   details: string;
+  category?: string;
+  status?: "upcoming" | "happening" | "past";
+  registerUrl?: string;
 }
+
