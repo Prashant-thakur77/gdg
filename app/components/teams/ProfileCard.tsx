@@ -64,7 +64,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
 
   const linkedinUrl = formatUrl(linkedin);
   const instagramUrl = formatUrl(instagram);
-  const xUrl = formatUrl(x || github);
+  const githubUrl = formatUrl(github);
 
   const toggleFlip = (e?: React.MouseEvent) => {
     if (e) {
@@ -199,6 +199,28 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
 
             {/* Social Media Tiles */}
             <div className="flex items-center justify-center gap-2.5 w-full">
+              {/* GitHub */}
+              {githubUrl ? (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-neutral-900 border border-white/20 hover:border-white/50 hover:scale-110 shadow-md shadow-black/50 transition-all cursor-pointer"
+                  title="GitHub"
+                >
+                  <FaGithub className="w-4 h-4" />
+                </a>
+              ) : (
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-neutral-900 border border-white/20 shadow-md shadow-black/50 opacity-90 cursor-default"
+                  title="GitHub"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <FaGithub className="w-4 h-4" />
+                </div>
+              )}
+
               {/* LinkedIn */}
               {linkedinUrl ? (
                 <a
@@ -240,28 +262,6 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                   onClick={(e) => e.stopPropagation()}
                 >
                   <FaInstagram className="w-4 h-4" />
-                </div>
-              )}
-
-              {/* X / Twitter / GitHub */}
-              {xUrl ? (
-                <a
-                  href={xUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-black border border-white/20 hover:border-white/50 hover:scale-110 shadow-md shadow-black/50 transition-all cursor-pointer"
-                  title="X / Social"
-                >
-                  {x ? <FaXTwitter className="w-4 h-4" /> : <FaGithub className="w-4 h-4" />}
-                </a>
-              ) : (
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-black border border-white/20 shadow-md shadow-black/50 opacity-90 cursor-default"
-                  title="X (Twitter)"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <FaXTwitter className="w-4 h-4" />
                 </div>
               )}
             </div>

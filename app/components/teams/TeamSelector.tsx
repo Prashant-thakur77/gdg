@@ -141,9 +141,9 @@ const TeamSelector: React.FC = () => {
   });
 
   return (
-    <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-48 sm:pt-56 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl sm:text-6xl font-extrabold text-center mb-4 tracking-tight">
+        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold text-center mb-8 tracking-tight">
           <span className="text-neutral-900 dark:text-white">Meet Our</span>{" "}
           <GlitchText text="Team" />
         </h1>
