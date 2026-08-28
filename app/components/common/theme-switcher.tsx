@@ -54,11 +54,15 @@ export const ThemeSwitcher = ({ onChange, className }: ThemeSwitcherProps) => {
     <div className={cn("relative", className)}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon_sm" className="rounded-full">
+          <Button
+            variant="outline"
+            size="icon_sm"
+            className="rounded-full flex items-center justify-center p-0 size-8 aspect-square"
+          >
             {CurrentTheme ? (
-              <CurrentTheme.Icon className="size-4 absolute inset-0 m-auto" />
+              <CurrentTheme.Icon className="size-4 shrink-0" />
             ) : (
-              <Monitor className="size-4" />
+              <Monitor className="size-4 shrink-0" />
             )}
             <span className="sr-only">Open theme switcher</span>
           </Button>
