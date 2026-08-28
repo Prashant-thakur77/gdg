@@ -2,6 +2,7 @@
 
 import type React from "react";
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowRightLeft, RotateCcw } from "lucide-react";
 import { FaLinkedinIn, FaInstagram, FaXTwitter, FaGithub } from "react-icons/fa6";
 
@@ -79,11 +80,13 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
       style={{ perspective: "1000px" }}
       onClick={() => setIsFlipped((prev) => !prev)}
     >
-      <div
-        className="relative w-full h-full rounded-2xl transition-transform duration-500 shadow-md hover:shadow-xl"
+      <motion.div
+        className="relative w-full h-full rounded-2xl shadow-md hover:shadow-xl"
+        initial={false}
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
         style={{
           transformStyle: "preserve-3d",
-          transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
         }}
       >
         {/* ================= FRONT SIDE ================= */}
@@ -276,7 +279,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

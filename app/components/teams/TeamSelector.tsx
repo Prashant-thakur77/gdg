@@ -2,7 +2,7 @@
 
 import type React from "react";
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useGlitch } from "react-powerglitch";
 import ProfileCard from "./ProfileCard";
 
@@ -87,7 +87,7 @@ const GlitchText: React.FC<{ text: string }> = ({ text }) => {
 
 const CATEGORIES = [
   { id: "Leadership", label: "Leadership", icon: "⭐" },
-  { id: "Events", label: "Events", icon: "📅" },
+  { id: "Executive Members", label: "Executive Members", icon: "👥" },
   { id: "Tech", label: "Tech", icon: "💻" },
   { id: "PR & Outreach", label: "PR & Outreach", icon: "📣" },
   { id: "Finance", label: "Finance", icon: "💰" },
@@ -128,10 +128,17 @@ const TeamSelector: React.FC = () => {
   const filteredMembers = sortedTeamMembers.filter(member => {
     if (member.category === activeCategory) return true;
     
-    // Fallback: If JSON categories are mostly empty, map 'Leadership' to leads/executives for now so the page isn't empty
-    if (activeCategory === "Leadership" && (!member.category || member.category === "") && (member.position?.toLowerCase().includes("lead") || member.position?.toLowerCase().includes("executive"))) {
-      return true;
+    // Fallback logic for when JSON categories are empty:
+    if (!member.category || member.category === "") {
+      const pos = member.position?.toLowerCase() || "";
+      if (activeCategory === "Leadership") {
+        if (pos.includes("lead") && !pos.includes("executive")) return true;
+      }
+      if (activeCategory === "Executive Members") {
+        if (pos.includes("executive")) return true;
+      }
     }
+    
     return false;
   });
 
@@ -155,7 +162,7 @@ const TeamSelector: React.FC = () => {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
                   isActive
                     ? "bg-[#4285F4] text-white shadow-[0_0_15px_rgba(66,133,244,0.4)] border border-[#4285F4]"
                     : "bg-white dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600"
@@ -169,31 +176,41 @@ const TeamSelector: React.FC = () => {
         </div>
 
         {/* Team Members Display */}
-        <div className="flex justify-center">
+        <div className="flex justify-center min-h-[400px]">
           {isLoading ? (
             <p className="text-center text-neutral-500 dark:text-neutral-400 text-lg">
               Loading team members...
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 w-full justify-items-center">
-              {filteredMembers.map((member, index) => (
-                <div key={index} className="flex justify-center w-full">
-                  <ProfileCard
-                    image={member.image}
-                    name={member.name}
-                    position={member.position}
-                    category={member.category}
-                    year={member.year}
-                    description={member.description}
-                    github={member.github}
-                    linkedin={member.linkedin}
-                    instagram={member.instagram}
-                    x={member.x || member.twitter}
-                    index={index}
-                  />
-                </div>
-              ))}
-            </div>
+            <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 w-full justify-items-center">
+              <AnimatePresence mode="popLayout">
+                {filteredMembers.map((member, index) => (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: 40, filter: "blur(10px)" }}
+                    transition={{ duration: 1, ease: "easeOut" }}
+                    key={`${member.name}-${member.position}`}
+                    className="flex justify-center w-full"
+                  >
+                    <ProfileCard
+                      image={member.image}
+                      name={member.name}
+                      position={member.position}
+                      category={member.category}
+                      year={member.year}
+                      description={member.description}
+                      github={member.github}
+                      linkedin={member.linkedin}
+                      instagram={member.instagram}
+                      x={member.x || member.twitter}
+                      index={index}
+                    />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           )}
         </div>
 
