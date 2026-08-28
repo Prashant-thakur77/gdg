@@ -65,9 +65,8 @@ const GlitchText: React.FC<{ text: string }> = ({ text }) => {
       {/* Cyan/Light Blue Glitch Layer */}
       <span
         aria-hidden="true"
-        className={`absolute top-0 left-0 z-0 text-[#38bdf8] opacity-70 pointer-events-none transition-transform duration-75 ${
-          isGlitching ? "translate-x-[2.5px] -translate-y-[1px] opacity-90" : "group-hover:translate-x-[2px]"
-        }`}
+        className={`absolute top-0 left-0 z-0 text-[#38bdf8] opacity-70 pointer-events-none transition-transform duration-75 ${isGlitching ? "translate-x-[2.5px] -translate-y-[1px] opacity-90" : "group-hover:translate-x-[2px]"
+          }`}
       >
         {displayText}
       </span>
@@ -75,9 +74,8 @@ const GlitchText: React.FC<{ text: string }> = ({ text }) => {
       {/* Deep Blue Glitch Layer */}
       <span
         aria-hidden="true"
-        className={`absolute top-0 left-0 z-0 text-[#1d4ed8] opacity-70 pointer-events-none transition-transform duration-75 ${
-          isGlitching ? "-translate-x-[2.5px] translate-y-[1px] opacity-90" : "group-hover:-translate-x-[2px]"
-        }`}
+        className={`absolute top-0 left-0 z-0 text-[#1d4ed8] opacity-70 pointer-events-none transition-transform duration-75 ${isGlitching ? "-translate-x-[2.5px] translate-y-[1px] opacity-90" : "group-hover:-translate-x-[2px]"
+          }`}
       >
         {displayText}
       </span>
@@ -127,7 +125,7 @@ const TeamSelector: React.FC = () => {
 
   const filteredMembers = sortedTeamMembers.filter(member => {
     if (member.category === activeCategory) return true;
-    
+
     // Fallback logic for when JSON categories are empty:
     if (!member.category || member.category === "") {
       const pos = member.position?.toLowerCase() || "";
@@ -138,7 +136,7 @@ const TeamSelector: React.FC = () => {
         if (pos.includes("executive")) return true;
       }
     }
-    
+
     return false;
   });
 
@@ -149,7 +147,7 @@ const TeamSelector: React.FC = () => {
           <span className="text-neutral-900 dark:text-white">Meet Our</span>{" "}
           <GlitchText text="Team" />
         </h1>
-          
+
         <p className="text-center text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto mb-12 text-base sm:text-lg">
           "No wind moves a ship without someone reading the water.
           Meet the ones who keep this chapter on course."
@@ -162,11 +160,10 @@ const TeamSelector: React.FC = () => {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#4285F4] text-white shadow-[0_0_15px_rgba(66,133,244,0.4)] border border-[#4285F4]"
-                    : "bg-white dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600"
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${isActive
+                  ? "bg-[#4285F4] text-white shadow-[0_0_15px_rgba(66,133,244,0.4)] border border-[#4285F4]"
+                  : "bg-white dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600"
+                  }`}
               >
                 <span>{cat.icon}</span>
                 <span>{cat.label}</span>
@@ -182,17 +179,17 @@ const TeamSelector: React.FC = () => {
               Loading team members...
             </p>
           ) : (
-            <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 w-full justify-items-center">
+            <motion.div layout className="flex flex-wrap justify-center w-full gap-6 sm:gap-8 lg:gap-10">
               <AnimatePresence mode="popLayout">
                 {filteredMembers.map((member, index) => (
                   <motion.div
                     layout
-                    initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
+                    initial={{ opacity: 0, y: 150, filter: "blur(20px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-                    transition={{ duration: 1, ease: "easeOut" }}
+                    exit={{ opacity: 0, y: -150, filter: "blur(20px)" }}
+                    transition={{ duration: 1, type: "spring", bounce: 0.2, delay: index * 0.05 }}
                     key={`${member.name}-${member.position}`}
-                    className="flex justify-center w-full"
+                    className="flex justify-center shrink-0 w-full sm:w-[250px]"
                   >
                     <ProfileCard
                       image={member.image}

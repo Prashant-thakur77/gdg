@@ -76,7 +76,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
 
   return (
     <div
-      className="relative w-full max-w-[250px] h-[380px] select-none cursor-pointer"
+      className="relative w-full max-w-[320px] h-[420px] sm:max-w-[250px] sm:h-[380px] select-none cursor-pointer"
       style={{ perspective: "1000px" }}
       onClick={() => setIsFlipped((prev) => !prev)}
     >
