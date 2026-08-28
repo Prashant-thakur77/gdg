@@ -3,8 +3,8 @@
 import type React from "react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useGlitch } from "react-powerglitch";
 import ProfileCard from "./ProfileCard";
+import { InfiniteSlider } from "../ui/infinite-slider";
 
 interface TeamMember {
   image: string;
@@ -140,9 +140,34 @@ const TeamSelector: React.FC = () => {
     return false;
   });
 
+  const safeMembers = [...sortedTeamMembers, ...sortedTeamMembers, ...sortedTeamMembers, ...sortedTeamMembers];
+
   return (
-    <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-48 sm:pt-56 pb-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-48 sm:pt-56 pb-16 px-4 sm:px-6 lg:px-8 relative">
+      {/* Animated Background */}
+      {safeMembers.length > 0 && (
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10 dark:opacity-[0.05] flex gap-4 md:gap-8 justify-center min-w-[3500px] left-1/2 -translate-x-1/2 h-full">
+          {Array.from({ length: 15 }).map((_, colIndex) => {
+            const reverse = colIndex % 2 !== 0;
+            const speed = 12 + (colIndex % 5) * 3;
+            const mtClass = ["mt-0", "mt-12", "mt-24", "mt-8", "mt-16"][colIndex % 5];
+            const sliceStart = (colIndex * 10) % Math.max(1, safeMembers.length - 10);
+            const sliceEnd = sliceStart + 10;
+            
+            return (
+              <div key={colIndex} className={`w-[120px] md:w-[180px] shrink-0 ${mtClass}`}>
+                <InfiniteSlider direction="vertical" gap={16} speed={speed} reverse={reverse}>
+                  {safeMembers.slice(sliceStart, sliceEnd).map((m, i) => (
+                    <img key={`${colIndex}-${i}`} src={m.image} alt="" className="w-full h-[120px] md:h-[180px] object-cover rounded-xl" />
+                  ))}
+                </InfiniteSlider>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto relative z-10">
         <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold text-center mb-8 tracking-tight">
           <span className="text-neutral-900 dark:text-white">Meet Our</span>{" "}
           <GlitchText text="Team" />
