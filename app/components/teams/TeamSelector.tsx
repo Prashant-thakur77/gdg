@@ -4,31 +4,86 @@ import type React from "react";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useGlitch } from "react-powerglitch";
-import localFont from "next/font/local";
 import ProfileCard from "./ProfileCard";
-
-const Hacked_KerX = localFont({
-  src: "../../../public/fonts/Hacked-KerX.ttf",
-  variable: "--custom-font",
-});
 
 interface TeamMember {
   image: string;
   name: string;
   position: string;
-  category: string;
-  year: string;
+  category?: string;
+  year?: string;
+  description?: string;
   github?: string;
   linkedin?: string;
+  instagram?: string;
+  x?: string;
+  twitter?: string;
 }
 
-const categories = [
-  "All",
-  "Year 1",
-  "Year 2",
-  "Year 3",
-  "Year 4",
-];
+const GlitchText: React.FC<{ text: string }> = ({ text }) => {
+  const [displayText, setDisplayText] = useState(text);
+  const [isGlitching, setIsGlitching] = useState(false);
+  const chars = "!@#$%^&*()_+-=[]{}|;:,.<>/?0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  const triggerGlitch = () => {
+    let iteration = 0;
+    setIsGlitching(true);
+    const interval = setInterval(() => {
+      setDisplayText(
+        text
+          .split("")
+          .map((char, index) => {
+            if (index < iteration) return text[index];
+            return chars[Math.floor(Math.random() * chars.length)];
+          })
+          .join("")
+      );
+
+      if (iteration >= text.length) {
+        clearInterval(interval);
+        setIsGlitching(false);
+      }
+      iteration += 1 / 3;
+    }, 40);
+  };
+
+  // Run only once after page loads
+  useEffect(() => {
+    triggerGlitch();
+  }, [text]);
+
+  return (
+    <span
+      onMouseEnter={triggerGlitch}
+      className="relative inline-block cursor-pointer select-none group font-black"
+    >
+      {/* Main Text in Pure Google Blue */}
+      <span className="relative z-10 text-[#4285F4] drop-shadow-[0_0_15px_rgba(66,133,244,0.4)]">
+        {displayText}
+      </span>
+
+      {/* Cyan/Light Blue Glitch Layer */}
+      <span
+        aria-hidden="true"
+        className={`absolute top-0 left-0 z-0 text-[#38bdf8] opacity-70 pointer-events-none transition-transform duration-75 ${
+          isGlitching ? "translate-x-[2.5px] -translate-y-[1px] opacity-90" : "group-hover:translate-x-[2px]"
+        }`}
+      >
+        {displayText}
+      </span>
+
+      {/* Deep Blue Glitch Layer */}
+      <span
+        aria-hidden="true"
+        className={`absolute top-0 left-0 z-0 text-[#1d4ed8] opacity-70 pointer-events-none transition-transform duration-75 ${
+          isGlitching ? "-translate-x-[2.5px] translate-y-[1px] opacity-90" : "group-hover:-translate-x-[2px]"
+        }`}
+      >
+        {displayText}
+      </span>
+    </span>
+  );
+};
 
 const TeamSelector: React.FC = () => {
   const glitch = useGlitch({
@@ -37,7 +92,6 @@ const TeamSelector: React.FC = () => {
     },
     shake: false,
   });
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -61,73 +115,60 @@ const TeamSelector: React.FC = () => {
   // Year order for sorting
   const yearOrder = { "Year 4": 1, "Year 3": 2, "Year 2": 3, "Year 1": 4 };
 
-  const filteredTeamMembers =
-    selectedCategory === "All"
-      ? [...teamMembers].sort((a, b) => (yearOrder[a.year as keyof typeof yearOrder] || 5) - (yearOrder[b.year as keyof typeof yearOrder] || 5))
-      : teamMembers
-          .filter((member) => member.year === selectedCategory)
-          .sort((a, b) => (yearOrder[a.year as keyof typeof yearOrder] || 5) - (yearOrder[b.year as keyof typeof yearOrder] || 5));
+  const sortedTeamMembers = [...teamMembers].sort(
+    (a, b) =>
+      (yearOrder[a.year as keyof typeof yearOrder] || 5) -
+      (yearOrder[b.year as keyof typeof yearOrder] || 5)
+  );
 
   return (
-    <div className="bg-neutral-100 dark:bg-neutral-900 min-h-screen p-8">
-      <h1 className={`text-4xl sm:text-6xl font-extrabold text-center mb-6 animate-fadeInUp relative group ${Hacked_KerX.className}`}>
-        <span className="text-neutral-800 dark:text-white">Meet Our</span>{" "}
-        <span ref={glitch.ref} className="text-red-800 dark:text-red-700 inline-block">
-          Team
-        </span>
-        <span className="absolute left-0 top-full w-full h-1 bg-gradient-to-r from-red-700 to-red-900 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-      </h1>
+    <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-4xl sm:text-6xl font-extrabold text-center mb-4 tracking-tight">
+          <span className="text-neutral-900 dark:text-white">Meet Our</span>{" "}
+          <GlitchText text="Team" />
+        </h1>
+        <p className="text-center text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto mb-12 text-base sm:text-lg">
+          "No wind moves a ship without someone reading the water.
+          Meet the ones who keep this chapter on course."
+        </p>
 
-      {/* Category Selector */}
-      <div className="flex flex-wrap justify-center gap-4 mb-8">
-        {categories.map((category) => (
-          <button
-            key={category}
-            onClick={() => {
-              setSelectedCategory(category);
-            }}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-              selectedCategory === category
-                ? "bg-red-800 text-white"
-                : "bg-white text-black border border-neutral-300 dark:bg-neutral-800 dark:text-white dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700"
-            }`}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
+        {/* Team Members Display */}
+        <div className="flex justify-center">
+          {isLoading ? (
+            <p className="text-center text-neutral-500 dark:text-neutral-400 text-lg">
+              Loading team members...
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 w-full justify-items-center">
+              {sortedTeamMembers.map((member, index) => (
+                <div key={index} className="flex justify-center w-full">
+                  <ProfileCard
+                    image={member.image}
+                    name={member.name}
+                    position={member.position}
+                    category={member.category}
+                    year={member.year}
+                    description={member.description}
+                    github={member.github}
+                    linkedin={member.linkedin}
+                    instagram={member.instagram}
+                    x={member.x || member.twitter}
+                    index={index}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
-      {/* Team Members Display */}
-      <div className="flex justify-center">
-        {isLoading ? (
-          <p className="text-center text-neutral-500 dark:text-neutral-400 text-lg">
-            Loading team members...
+        {/* No Results Message */}
+        {!isLoading && sortedTeamMembers.length === 0 && (
+          <p className="text-center text-neutral-500 dark:text-neutral-400 text-lg mt-6">
+            No team members found.
           </p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-full">
-            {filteredTeamMembers.map((member, index) => (
-              <div key={index} className="flex justify-center">
-                <ProfileCard
-                  image={member.image}
-                  name={member.name}
-                  position={member.position}
-                  category={member.category}
-                  year={member.year}
-                  github={member.github}
-                  linkedin={member.linkedin}
-                />
-              </div>
-            ))}
-          </div>
         )}
       </div>
-
-      {/* No Results Message */}
-      {!isLoading && filteredTeamMembers.length === 0 && (
-        <p className="text-center text-neutral-500 dark:text-neutral-400 text-lg mt-6">
-          No team members found in this category.
-        </p>
-      )}
     </div>
   );
 };

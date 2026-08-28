@@ -1,9 +1,21 @@
 {
   "teamMembers": [
     {
+      "image": "/assets/soham.jpeg",
+      "name": "Soham Juneja",
+      "position": "Lead",
+      "category": "",
+      "year": "Year 3",
+      "github": "",
+      "linkedin": "https://www.linkedin.com/in/omanshi-rajpurohit-662953367",
+      "instagram": "https://www.instagram.com/gdg_example",
+      "x": "https://x.com/gdg_example",
+      "github": "https://github.com/gdg-example"
+    },
+    {
       "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknxTo1RWkMsLTbkIEHyO29v6BDjWQYaSclGeJu",
       "name": "Ujjwal Maheshwari",
-      "position": "",
+      "position": "Co-Lead",
       "category": "",
       "year": "Year 3",
       "github": "",
@@ -30,7 +42,7 @@
     {
       "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn8NtzVhX0iOsgMJVC6k0cSFz7puAtqbTDExLl",
       "name": "Manavi",
-      "position": "Android Developer",
+      "position": "Co-Lead",
       "category": "",
       "year": "Year 3",
       "github": "",
@@ -146,8 +158,8 @@
     },
     {
       "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkni7yIW9v1o56j4sV7fikUxrmacPRqgnFJ2zOW",
-      "name": "Ujjwal Kumar",
-      "position": "UI/UX Designer",
+      "name": "Ananya",
+      "position": "Web Designer",
       "category": "",
       "year": "Year 3",
       "github": "",
@@ -171,7 +183,6 @@
       "github": "",
       "linkedin": ""
     },
-    
     {
       "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknXuJgYvoiRODFoY8zELUatCZXPB7wh1lpTygH",
       "name": "Daksh",

@@ -38,7 +38,7 @@ const productSans = localFont({
 
 export const metadata: Metadata = {
   title: "GDG",
-  description: "Google Developer Groups - NIT Hamirpur-Chapter",
+  description: "Google Developer Groups",
   icons: {
     icon: "/assets/logo.png",
   },

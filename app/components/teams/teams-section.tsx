@@ -70,7 +70,7 @@ export const TeamsSection = () => {
         </div>
 
         <p className="text-neutral-600 dark:text-neutral-400 max-w-lg text-lg">
-          The creative minds behind the GDG NITH-CHAPTER.
+          The creative minds behind GDG.
         </p>
       </div>
       <SocietyLeadSection />
