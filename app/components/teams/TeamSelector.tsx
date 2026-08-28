@@ -85,11 +85,8 @@ const GlitchText: React.FC<{ text: string }> = ({ text }) => {
 
 const CATEGORIES = [
   { id: "Leadership", label: "Leadership", icon: "⭐" },
-  { id: "Executive Members", label: "Executive Members", icon: "👥" },
-  { id: "Tech", label: "Tech", icon: "💻" },
-  { id: "PR & Outreach", label: "PR & Outreach", icon: "📣" },
-  { id: "Finance", label: "Finance", icon: "💰" },
-  { id: "Partnerships", label: "Partnerships", icon: "🤝" }
+  { id: "Executives", label: "Executives", icon: "👥" },
+  { id: "Volunteers", label: "Volunteers", icon: "🤝" }
 ];
 
 const TeamSelector: React.FC = () => {
@@ -132,8 +129,11 @@ const TeamSelector: React.FC = () => {
       if (activeCategory === "Leadership") {
         if (pos.includes("lead") && !pos.includes("executive")) return true;
       }
-      if (activeCategory === "Executive Members") {
+      if (activeCategory === "Executives") {
         if (pos.includes("executive")) return true;
+      }
+      if (activeCategory === "Volunteers") {
+        if (pos.includes("volunteer")) return true;
       }
     }
 
