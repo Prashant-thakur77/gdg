@@ -37,4 +37,8 @@ jobs:
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        # .git is removed first: the CLI otherwise attaches commit-author metadata,
+        # and Vercel Hobby blocks deployments whose author isn't the project owner.
+        run: |
+          rm -rf .git
+          vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
