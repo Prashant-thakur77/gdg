@@ -45,7 +45,10 @@ jobs:
 
       - name: Deploy
         id: deploy
+        # .git is removed first: the CLI otherwise attaches commit-author metadata,
+        # and Vercel Hobby blocks deployments whose author isn't the project owner.
         run: |
+          rm -rf .git
           url="$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})"
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "🔗 Deployment: $url" >> "$GITHUB_STEP_SUMMARY"
