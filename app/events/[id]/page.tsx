@@ -3,7 +3,8 @@ import { events } from "../../data/events-data";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import React from "react";
-import { Calendar, MapPin, Tag, ArrowLeft } from "lucide-react"; // Optional: npm install lucide-react
+import { Calendar, MapPin, Tag, ArrowLeft, Users } from "lucide-react";
+
 import Carousel from "@/app/components/Carousel";
 interface EventDetailPageProps {
   params: Promise<{ id: string }>;
@@ -116,14 +117,22 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                     <p className="font-medium">Technology & Innovation</p>
                   </div>
                 </div>
-              </div>
 
-              <button className="w-full mt-8 py-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-red-600/20">
-                Register Interest
-              </button>
+                {event.participants && (
+                  <div className="flex items-start">
+                    <Users className="w-5 h-5 text-red-500 mt-1 mr-4" />
+                    <div>
+                      <p className="text-sm text-gray-500">Participants</p>
+                      <p className="font-medium">{event.participants}</p>
+                    </div>
+                  </div>
+                )}
+
+              </div>
             </div>
           </div>
         </div>
+
       </div>
       <div className="min-h-screen w-full flex flex-col items-center justify-center px-10">
         <h2 className="text-4xl text-white font-bold mb-10">Event Highlights</h2>
