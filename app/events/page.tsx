@@ -14,7 +14,7 @@ export default function EventsPage() {
 
       <div className="relative z-10 flex-1">
         {/* --- HEADER --- */}
-        <div className="relative w-full pt-16 sm:pt-20 md:pt-24 pb-6 sm:pb-10 md:pb-12 px-3 sm:px-4 flex flex-col items-center justify-center">
+        <div className="relative w-full pt-36 sm:pt-44 pb-6 sm:pb-10 md:pb-12 px-3 sm:px-4 flex flex-col items-center justify-center">
           
           {/* Ambient Glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] sm:w-[80%] h-[160px] sm:h-[200px] bg-gradient-to-r from-[#4285F4]/15 via-[#EA4335]/15 to-[#34A853]/15 blur-[80px] sm:blur-[100px] rounded-full pointer-events-none" />
@@ -28,11 +28,11 @@ export default function EventsPage() {
             {/* Title with Developer Brackets */}
             <div className="relative group">
               <div className="flex items-center justify-center gap-1.5 sm:gap-4 md:gap-6">
-                <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-blue-500 to-blue-700 dark:from-blue-400 dark:to-blue-600 opacity-60 dark:opacity-40 font-mono select-none">&lt;</span>
-                <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 dark:text-white drop-shadow-sm dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-blue-500 to-blue-700 dark:from-blue-400 dark:to-blue-600 opacity-60 dark:opacity-40 font-mono select-none">&lt;</span>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-slate-900 dark:text-white drop-shadow-sm dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">
                   Event History
                 </h1>
-                <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-green-500 to-green-700 dark:from-green-400 dark:to-green-600 opacity-60 dark:opacity-40 font-mono select-none">/&gt;</span>
+                <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-green-500 to-green-700 dark:from-green-400 dark:to-green-600 opacity-60 dark:opacity-40 font-mono select-none">/&gt;</span>
               </div>
               
               {/* Decorative Beam */}

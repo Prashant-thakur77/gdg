@@ -109,10 +109,10 @@ export const Navbar = () => {
           </div>
         </Link>
 
-        {/* Center: Social Icons (Hidden on mobile) */}
+        {/* Center: Social Icons */}
         <motion.div
           animate={{ opacity: 1, scale: 1 }}
-          className="hidden md:flex absolute left-1/2 -translate-x-1/2 pointer-events-auto gap-4"
+          className="flex items-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto gap-4 sm:gap-6"
           id="social-links"
         >
           {socialLinks.map((link) => {
@@ -124,7 +124,8 @@ export const Navbar = () => {
                 key={link.name}
                 target={isExternal && !isMailto ? "_blank" : undefined}
                 rel={isExternal && !isMailto ? "noopener noreferrer" : undefined}
-                className="text-foreground hover:text-primary transition-colors"
+                className="text-foreground/75 hover:text-[#4285F4] dark:hover:text-[#4285F4] transition-all hover:scale-110 flex items-center justify-center p-1"
+                title={link.name}
               >
                 <link.icon className="size-5" />
               </a>

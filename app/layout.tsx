@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Provider } from "./provider";
 import { Navbar } from "./components/navbar/navbar";
-
+import CustomCursor from "./components/CustomCursor";
 
 const productSans = localFont({
   src: [
@@ -38,7 +38,7 @@ const productSans = localFont({
 
 export const metadata: Metadata = {
   title: "GDG",
-  description: "Google Developer Groups - NIT Hamirpur-Chapter",
+  description: "Google Developer Groups",
   icons: {
     icon: "/assets/logo.png",
   },
@@ -53,6 +53,7 @@ export default function RootLayout({
     <html lang="en" className={productSans.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <Provider>
+          <CustomCursor />
           <Navbar />
           {children}
         </Provider>
