@@ -2,25 +2,17 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import Carousel from "../components/Carousel";
 import { NeuralBackground } from "../components/NeuralBackground-Red";
 import { GitTimeline } from "../components/events/GitTimeline";
 import { events as eventsData } from "../data/events-data";
+import Footer from "../components/footer";
 
 export default function EventsPage() {
-  const photos = [
-    "https://images.unsplash.com/photo-1535295972055-1c762f4483e5?q=80&w=1000",
-    "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1000",
-    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000",
-    "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000",
-    "https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=1000",
-  ];
-
   return (
-    <main className="relative min-h-screen bg-slate-50 dark:bg-[#0a0a0a] text-slate-900 dark:text-white transition-colors duration-300 overflow-hidden">
+    <main className="relative min-h-screen bg-slate-50 dark:bg-[#0a0a0a] text-slate-900 dark:text-white transition-colors duration-300 overflow-hidden flex flex-col justify-between">
       <NeuralBackground />
 
-      <div className="relative z-10">
+      <div className="relative z-10 flex-1">
         {/* --- HEADER --- */}
         <div className="relative w-full pt-16 sm:pt-20 md:pt-24 pb-6 sm:pb-10 md:pb-12 px-3 sm:px-4 flex flex-col items-center justify-center">
           
@@ -74,17 +66,10 @@ export default function EventsPage() {
         <div className="pb-16 sm:pb-24">
           <GitTimeline events={eventsData} />
         </div>
-
-        {/* --- EVENT HIGHLIGHTS CAROUSEL --- */}
-        <div className="border-t border-slate-300/60 dark:border-white/10 py-16 px-4 bg-slate-200/50 dark:bg-black/40 backdrop-blur-md">
-          <div className="max-w-6xl mx-auto flex flex-col items-center justify-center text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white font-bold mb-8">
-              Event Moments & Highlights
-            </h2>
-            <Carousel images={photos} />
-          </div>
-        </div>
       </div>
+
+      {/* --- FOOTER --- */}
+      <Footer />
     </main>
   );
 }
