@@ -146,25 +146,44 @@ const TeamSelector: React.FC = () => {
     <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-48 sm:pt-56 pb-16 px-4 sm:px-6 lg:px-8 relative">
       {/* Animated Background */}
       {safeMembers.length > 0 && (
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10 dark:opacity-[0.05] flex gap-4 md:gap-8 justify-center min-w-[3500px] left-1/2 -translate-x-1/2 h-full">
-          {Array.from({ length: 15 }).map((_, colIndex) => {
-            const reverse = colIndex % 2 !== 0;
-            const speed = 12 + (colIndex % 5) * 3;
-            const mtClass = ["mt-0", "mt-12", "mt-24", "mt-8", "mt-16"][colIndex % 5];
-            const sliceStart = (colIndex * 10) % Math.max(1, safeMembers.length - 10);
-            const sliceEnd = sliceStart + 10;
+        <>
+          <style>{`
+            @keyframes marquee-up {
+              0% { transform: translateY(0); }
+              100% { transform: translateY(-50%); }
+            }
+            @keyframes marquee-down {
+              0% { transform: translateY(-50%); }
+              100% { transform: translateY(0); }
+            }
+            .animate-marquee-up { animation: marquee-up linear infinite; }
+            .animate-marquee-down { animation: marquee-down linear infinite; }
+          `}</style>
+          <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10 dark:opacity-[0.05] flex gap-4 md:gap-8 justify-center min-w-[150vw] xl:min-w-[120vw] left-1/2 -translate-x-1/2 h-full">
+            {Array.from({ length: 12 }).map((_, colIndex) => {
+              const reverse = colIndex % 2 !== 0;
+              const speed = 25 + (colIndex % 4) * 10; // e.g., 25s, 35s, 45s
+              const mtClass = ["mt-0", "mt-12", "mt-24", "mt-8"][colIndex % 4];
+              const sliceStart = (colIndex * 10) % Math.max(1, safeMembers.length - 10);
+              const sliceEnd = sliceStart + 10;
+              const columnImages = safeMembers.slice(sliceStart, sliceEnd);
+              const duplicatedImages = [...columnImages, ...columnImages];
 
-            return (
-              <div key={colIndex} className={`w-[120px] md:w-[180px] shrink-0 ${mtClass}`}>
-                <InfiniteSlider direction="vertical" gap={16} speed={speed} reverse={reverse}>
-                  {safeMembers.slice(sliceStart, sliceEnd).map((m, i) => (
-                    <img key={`${colIndex}-${i}`} src={m.image} alt="" className="w-full h-[120px] md:h-[180px] object-cover rounded-xl" />
-                  ))}
-                </InfiniteSlider>
-              </div>
-            );
-          })}
-        </div>
+              return (
+                <div key={colIndex} className={`w-[120px] md:w-[180px] shrink-0 ${mtClass}`}>
+                  <div 
+                    className={`flex flex-col gap-4 md:gap-8 h-max ${reverse ? 'animate-marquee-down' : 'animate-marquee-up'}`}
+                    style={{ animationDuration: `${speed}s` }}
+                  >
+                    {duplicatedImages.map((m, i) => (
+                      <img key={`${colIndex}-${i}`} src={m.image} alt="" loading="eager" fetchPriority="high" className="w-full h-[120px] md:h-[180px] shrink-0 object-cover rounded-xl" />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
       )}
 
       <div className="max-w-7xl mx-auto relative z-10">
