@@ -17,7 +17,7 @@ export default function EventsPage() {
   ];
 
   return (
-    <main className="relative min-h-screen bg-[#0a0a0a] text-white overflow-hidden">
+    <main className="relative min-h-screen bg-slate-50 dark:bg-[#0a0a0a] text-slate-900 dark:text-white transition-colors duration-300 overflow-hidden">
       <NeuralBackground />
 
       <div className="relative z-10">
@@ -36,11 +36,11 @@ export default function EventsPage() {
             {/* Title with Developer Brackets */}
             <div className="relative group">
               <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6">
-                <span className="text-3xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-blue-400 to-blue-600 opacity-40 font-mono select-none">&lt;</span>
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tighter text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                <span className="text-3xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-blue-500 to-blue-700 dark:from-blue-400 dark:to-blue-600 opacity-60 dark:opacity-40 font-mono select-none">&lt;</span>
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tighter text-slate-900 dark:text-white drop-shadow-sm dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">
                   Event History
                 </h1>
-                <span className="text-3xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-green-400 to-green-600 opacity-40 font-mono select-none">/&gt;</span>
+                <span className="text-3xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-green-500 to-green-700 dark:from-green-400 dark:to-green-600 opacity-60 dark:opacity-40 font-mono select-none">/&gt;</span>
               </div>
               
               {/* Decorative Beam */}
@@ -53,7 +53,7 @@ export default function EventsPage() {
             </div>
 
             {/* Subtitle */}
-            <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-gray-300 max-w-xl leading-relaxed font-medium px-4">
+            <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-slate-700 dark:text-gray-300 max-w-xl leading-relaxed font-medium px-4">
               Explore the chronological commit history of GDG NIT Hamirpur's flagship
               <span className="text-[#4285F4] font-semibold mx-1">workshops</span>,
               <span className="text-[#EA4335] font-semibold mx-1">hackathons</span>, and
@@ -76,9 +76,9 @@ export default function EventsPage() {
         </div>
 
         {/* --- EVENT HIGHLIGHTS CAROUSEL --- */}
-        <div className="border-t border-white/10 py-16 px-4 bg-black/40 backdrop-blur-md">
+        <div className="border-t border-slate-300/60 dark:border-white/10 py-16 px-4 bg-slate-200/50 dark:bg-black/40 backdrop-blur-md">
           <div className="max-w-6xl mx-auto flex flex-col items-center justify-center text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl text-white font-bold mb-8">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white font-bold mb-8">
               Event Moments & Highlights
             </h2>
             <Carousel images={photos} />
