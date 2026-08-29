@@ -3,7 +3,7 @@ export interface ProjectData {
   slug: string;
   title: string;
   tagline: string;
-  category: "Robotics" | "Web3 & Blockchain" | "AI & ML" | "Systems & Tools" | "IoT & Hardware";
+  category: "Robotics & Hardware" | "Blockchain" | "AI/ML" | "Systems & Tools" | "Cybersecurity & IoT";
   thumbnail: string;
   summary: string;
   description: string;
@@ -20,7 +20,7 @@ export const projectsData: ProjectData[] = [
     slug: "chaser",
     title: "Chaser",
     tagline: "Autonomous Object Chasing Robotic System",
-    category: "Robotics",
+    category: "Robotics & Hardware",
     thumbnail: "/projects/chaser.png",
     summary: "A robotic system engineered to autonomously detect and pursue moving targets using OpenCV computer vision and embedded sensor tracking.",
     description: `As part of a group project, we developed an Object Chasing Machine, a robotic system designed to autonomously detect and follow a moving object using computer vision and sensor-based tracking techniques. The project combined Raspberry Pi for image processing and Arduino for motor control, enabling real-time tracking and movement.
@@ -44,7 +44,7 @@ Through this collaborative effort, I gained valuable experience in teamwork, pro
     slug: "vittasutra",
     title: "VittaSutra",
     tagline: "Blockchain-Powered Government Spending Transparency",
-    category: "Web3 & Blockchain",
+    category: "Blockchain",
     thumbnail: "/projects/vittasutra.png",
     summary: "An immutable, bilingual expenditure ledger on the Ethereum blockchain that solves public fund corruption and provides civic transparency.",
     description: `VittaSutra: Solving Government Transparency Issues
@@ -79,7 +79,7 @@ By making financial data public and immutable, VittaSutra significantly reduces 
     slug: "optimal-power-flow",
     title: "Optimal Power Flow",
     tagline: "Unsupervised Graph Neural Networks for Grid Optimization",
-    category: "AI & ML",
+    category: "AI/ML",
     thumbnail: "/projects/optimal-power-flow.jpeg",
     summary: "Solving complex electrical grid Optimal Power Flow constraints in near real-time using unsupervised Graph Neural Networks (GNNs).",
     description: `Our project focuses on solving the Optimal Power Flow (OPF) problem using Graph Neural Networks (GNNs) in an unsupervised manner.
@@ -121,7 +121,7 @@ It delivers all the legendary power, flexibility, and bleeding-edge packages of 
     slug: "prism-ai",
     title: "PRISM.ai",
     tagline: "Product Route Intelligence & Supply Mapping with Gemini Agents",
-    category: "AI & ML",
+    category: "AI/ML",
     thumbnail: "/projects/prism-ai.jpeg",
     summary: "An enterprise supply chain intelligence platform combining real-time digital twins with autonomous multi-agent AI for disruption simulation.",
     description: `PRISM.ai – Product Route Intelligence and Supply Mapping is an AI-powered supply chain intelligence platform designed to help businesses identify, predict, and respond to supply chain disruptions before they cause significant impact.
@@ -149,7 +149,7 @@ The application is built with Next.js, TypeScript, Google ADK, Gemini, Supabase,
     slug: "conservation-geofencing",
     title: "Conservation Geofencing",
     tagline: "Virtual Boundaries & GPS Telemetry for Wildlife Protection",
-    category: "IoT & Hardware",
+    category: "Cybersecurity & IoT",
     thumbnail: "/projects/geofencing.png",
     summary: "A non-physical, technology-driven wildlife monitoring platform utilizing virtual fences, GPS telemetry, and stimulus-based boundary deterrence.",
     description: `Conservation Geofencing System is a real-time wildlife monitoring and protection platform designed to create virtual fences around protected or sensitive areas and monitor animal movement using GPS telemetry.
@@ -172,47 +172,78 @@ The platform also includes a live operations dashboard for creating geofences, v
   }
 ];
 
-export const domainsData = [
+export interface DomainInfo {
+  domain: string;
+  img: string;
+  color: string;
+  accentColor: string;
+  desc: string;
+  skills: string[];
+}
+
+export const domainsData: DomainInfo[] = [
   {
     domain: "Web Development",
     img: "/web-dev.png",
     color: "border-[#4285F4]",
     accentColor: "#4285F4",
-    desc: "Building scalable, high-performance web architectures using Next.js, TypeScript, and modern full-stack frameworks with real-time capabilities."
+    desc: "Building scalable, high-performance web architectures using Next.js, React, TypeScript, and modern full-stack cloud ecosystems.",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "REST / GraphQL"]
   },
   {
     domain: "App Development",
     img: "/app-dev.png",
     color: "border-[#EA4335]",
     accentColor: "#EA4335",
-    desc: "Crafting cross-platform mobile experiences with Flutter, React Native, and Firebase for intuitive interfaces on Android and iOS."
+    desc: "Crafting intuitive, cross-platform mobile experiences with Flutter, React Native, and Firebase across Android and iOS platforms.",
+    skills: ["Flutter", "Dart", "React Native", "Firebase", "Android Jetpack", "State Management"]
   },
   {
-    domain: "AI / Machine Learning",
+    domain: "AI / ML",
     img: "/ai-robot.png",
     color: "border-[#FBBC05]",
     accentColor: "#FBBC05",
-    desc: "Designing intelligent systems with PyTorch, TensorFlow, Google Gemini, and Agentic AI to automate complex decision-making."
+    desc: "Designing intelligent systems with PyTorch, TensorFlow, Google Gemini, GenAI agents, and deep neural network architectures.",
+    skills: ["PyTorch", "TensorFlow", "Google Gemini ADK", "LLMs & RAG", "Computer Vision", "GNNs"]
   },
   {
-    domain: "Blockchain & Web3",
+    domain: "Blockchain",
     img: "/blockchain-tech.png",
     color: "border-[#34A853]",
     accentColor: "#34A853",
-    desc: "Developing decentralized applications (dApps) and secure smart contracts on Ethereum and Web3 for transparent governance."
+    desc: "Developing decentralized applications (dApps), smart contracts, and cryptographic protocols on Ethereum and Web3 networks.",
+    skills: ["Ethereum", "Solidity", "Smart Contracts", "Web3.js / Ethers", "DeFi Protocols", "Hardhat"]
   },
   {
-    domain: "UI / UX Design",
+    domain: "UI / UX",
     img: "/uiux.png",
     color: "border-[#4285F4]",
     accentColor: "#4285F4",
-    desc: "Prototyping user-centric digital experiences, wireframes, and design systems in Figma with focus on accessibility."
+    desc: "Crafting accessible, human-centered digital experiences, comprehensive design systems, interactive prototypes, and wireframes.",
+    skills: ["Figma", "User Research", "Wireframing", "Design Systems", "Prototyping", "Accessibility"]
   },
   {
-    domain: "Robotics & Hardware",
-    img: "/hardware.png",
+    domain: "DSA",
+    img: "/assets/Coding.jpg",
     color: "border-[#EA4335]",
     accentColor: "#EA4335",
-    desc: "Bridging software with the physical world through microcontrollers (ESP32, Arduino, Raspberry Pi), sensors, and IoT telemetry."
+    desc: "Mastering competitive programming, core algorithmic problem solving, graph algorithms, and efficient data structure design.",
+    skills: ["C++", "Competitive Programming", "Graph Theory", "Dynamic Programming", "Trees & Heaps", "Codeforces"]
+  },
+  {
+    domain: "PR & Media",
+    img: "/assets/about.png",
+    color: "border-[#FBBC05]",
+    accentColor: "#FBBC05",
+    desc: "Leading community outreach, brand storytelling, event documentation, visual media production, and social engagement.",
+    skills: ["Brand Strategy", "Content Writing", "Event Management", "Public Relations", "Video Production", "Community"]
+  },
+  {
+    domain: "Cybersecurity",
+    img: "/assets/abyss_art.png",
+    color: "border-[#34A853]",
+    accentColor: "#34A853",
+    desc: "Securing systems through vulnerability assessments, penetration testing, cryptography, network defense, and CTF challenges.",
+    skills: ["CTF (Capture The Flag)", "Network Security", "Cryptography", "Reverse Engineering", "Web Exploitation", "Pen Testing"]
   }
 ];
