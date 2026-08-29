@@ -21,6 +21,7 @@ import {
   Megaphone,
   ShieldCheck,
   Video,
+  PenTool,
   Terminal,
   Cpu
 } from "lucide-react";
@@ -45,6 +46,8 @@ const DomainVisualSymbol: React.FC<{ domain: DomainInfo; index: number }> = ({ d
         return <Blocks className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
       case "palette":
         return <Palette className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "design":
+        return <PenTool className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
       case "code":
         return <Binary className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
       case "megaphone":
@@ -128,6 +131,7 @@ function ProjectsContent() {
     "AI / ML", 
     "Blockchain", 
     "UI / UX", 
+    "Design",
     "DSA", 
     "PR & Media", 
     "Cybersecurity",
@@ -434,7 +438,7 @@ function ProjectsContent() {
                 Innovation Discovery Hub
               </h2>
               <p className="text-muted-foreground font-mono text-xs sm:text-sm uppercase tracking-widest max-w-2xl">
-                The 9 core technical and creative domains powering GDG NIT Hamirpur.
+                The 10 core technical and creative domains powering GDG NIT Hamirpur.
               </p>
             </header>
 

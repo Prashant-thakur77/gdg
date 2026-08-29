@@ -175,7 +175,7 @@ The platform also includes a live operations dashboard for creating geofences, v
 export interface DomainInfo {
   id: string;
   domain: string;
-  iconType: "globe" | "smartphone" | "brain" | "blocks" | "palette" | "code" | "megaphone" | "shield" | "video";
+  iconType: "globe" | "smartphone" | "brain" | "blocks" | "palette" | "design" | "code" | "megaphone" | "shield" | "video";
   color: string;
   accentColor: string;
   tagline: string;
@@ -230,9 +230,19 @@ export const domainsData: DomainInfo[] = [
     iconType: "palette",
     color: "border-[#4285F4]",
     accentColor: "#4285F4",
-    tagline: "Human-Centered Design Systems",
-    desc: "Transforming complex logic into intuitive, visually stunning interfaces through user research, Figma design systems, and rapid prototyping.",
+    tagline: "Human-Centered Product Design",
+    desc: "Transforming complex logic into intuitive interfaces through user research, Figma design systems, wireframing, and usability testing.",
     skills: ["Figma", "Design Systems", "User Research", "Wireframing", "Micro-Interactions", "Accessibility (a11y)"]
+  },
+  {
+    id: "design",
+    domain: "Design",
+    iconType: "design",
+    color: "border-[#FBBC05]",
+    accentColor: "#FBBC05",
+    tagline: "Visual Identity, Graphic & 3D Brand Design",
+    desc: "Creating striking visual assets, 3D renders, event identities, posters, banners, vectors, and creative marketing collateral.",
+    skills: ["Adobe Photoshop", "Illustrator", "Blender 3D", "Brand Identity", "Typography", "Vector Art"]
   },
   {
     id: "dsa",
@@ -248,8 +258,8 @@ export const domainsData: DomainInfo[] = [
     id: "pr-media",
     domain: "PR & Media",
     iconType: "megaphone",
-    color: "border-[#FBBC05]",
-    accentColor: "#FBBC05",
+    color: "border-[#4285F4]",
+    accentColor: "#4285F4",
     tagline: "Community Outreach & Brand Storytelling",
     desc: "Leading GDG chapter brand advocacy, technical writing, public relations, sponsorship relations, and developer community engagement.",
     skills: ["Brand Strategy", "Technical Writing", "Public Relations", "Event Management", "Community Growth", "Podcasts"]
