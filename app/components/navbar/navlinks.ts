@@ -9,7 +9,7 @@ const navlinks: INavLinks[] = [
   { text: "Events", to: "/events" },
   { text: "Team", to: "/team", anchorId: "team" },
   { text: "Sophomore Interviews", to: "/sophomore-interviews" },
-  { text: "Projects", to: "/coming-soon" },
+  { text: "Projects", to: "/projects" },
   { text: "Contact Us", to: "/contact", anchorId: "contact" },
 ];
 

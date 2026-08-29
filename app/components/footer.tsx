@@ -20,7 +20,7 @@ const lists = {
   "GET INVOLVED": [
     { title: "GitHub", link: "https://github.com/GDSC-NITH" },
     { title: "Instagram", link: "https://www.instagram.com/nith_gdgl?igsh=MXNkODU4bGh1eGo1NQ==" },
-    { title: "Our Projects", link: "/coming-soon" },
+    { title: "Our Projects", link: "/projects" },
   ],
 };
 
