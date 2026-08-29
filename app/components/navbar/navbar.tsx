@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react"; // Import X icon for Close button
 import navlinks from "./navlinks";
@@ -42,6 +42,7 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   // Handle scroll detection with standard React hooks to avoid Turbopack issues
   useEffect(() => {
@@ -215,10 +216,10 @@ export const Navbar = () => {
                             smoothScrollTo(link.anchorId, 600);
                           } else {
                             // Navigate to different page
-                            window.location.href = link.to;
+                            router.push(link.to);
                           }
                         }}
-                        href="#"
+                        href={link.to}
                         className="text-4xl md:text-6xl font-bold text-muted-foreground hover:text-(--hover-color) transition-colors duration-300 block w-max cursor-pointer"
                         style={{ "--hover-color": hoverColor } as React.CSSProperties}
                       >

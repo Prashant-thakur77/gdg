@@ -19,9 +19,11 @@ interface EventData {
   details: string;
 }
 
+import { events as defaultEvents } from "@/app/data/events-data";
+
 function EventsSection() {
   const containerRef = useRef(null);
-  const [events, setEvents] = useState<EventData[]>([]);
+  const [events, setEvents] = useState(defaultEvents);
 
   useEffect(() => {
     fetch("/assets/event-data.json")
@@ -41,11 +43,10 @@ function EventsSection() {
   };
   return (
     <InView
-      as="section"
+      as="div"
       variants={variants}
       viewOptions={{ margin: '0px 0px -200px 0px' }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
-      id="members"
       className="
             
             mb-50
@@ -85,6 +86,14 @@ function EventsSection() {
         showNavigation={true}
         className="w-full"
       />
+      <div className="w-full flex justify-center mt-2 pb-6">
+        <Link
+          href="/events"
+          className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-all hover:scale-105 shadow-md flex items-center gap-2 text-sm md:text-base cursor-pointer"
+        >
+          View All Events & Activity History &rarr;
+        </Link>
+      </div>
     </InView>
   );
 
