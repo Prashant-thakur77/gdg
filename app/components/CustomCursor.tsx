@@ -36,8 +36,8 @@ export default function CustomCursor() {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
 
-      const target = document.elementFromPoint(e.clientX, e.clientY);
-      const hoveringInteractive = !!target?.closest(
+      const target = e.target as HTMLElement | null;
+      const hoveringInteractive = !!target?.closest?.(
         "button, a, input, select, textarea, [role='button'], .cursor-pointer, .flip-card, label"
       );
 
