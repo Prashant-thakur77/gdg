@@ -52,7 +52,7 @@ export const ThemeSwitcher = ({ onChange, className }: ThemeSwitcherProps) => {
 
   return (
     <div className={cn("relative", className)}>
-      <DropdownMenu>
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"

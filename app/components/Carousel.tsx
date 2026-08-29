@@ -130,7 +130,7 @@ export default function CircularCarousel({ images, autoPlayInterval = 3000 }: Ca
               }}
               // UPDATED WIDTHS:
               // Mobile: w-[85vw] prevents edge clipping and shows peeking neighbors
-              className="absolute w-[85vw] md:w-[50vw] aspect-video rounded-[1.5rem] md:rounded-[2.5rem] bg-gray-900 will-change-transform border-[1.5px]"
+              className="absolute w-[85vw] md:w-[50vw] aspect-video rounded-[1.5rem] md:rounded-[2.5rem] bg-slate-200 dark:bg-gray-900 will-change-transform border-[1.5px] border-slate-300/50 dark:border-white/10 shadow-xl"
               style={{
                 transformStyle: "preserve-3d",
                 backfaceVisibility: "hidden",
@@ -147,7 +147,7 @@ export default function CircularCarousel({ images, autoPlayInterval = 3000 }: Ca
                   className="w-full h-full object-cover pointer-events-none select-none"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 dark:to-black/60 pointer-events-none" />
               </div>
             </motion.div>
           );
@@ -158,18 +158,20 @@ export default function CircularCarousel({ images, autoPlayInterval = 3000 }: Ca
       {/* Always visible on both Mobile and Desktop */}
       <button
         onClick={handlePrev}
-        className="flex absolute left-4 md:left-8 z-50 p-3 md:p-4 rounded-full bg-black/20 md:bg-white/10 backdrop-blur-md border border-white/20 text-white 
-                   opacity-100 transition-all duration-300 hover:bg-white/20 hover:scale-110 active:scale-95 shadow-lg"
+        aria-label="Previous slide"
+        className="flex absolute left-2 sm:left-4 md:left-8 z-50 p-2 sm:p-3 md:p-4 rounded-full bg-slate-900/60 dark:bg-black/20 md:bg-slate-900/40 md:dark:bg-white/10 backdrop-blur-md border border-slate-700/40 dark:border-white/20 text-white 
+                   opacity-100 transition-all duration-300 hover:bg-slate-900/80 dark:hover:bg-white/20 hover:scale-110 active:scale-95 shadow-lg"
       >
-        <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
+        <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />
       </button>
 
       <button
         onClick={handleNext}
-        className="flex absolute right-4 md:right-8 z-50 p-3 md:p-4 rounded-full bg-black/20 md:bg-white/10 backdrop-blur-md border border-white/20 text-white 
-                   opacity-100 transition-all duration-300 hover:bg-white/20 hover:scale-110 active:scale-95 shadow-lg"
+        aria-label="Next slide"
+        className="flex absolute right-2 sm:right-4 md:right-8 z-50 p-2 sm:p-3 md:p-4 rounded-full bg-slate-900/60 dark:bg-black/20 md:bg-slate-900/40 md:dark:bg-white/10 backdrop-blur-md border border-slate-700/40 dark:border-white/20 text-white 
+                   opacity-100 transition-all duration-300 hover:bg-slate-900/80 dark:hover:bg-white/20 hover:scale-110 active:scale-95 shadow-lg"
       >
-        <ChevronRight className="w-8 h-8" />
+        <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />
       </button>
 
       {/* --- GOOGLE COLORED DOTS --- */}
@@ -189,7 +191,7 @@ export default function CircularCarousel({ images, autoPlayInterval = 3000 }: Ca
               className={`h-2 md:h-2.5 rounded-full transition-all duration-500 ${
                 isActive
                   ? "w-6 md:w-8"
-                  : "w-2 md:w-2.5 bg-white/30 hover:bg-white/50"
+                  : "w-2 md:w-2.5 bg-slate-400/60 dark:bg-white/30 hover:bg-slate-600 dark:hover:bg-white/50"
               }`}
             />
           );

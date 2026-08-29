@@ -153,7 +153,7 @@ const TeamSelector: React.FC = () => {
             const mtClass = ["mt-0", "mt-12", "mt-24", "mt-8", "mt-16"][colIndex % 5];
             const sliceStart = (colIndex * 10) % Math.max(1, safeMembers.length - 10);
             const sliceEnd = sliceStart + 10;
-            
+
             return (
               <div key={colIndex} className={`w-[120px] md:w-[180px] shrink-0 ${mtClass}`}>
                 <InfiniteSlider direction="vertical" gap={16} speed={speed} reverse={reverse}>

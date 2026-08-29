@@ -6,10 +6,10 @@ interface INavLinks {
 
 const navlinks: INavLinks[] = [
   { text: "Home", to: "/", anchorId: "home" },
-  { text: "Events", to: "/events", anchorId: "events" },
+  { text: "Events", to: "/events" },
   { text: "Team", to: "/team" },
   { text: "Sophomore Interviews", to: "/sophomore-interviews" },
-  { text: "Projects", to: "/coming-soon" },
+  { text: "Projects", to: "/projects" },
   { text: "Contact Us", to: "/contact", anchorId: "contact" },
 ];
 
