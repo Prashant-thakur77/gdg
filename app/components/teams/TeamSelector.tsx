@@ -4,7 +4,7 @@ import type React from "react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ProfileCard from "./ProfileCard";
-import { InfiniteSlider } from "../ui/infinite-slider";
+
 
 interface TeamMember {
   image: string;
@@ -144,7 +144,7 @@ const TeamSelector: React.FC = () => {
 
   return (
     <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-48 sm:pt-56 pb-16 px-4 sm:px-6 lg:px-8 relative">
-      {/* Animated Background */}
+      {/* Animated Background - GPU Accelerated CSS Marquee */}
       {safeMembers.length > 0 && (
         <>
           <style>{`
@@ -162,7 +162,7 @@ const TeamSelector: React.FC = () => {
           <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10 dark:opacity-[0.05] flex gap-4 md:gap-8 justify-center min-w-[150vw] xl:min-w-[120vw] left-1/2 -translate-x-1/2 h-full">
             {Array.from({ length: 12 }).map((_, colIndex) => {
               const reverse = colIndex % 2 !== 0;
-              const speed = 25 + (colIndex % 4) * 10; // e.g., 25s, 35s, 45s
+              const speed = 25 + (colIndex % 4) * 10;
               const mtClass = ["mt-0", "mt-12", "mt-24", "mt-8"][colIndex % 4];
               const sliceStart = (colIndex * 10) % Math.max(1, safeMembers.length - 10);
               const sliceEnd = sliceStart + 10;
@@ -171,12 +171,18 @@ const TeamSelector: React.FC = () => {
 
               return (
                 <div key={colIndex} className={`w-[120px] md:w-[180px] shrink-0 ${mtClass}`}>
-                  <div 
+                  <div
                     className={`flex flex-col gap-4 md:gap-8 h-max ${reverse ? 'animate-marquee-down' : 'animate-marquee-up'}`}
-                    style={{ animationDuration: `${speed}s` }}
+                    style={{ animationDuration: `${speed}s`, willChange: "transform" }}
                   >
                     {duplicatedImages.map((m, i) => (
-                      <img key={`${colIndex}-${i}`} src={m.image} alt="" loading="eager" fetchPriority="high" className="w-full h-[120px] md:h-[180px] shrink-0 object-cover rounded-xl" />
+                      <img
+                        key={`${colIndex}-${i}`}
+                        src={m.image}
+                        alt=""
+                        loading="lazy"
+                        className="w-full h-[120px] md:h-[180px] shrink-0 object-cover rounded-xl pointer-events-none"
+                      />
                     ))}
                   </div>
                 </div>
@@ -223,15 +229,14 @@ const TeamSelector: React.FC = () => {
               Loading team members...
             </p>
           ) : (
-            <motion.div layout className="flex flex-wrap justify-center w-full gap-6 sm:gap-8 lg:gap-10">
+            <motion.div className="flex flex-wrap justify-center w-full gap-6 sm:gap-8 lg:gap-10">
               <AnimatePresence mode="popLayout">
                 {filteredMembers.map((member, index) => (
                   <motion.div
-                    layout
-                    initial={{ opacity: 0, y: 150, filter: "blur(20px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -150, filter: "blur(20px)" }}
-                    transition={{ duration: 1, type: "spring", bounce: 0.2, delay: index * 0.05 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.25, ease: "easeOut", delay: Math.min(index * 0.03, 0.25) }}
                     key={`${member.name}-${member.position}`}
                     className="flex justify-center shrink-0 w-full sm:w-[250px]"
                   >

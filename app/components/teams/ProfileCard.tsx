@@ -155,14 +155,14 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
           }}
         >
           {/* Blurred Background Image */}
-          {image && (
+          {isFlipped && image && (
             <img
               src={image}
               alt={name}
-              className="absolute inset-0 w-full h-full object-cover blur-lg scale-110 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover blur-md scale-105 pointer-events-none opacity-40"
             />
           )}
-          <div className="absolute inset-0 bg-black/60 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/90 via-neutral-950/95 to-black pointer-events-none" />
 
           {/* Top Row: Colored Dot + Flip Button */}
           <div className="relative z-10 flex items-center justify-between w-full">
