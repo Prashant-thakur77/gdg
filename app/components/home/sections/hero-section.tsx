@@ -3,6 +3,7 @@ import { cn, smoothScrollTo } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 import { BorderBeam } from "@/app/components/ui/border-beam";
 import Image from "next/image";
+import Link from "next/link";
 import { OrbitingGraphic } from "@/app/components/ui/floating-orbitals";
 import { BackgroundDecorativeCircles } from "@/app/components/ui/backgroundss";
 import { motion } from "framer-motion";
@@ -89,9 +90,9 @@ function BaseHeroSection(props: BaseHeroSectionProps) {
                     data-aos="fade-up"
                     data-aos-anchor-placement="center-bottom"
                 >
-                    <button 
+                    <Link 
+                        href="/events"
                         className="relative px-8 py-4 text-base font-semibold rounded-full bg-[#4285F4] dark:bg-white text-white dark:text-black hover:bg-gradient-to-r hover:from-[#EA4335] hover:via-[#FBBC05] hover:to-[#34A853] hover:text-white transition-all duration-500 hover:scale-105 hover:shadow-[0_0_30px_rgba(234,67,53,0.5)] flex items-center gap-3 group overflow-hidden" 
-                        onClick={() => window.location.href = "#events"}
                     >
                         Check out events !!
                         <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />
@@ -103,7 +104,7 @@ function BaseHeroSection(props: BaseHeroSectionProps) {
                             colorTo="#FBBC05"
                             delay={0}
                         />
-                    </button>
+                    </Link>
 
 
 

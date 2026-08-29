@@ -15,7 +15,7 @@ const lists = {
   "ABOUT US": [
     { title: "Home", anchorId: "home" },
     { title: "Team", anchorId: "team" },
-    { title: "Events", anchorId: "events" },
+    { title: "Events", link: "/events" },
   ],
   "GET INVOLVED": [
     { title: "GitHub", link: "https://github.com/GDSC-NITH" },
