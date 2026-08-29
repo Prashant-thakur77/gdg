@@ -3,6 +3,16 @@ import type { EventData } from "../types/events";
 export const events: (EventData & { id: string })[] = [
   // 2026 Events (Latest to Oldest)
   {
+    id: "genesis-2-0-2026",
+    year: "2026",
+    title: "GDG Genesis 2.0 — First-Year Orientation",
+    description: "Orientation and hands-on developer workshops for first-year students",
+    date: "August 26, 2026",
+    participants: "500+",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    details: "Genesis 2.0 served as GDG's flagship orientation and developer bootcamp for incoming first-year students. Building on Genesis 1.0, Genesis 2.0 introduced students to developer culture featuring specialized hands-on workshops on AI & Automation tools, cloud developer workflows, interactive tech quizzes, problem-solving games, and technical chapter onboarding.",
+  },
+  {
     id: "cryptex-ctf-2026",
     year: "2026",
     title: "GDG CTF / cryptex",

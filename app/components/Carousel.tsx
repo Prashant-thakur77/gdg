@@ -159,19 +159,19 @@ export default function CircularCarousel({ images, autoPlayInterval = 3000 }: Ca
       <button
         onClick={handlePrev}
         aria-label="Previous slide"
-        className="flex absolute left-4 md:left-8 z-50 p-3 md:p-4 rounded-full bg-slate-900/60 dark:bg-black/20 md:bg-slate-900/40 md:dark:bg-white/10 backdrop-blur-md border border-slate-700/40 dark:border-white/20 text-white 
+        className="flex absolute left-2 sm:left-4 md:left-8 z-50 p-2 sm:p-3 md:p-4 rounded-full bg-slate-900/60 dark:bg-black/20 md:bg-slate-900/40 md:dark:bg-white/10 backdrop-blur-md border border-slate-700/40 dark:border-white/20 text-white 
                    opacity-100 transition-all duration-300 hover:bg-slate-900/80 dark:hover:bg-white/20 hover:scale-110 active:scale-95 shadow-lg"
       >
-        <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
+        <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />
       </button>
 
       <button
         onClick={handleNext}
         aria-label="Next slide"
-        className="flex absolute right-4 md:right-8 z-50 p-3 md:p-4 rounded-full bg-slate-900/60 dark:bg-black/20 md:bg-slate-900/40 md:dark:bg-white/10 backdrop-blur-md border border-slate-700/40 dark:border-white/20 text-white 
+        className="flex absolute right-2 sm:right-4 md:right-8 z-50 p-2 sm:p-3 md:p-4 rounded-full bg-slate-900/60 dark:bg-black/20 md:bg-slate-900/40 md:dark:bg-white/10 backdrop-blur-md border border-slate-700/40 dark:border-white/20 text-white 
                    opacity-100 transition-all duration-300 hover:bg-slate-900/80 dark:hover:bg-white/20 hover:scale-110 active:scale-95 shadow-lg"
       >
-        <ChevronRight className="w-8 h-8" />
+        <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />
       </button>
 
       {/* --- GOOGLE COLORED DOTS --- */}
