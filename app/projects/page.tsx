@@ -21,9 +21,9 @@ import {
   Megaphone,
   ShieldCheck,
   Video,
-  PenTool,
   Terminal,
-  Cpu
+  Activity,
+  Zap
 } from "lucide-react";
 import SciFiProjectCard from "../components/SciFiCard";
 import { BackgroundDecorativeCircles } from "../components/ui/backgroundss";
@@ -32,7 +32,7 @@ import { projectsData, domainsData, type ProjectData, type DomainInfo } from "..
 
 const GOOGLE_COLORS = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"];
 
-// Minimalist Vector Domain Symbol Component
+// Highly Animated Minimalist Vector Domain Symbol Box
 const DomainVisualSymbol: React.FC<{ domain: DomainInfo; index: number }> = ({ domain, index }) => {
   const getIcon = () => {
     switch (domain.iconType) {
@@ -46,8 +46,6 @@ const DomainVisualSymbol: React.FC<{ domain: DomainInfo; index: number }> = ({ d
         return <Blocks className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
       case "palette":
         return <Palette className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
-      case "design":
-        return <PenTool className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
       case "code":
         return <Binary className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
       case "megaphone":
@@ -65,53 +63,105 @@ const DomainVisualSymbol: React.FC<{ domain: DomainInfo; index: number }> = ({ d
     <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-neutral-950 border border-border/80 dark:border-white/10 p-6 flex flex-col justify-between shadow-lg group-hover:border-[var(--accent-color)] transition-all duration-500">
       {/* Background Subtle Tech Matrix Grid */}
       <div 
-        className="absolute inset-0 opacity-[0.07] dark:opacity-[0.12] pointer-events-none"
+        className="absolute inset-0 opacity-[0.08] dark:opacity-[0.14] pointer-events-none"
         style={{
           backgroundImage: `linear-gradient(${domain.accentColor} 1px, transparent 1px), linear-gradient(90deg, ${domain.accentColor} 1px, transparent 1px)`,
           backgroundSize: '24px 24px'
         }}
       />
 
-      {/* Ambient Radial Color Glow */}
-      <div
-        className="absolute -right-12 -top-12 w-48 h-48 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none"
+      {/* Dynamic Animated Ambient Radial Glows */}
+      <motion.div
+        animate={{
+          scale: [1, 1.25, 1],
+          opacity: [0.2, 0.45, 0.2]
+        }}
+        transition={{
+          duration: 4 + (index % 3),
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+        className="absolute -right-10 -top-10 w-48 h-48 rounded-full blur-3xl pointer-events-none"
         style={{ backgroundColor: domain.accentColor }}
       />
-      <div
-        className="absolute -left-12 -bottom-12 w-40 h-40 rounded-full blur-3xl opacity-10 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"
+      <motion.div
+        animate={{
+          scale: [1.2, 1, 1.2],
+          opacity: [0.15, 0.35, 0.15]
+        }}
+        transition={{
+          duration: 5 + (index % 2),
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+        className="absolute -left-10 -bottom-10 w-44 h-44 rounded-full blur-3xl pointer-events-none"
         style={{ backgroundColor: domain.accentColor }}
       />
+
+      {/* Cyber Laser Sweep Effect on Hover */}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
 
       {/* Top Meta Bar */}
       <div className="relative z-10 flex items-center justify-between">
-        <span
-          className="text-[10px] font-mono tracking-[0.25em] uppercase font-bold px-2.5 py-1 rounded-md bg-white/[0.06] backdrop-blur-md border border-white/10"
+        <motion.span
+          whileHover={{ scale: 1.05 }}
+          className="text-[10px] font-mono tracking-[0.25em] uppercase font-bold px-2.5 py-1 rounded-md bg-white/[0.06] backdrop-blur-md border border-white/10 shadow-sm"
           style={{ color: domain.accentColor }}
         >
           SEC_0{index + 1}
-        </span>
-        <div className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: domain.accentColor }} />
-          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">ACTIVE_TRACK</span>
+        </motion.span>
+        
+        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/50 border border-white/10 backdrop-blur-sm">
+          <span className="relative flex h-2 w-2">
+            <span 
+              className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+              style={{ backgroundColor: domain.accentColor }}
+            />
+            <span 
+              className="relative inline-flex rounded-full h-2 w-2"
+              style={{ backgroundColor: domain.accentColor }}
+            />
+          </span>
+          <span className="text-[9px] font-mono uppercase tracking-wider text-gray-300 font-semibold">
+            LIVE_TRACK
+          </span>
         </div>
       </div>
 
-      {/* Center Minimalist Icon Symbol with Halo */}
+      {/* Center Minimalist Icon Symbol with Floating Animation */}
       <div className="relative z-10 flex items-center justify-center my-auto">
-        <div 
-          className="p-5 rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-2xl transition-transform duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(0,0,0,0.8)]"
-          style={{ borderColor: `${domain.accentColor}33` }}
+        <motion.div 
+          animate={{
+            y: [0, -6, 0],
+          }}
+          transition={{
+            duration: 3.5 + (index % 3) * 0.5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="relative p-5 rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 shadow-2xl transition-all duration-500 group-hover:scale-115 group-hover:bg-white/[0.08]"
+          style={{ 
+            borderColor: `${domain.accentColor}44`,
+            boxShadow: `0 0 25px ${domain.accentColor}22`
+          }}
         >
+          {/* Animated Glow Ring Behind Icon */}
+          <div 
+            className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-500 -z-10"
+            style={{ backgroundColor: `${domain.accentColor}33` }}
+          />
           {getIcon()}
-        </div>
+        </motion.div>
       </div>
 
-      {/* Bottom Track Tagline */}
+      {/* Bottom Track Tagline & Arrow */}
       <div className="relative z-10 flex items-center justify-between pt-2 border-t border-white/10">
-        <span className="text-xs font-mono font-medium text-gray-400 truncate max-w-[80%]">
+        <span className="text-xs font-mono font-medium text-gray-300 truncate max-w-[80%]">
           {domain.tagline}
         </span>
-        <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+        <div className="w-6 h-6 rounded-full bg-white/[0.06] flex items-center justify-center text-gray-400 group-hover:text-white group-hover:bg-white/[0.15] group-hover:scale-110 transition-all">
+          <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </div>
       </div>
     </div>
   );
@@ -131,7 +181,6 @@ function ProjectsContent() {
     "AI / ML", 
     "Blockchain", 
     "UI / UX", 
-    "Design",
     "DSA", 
     "PR & Media", 
     "Cybersecurity",
@@ -176,7 +225,7 @@ function ProjectsContent() {
 
   return (
     <div className="relative min-h-screen bg-background text-foreground flex flex-col font-sans overflow-x-hidden transition-colors duration-300">
-      {/* Ambient background decoration */}
+      {/* Ambient decorative elements */}
       <BackgroundDecorativeCircles />
 
       <div className="relative z-10 w-full pb-16">
@@ -190,7 +239,7 @@ function ProjectsContent() {
             transition={{ duration: 0.5 }}
             className="relative z-10 flex flex-col items-center max-w-4xl"
           >
-            {/* Title with Code Brackets */}
+            {/* Title with Developer Brackets */}
             <div className="relative group">
               <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6">
                 <span className="text-4xl sm:text-6xl md:text-7xl font-black text-[#4285F4] font-mono select-none">&lt;</span>
@@ -438,49 +487,53 @@ function ProjectsContent() {
                 Innovation Discovery Hub
               </h2>
               <p className="text-muted-foreground font-mono text-xs sm:text-sm uppercase tracking-widest max-w-2xl">
-                The 10 core technical and creative domains powering GDG NIT Hamirpur.
+                The 9 core technical and creative tracks powering GDG NIT Hamirpur.
               </p>
             </header>
 
-            {/* Minimalist 9 Domains Grid */}
+            {/* Highly Animated 9 Domains Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {domainsData.map((item, i) => (
                 <motion.div
                   key={item.id}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
-                  className="flex flex-col space-y-5 group rounded-3xl p-6 border border-border/70 bg-card/60 backdrop-blur-xl hover:border-[var(--accent-color)] hover:shadow-2xl transition-all duration-400"
+                  viewport={{ once: true, amount: 0.15 }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
+                  className="flex flex-col space-y-5 group rounded-3xl p-6 border border-border/70 bg-card/60 backdrop-blur-xl hover:border-[var(--accent-color)] hover:shadow-2xl transition-all duration-400 cursor-default"
                   style={{ ["--accent-color" as any]: item.accentColor }}
                 >
-                  {/* Minimalist Vector Cyber Box Symbol */}
+                  {/* Highly Animated Vector Cyber Box Symbol */}
                   <DomainVisualSymbol domain={item} index={i} />
 
                   <div className="space-y-3">
-                    <h3 className="text-2xl font-black uppercase tracking-tight text-foreground group-hover:text-[var(--accent-color)] transition-colors">
-                      {item.domain}
+                    <h3 className="text-2xl font-black uppercase tracking-tight text-foreground group-hover:text-[var(--accent-color)] transition-colors flex items-center justify-between">
+                      <span>{item.domain}</span>
+                      <Sparkles className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[var(--accent-color)]" />
                     </h3>
                     <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {item.desc}
                     </p>
 
-                    {/* Skill Badges */}
+                    {/* Skill Badges with Hover Spring */}
                     <div className="flex flex-wrap gap-1.5 pt-2">
                       {item.skills.map((skill) => (
-                        <span
+                        <motion.span
                           key={skill}
-                          className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-muted/80 text-foreground border border-border/50"
+                          whileHover={{ scale: 1.08, y: -2 }}
+                          className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-muted/80 text-foreground border border-border/50 transition-colors hover:border-[var(--accent-color)] hover:text-[var(--accent-color)] cursor-pointer"
                         >
                           {skill}
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
 
+                    {/* Animated Progress Beam */}
                     <motion.div
-                      whileInView={{ width: [0, 60] }}
+                      whileInView={{ width: [0, 70] }}
                       transition={{ duration: 0.8 }}
-                      className="h-1 rounded-full mt-3"
+                      className="h-1 rounded-full mt-3 group-hover:w-full transition-all duration-500"
                       style={{ backgroundColor: item.accentColor }}
                     />
                   </div>
