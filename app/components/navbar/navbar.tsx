@@ -206,25 +206,28 @@ export const Navbar = () => {
                       exit={{ x: -50, opacity: 0 }}
                       transition={{ delay: 0.1 + idx * 0.05, duration: 0.4 }}
                     >
-                      <a
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setIsOpen(false);
-                          
-                          if (pathname === "/" && link.anchorId) {
-                            // On home page with anchor - smooth scroll
-                            smoothScrollTo(link.anchorId, 600);
-                          } else {
-                            // Navigate to different page
-                            router.push(link.to);
-                          }
-                        }}
-                        href={link.to}
-                        className="text-4xl md:text-6xl font-bold text-muted-foreground hover:text-(--hover-color) transition-colors duration-300 block w-max cursor-pointer"
-                        style={{ "--hover-color": hoverColor } as React.CSSProperties}
-                      >
-                        {link.text}
-                      </a>
+                      {link.anchorId && pathname === "/" ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsOpen(false);
+                            smoothScrollTo(link.anchorId!, 600);
+                          }}
+                          className="text-4xl md:text-6xl font-bold text-muted-foreground hover:text-(--hover-color) transition-colors duration-300 block w-max cursor-pointer text-left"
+                          style={{ "--hover-color": hoverColor } as React.CSSProperties}
+                        >
+                          {link.text}
+                        </button>
+                      ) : (
+                        <Link
+                          href={link.to}
+                          onClick={() => setIsOpen(false)}
+                          className="text-4xl md:text-6xl font-bold text-muted-foreground hover:text-(--hover-color) transition-colors duration-300 block w-max cursor-pointer"
+                          style={{ "--hover-color": hoverColor } as React.CSSProperties}
+                        >
+                          {link.text}
+                        </Link>
+                      )}
                     </motion.div>
                   );
                 })}

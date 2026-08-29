@@ -1,17 +1,14 @@
 "use client";
 
-import React from 'react';
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import React from "react";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 interface SciFiCardProps {
   title?: string;
+  category?: string;
   logoSrc?: string;
-  bgImageSrc?: string; // 👈 Iska use poore card ko cover karne ke liye hoga
   themeColor?: string;
   onClick?: () => void;
   className?: string;
@@ -19,8 +16,8 @@ interface SciFiCardProps {
 
 const SciFiCard: React.FC<SciFiCardProps> = ({
   title = "Project",
+  category,
   logoSrc,
-  bgImageSrc,
   themeColor = "#4285F4",
   onClick,
   className,
@@ -29,57 +26,78 @@ const SciFiCard: React.FC<SciFiCardProps> = ({
     <div
       onClick={onClick}
       className={cn(
-        "relative group w-full aspect-video cursor-pointer select-none",
-        "transition-transform duration-300 ease-out hover:scale-105", 
+        "relative group w-full aspect-[16/10] sm:aspect-video rounded-3xl overflow-hidden cursor-pointer select-none",
+        "border border-border/80 dark:border-white/15 bg-card/80 backdrop-blur-xl shadow-xl",
+        "transition-all duration-500 ease-out hover:scale-[1.03] hover:shadow-2xl",
         className
       )}
-      style={{ ["--theme-color" as any]: themeColor }}
+      style={{
+        ["--theme-color" as any]: themeColor,
+      }}
     >
-      {/* 1. BACKGROUND LAYER - Isko 100% cover ke liye set kiya hai */}
+      {/* Dynamic Theme Glow in Background */}
       <div 
-        className="absolute inset-0 z-0 bg-gray-900 transition-all duration-500 overflow-hidden"
-        style={{
-          clipPath: "polygon(10% 0, 90% 0, 100% 15%, 100% 85%, 90% 100%, 10% 100%, 0 85%, 0 15%)"
-        }}
-      >
-        {/* Default background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-800 to-black opacity-100" />
+        className="absolute -inset-2 rounded-3xl opacity-0 group-hover:opacity-40 transition-opacity duration-500 blur-xl pointer-events-none"
+        style={{ background: `radial-gradient(circle, ${themeColor} 0%, transparent 70%)` }}
+      />
 
-        {/* 🛠️ PROJECT IMAGE: Default visible (opacity-60) and covers everything */}
+      {/* 1. Full Image Showcase Area */}
+      <div className="absolute inset-0 z-0 overflow-hidden bg-neutral-950/80 dark:bg-black/90">
         {logoSrc && (
-          <div 
-            className="absolute inset-0 bg-cover bg-center transition-all duration-700 opacity-60 group-hover:opacity-100 group-hover:scale-110"
-            style={{ backgroundImage: `url(${logoSrc})` }}
-          />
+          <div className="relative w-full h-full p-2 sm:p-3 flex items-center justify-center">
+            {/* Background blurred glow of the image */}
+            <div 
+              className="absolute inset-0 bg-cover bg-center opacity-30 blur-2xl scale-125 transition-transform duration-700 group-hover:scale-135"
+              style={{ backgroundImage: `url(${logoSrc})` }}
+            />
+            {/* Main crisp unclipped image */}
+            <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-inner flex items-center justify-center">
+              <img
+                src={logoSrc}
+                alt={title}
+                className="w-full h-full object-cover sm:object-contain object-center transition-all duration-700 group-hover:scale-105"
+              />
+            </div>
+          </div>
         )}
-        
-        {/* Overlay to keep text readable */}
-        <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500" />
+
+        {/* Smooth Bottom Gradient Overlay for typography readability */}
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/95 via-black/60 to-transparent pointer-events-none" />
       </div>
 
-      {/* 2. SVG BORDER OVERLAY */}
-      <svg
-        className="absolute inset-0 z-20 w-full h-full pointer-events-none drop-shadow-[0_0_8px_var(--theme-color)]"
-        viewBox="0 0 400 250"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M40,5 L360,5 L395,40 L395,210 L360,245 L40,245 L5,210 L5,40 Z"
-          stroke="var(--theme-color)"
-          strokeWidth="3"
-          vectorEffect="non-scaling-stroke"
-          className="opacity-90 transition-opacity duration-300"
-        />
-      </svg>
+      {/* 2. Top Bar: Category Pill & Floating Arrow */}
+      <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+        {category && (
+          <span
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase bg-black/75 backdrop-blur-md text-white border shadow-md"
+            style={{ borderColor: `${themeColor}66`, color: themeColor }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: themeColor }} />
+            {category}
+          </span>
+        )}
 
-      {/* 3. CONTENT LAYER */}
-      <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 text-center">
-        <h2 className="text-2xl font-bold uppercase tracking-widest text-white drop-shadow-[0_2px_10px_rgba(0,0,0,1)] font-orbitron">
+        <div className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-70 group-hover:opacity-100 group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all shadow-md">
+          <ArrowUpRight className="w-4 h-4" />
+        </div>
+      </div>
+
+      {/* 3. Bottom Content: Title & Action Indicator */}
+      <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-6 flex flex-col justify-end text-left">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] mb-1 group-hover:translate-x-1 transition-transform">
           {title}
         </h2>
+        <div className="flex items-center gap-2 text-xs font-mono text-gray-300 opacity-90 group-hover:opacity-100 transition-opacity">
+          <span style={{ color: themeColor }} className="font-semibold">Explore Specifications</span>
+          <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+        </div>
       </div>
+
+      {/* 4. Active Theme Border Indicator on Hover */}
+      <div 
+        className="absolute inset-0 rounded-3xl border-2 border-transparent transition-colors duration-300 pointer-events-none"
+        style={{ borderColor: `${themeColor}44` }}
+      />
     </div>
   );
 };
