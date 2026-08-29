@@ -16,15 +16,15 @@ function getPrimaryColor(): string {
 
   const isDark = document.documentElement.classList.contains("dark")
   // Dark mode: Bright Red (RGB)
-  // Light mode: Deep Blood Red (RGB)
-  return isDark ? "255, 30, 30" : "150, 0, 0"
+  // Light mode: Google / Vivid Red (RGB)
+  return isDark ? "255, 30, 30" : "220, 38, 38"
 }
 
 // Helper function to get blend mode based on theme
 function getBlendMode(): string {
   if (typeof window === "undefined") return "screen"
   const isDark = document.documentElement.classList.contains("dark")
-  // 'screen' makes the red glow on dark backgrounds
+  // 'screen' makes the red glow on dark backgrounds, 'multiply' renders crisp red on light backgrounds
   return isDark ? "screen" : "multiply"
 }
 
