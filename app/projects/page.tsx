@@ -12,15 +12,107 @@ import {
   Layers, 
   Filter,
   ArrowUpRight,
+  Globe,
+  Smartphone,
+  BrainCircuit,
+  Blocks,
+  Palette,
+  Binary,
+  Megaphone,
+  ShieldCheck,
+  Video,
   Terminal,
-  Grid
+  Cpu
 } from "lucide-react";
 import SciFiProjectCard from "../components/SciFiCard";
 import { BackgroundDecorativeCircles } from "../components/ui/backgroundss";
 import Footer from "../components/footer";
-import { projectsData, domainsData, type ProjectData } from "../data/projects-data";
+import { projectsData, domainsData, type ProjectData, type DomainInfo } from "../data/projects-data";
 
 const GOOGLE_COLORS = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"];
+
+// Minimalist Vector Domain Symbol Component
+const DomainVisualSymbol: React.FC<{ domain: DomainInfo; index: number }> = ({ domain, index }) => {
+  const getIcon = () => {
+    switch (domain.iconType) {
+      case "globe":
+        return <Globe className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "smartphone":
+        return <Smartphone className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "brain":
+        return <BrainCircuit className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "blocks":
+        return <Blocks className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "palette":
+        return <Palette className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "code":
+        return <Binary className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "megaphone":
+        return <Megaphone className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "shield":
+        return <ShieldCheck className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      case "video":
+        return <Video className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+      default:
+        return <Code2 className="w-12 h-12 stroke-[1.5]" style={{ color: domain.accentColor }} />;
+    }
+  };
+
+  return (
+    <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-neutral-950 border border-border/80 dark:border-white/10 p-6 flex flex-col justify-between shadow-lg group-hover:border-[var(--accent-color)] transition-all duration-500">
+      {/* Background Subtle Tech Matrix Grid */}
+      <div 
+        className="absolute inset-0 opacity-[0.07] dark:opacity-[0.12] pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(${domain.accentColor} 1px, transparent 1px), linear-gradient(90deg, ${domain.accentColor} 1px, transparent 1px)`,
+          backgroundSize: '24px 24px'
+        }}
+      />
+
+      {/* Ambient Radial Color Glow */}
+      <div
+        className="absolute -right-12 -top-12 w-48 h-48 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none"
+        style={{ backgroundColor: domain.accentColor }}
+      />
+      <div
+        className="absolute -left-12 -bottom-12 w-40 h-40 rounded-full blur-3xl opacity-10 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"
+        style={{ backgroundColor: domain.accentColor }}
+      />
+
+      {/* Top Meta Bar */}
+      <div className="relative z-10 flex items-center justify-between">
+        <span
+          className="text-[10px] font-mono tracking-[0.25em] uppercase font-bold px-2.5 py-1 rounded-md bg-white/[0.06] backdrop-blur-md border border-white/10"
+          style={{ color: domain.accentColor }}
+        >
+          SEC_0{index + 1}
+        </span>
+        <div className="flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: domain.accentColor }} />
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">ACTIVE_TRACK</span>
+        </div>
+      </div>
+
+      {/* Center Minimalist Icon Symbol with Halo */}
+      <div className="relative z-10 flex items-center justify-center my-auto">
+        <div 
+          className="p-5 rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-2xl transition-transform duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(0,0,0,0.8)]"
+          style={{ borderColor: `${domain.accentColor}33` }}
+        >
+          {getIcon()}
+        </div>
+      </div>
+
+      {/* Bottom Track Tagline */}
+      <div className="relative z-10 flex items-center justify-between pt-2 border-t border-white/10">
+        <span className="text-xs font-mono font-medium text-gray-400 truncate max-w-[80%]">
+          {domain.tagline}
+        </span>
+        <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+      </div>
+    </div>
+  );
+};
 
 function ProjectsContent() {
   const [mounted, setMounted] = useState(false);
@@ -33,12 +125,13 @@ function ProjectsContent() {
     "All", 
     "Web Development", 
     "App Development", 
-    "AI/ML", 
+    "AI / ML", 
     "Blockchain", 
-    "UI/UX", 
+    "UI / UX", 
     "DSA", 
     "PR & Media", 
-    "Cybersecurity"
+    "Cybersecurity",
+    "Video Editing"
   ];
 
   // Auto advance carousel
@@ -69,15 +162,17 @@ function ProjectsContent() {
   const filteredProjects = filterCategory === "All"
     ? projectsData
     : projectsData.filter((p) => {
-        if (filterCategory === "AI/ML") return p.category.includes("AI") || p.category.includes("ML");
+        if (filterCategory === "AI / ML" || filterCategory === "AI/ML") return p.category.includes("AI") || p.category.includes("ML");
         if (filterCategory === "Blockchain") return p.category.includes("Blockchain") || p.category.includes("Web3");
         if (filterCategory === "Cybersecurity") return p.category.includes("Cybersec") || p.category.includes("IoT");
+        if (filterCategory === "Web Development") return p.category.includes("Web") || p.techStack.includes("Next.js");
+        if (filterCategory === "App Development") return p.category.includes("App");
         return p.category.toLowerCase().includes(filterCategory.toLowerCase());
       });
 
   return (
     <div className="relative min-h-screen bg-background text-foreground flex flex-col font-sans overflow-x-hidden transition-colors duration-300">
-      {/* Ambient decorative elements */}
+      {/* Ambient background decoration */}
       <BackgroundDecorativeCircles />
 
       <div className="relative z-10 w-full pb-16">
@@ -91,7 +186,7 @@ function ProjectsContent() {
             transition={{ duration: 0.5 }}
             className="relative z-10 flex flex-col items-center max-w-4xl"
           >
-            {/* Title with Developer Brackets */}
+            {/* Title with Code Brackets */}
             <div className="relative group">
               <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6">
                 <span className="text-4xl sm:text-6xl md:text-7xl font-black text-[#4285F4] font-mono select-none">&lt;</span>
@@ -112,9 +207,9 @@ function ProjectsContent() {
 
             {/* Subtitle */}
             <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed font-medium px-4">
-              Explore open-source innovations, autonomous robotic systems, 
-              <span className="text-[#4285F4] font-semibold mx-1">AI/ML intelligence</span>, and 
-              <span className="text-[#EA4335] font-semibold mx-1">Web3 protocols</span> engineered by student developers at GDG NIT Hamirpur.
+              Where <span className="text-[#4285F4] font-semibold">Logic Meets Creativity</span>. Explore flagship innovations,
+              autonomous robotics, <span className="text-[#EA4335] font-semibold">AI/ML intelligence</span>, 
+              <span className="text-[#34A853] font-semibold"> Web3 protocols</span>, and digital tools built by developers at GDG NIT Hamirpur.
             </p>
 
             {/* Google Color Dots */}
@@ -249,7 +344,7 @@ function ProjectsContent() {
             </div>
           </div>
 
-          {/* Clean Full-Image Project Grid */}
+          {/* Full-Image Project Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project, idx) => (
               <motion.div
@@ -324,7 +419,7 @@ function ProjectsContent() {
         </section>
 
         {/* ============================================================ */}
-        {/* 4. INNOVATION DISCOVERY HUB (ALL 8 DOMAINS)                  */}
+        {/* 4. INNOVATION DISCOVERY HUB (ALL 9 DOMAINS)                  */}
         {/* ============================================================ */}
         <section className="relative w-full py-16 bg-muted/20 border-t border-border/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -332,50 +427,37 @@ function ProjectsContent() {
               <div className="flex items-center justify-center md:justify-start gap-2">
                 <Code2 className="w-5 h-5 text-[#EA4335]" />
                 <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#EA4335]">
-                  Exploration Hub
+                  Domain Tracks
                 </span>
               </div>
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter italic text-foreground">
                 Innovation Discovery Hub
               </h2>
               <p className="text-muted-foreground font-mono text-xs sm:text-sm uppercase tracking-widest max-w-2xl">
-                The 8 core domains powering GDG NIT Hamirpur's developer ecosystem and initiatives.
+                The 9 core technical and creative domains powering GDG NIT Hamirpur.
               </p>
             </header>
 
-            {/* 8 Domains Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-12 gap-y-16">
+            {/* Minimalist 9 Domains Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {domainsData.map((item, i) => (
                 <motion.div
-                  key={item.domain}
+                  key={item.id}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: (i % 4) * 0.1 }}
-                  className="flex flex-col space-y-5 group rounded-3xl p-4 sm:p-6 border border-border/60 bg-card/40 backdrop-blur-md hover:border-[var(--accent-color)] hover:shadow-xl transition-all"
+                  transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
+                  className="flex flex-col space-y-5 group rounded-3xl p-6 border border-border/70 bg-card/60 backdrop-blur-xl hover:border-[var(--accent-color)] hover:shadow-2xl transition-all duration-400"
                   style={{ ["--accent-color" as any]: item.accentColor }}
                 >
-                  <div className="w-full aspect-video rounded-2xl overflow-hidden relative border border-border bg-neutral-950 shadow-md">
-                    <img
-                      src={item.img}
-                      alt={item.domain}
-                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                    
-                    <span
-                      className="absolute top-4 left-4 text-xs font-mono tracking-[0.25em] uppercase font-bold px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-white border border-white/10"
-                      style={{ color: item.accentColor }}
-                    >
-                      Sector_0{i + 1}
-                    </span>
-                  </div>
+                  {/* Minimalist Vector Cyber Box Symbol */}
+                  <DomainVisualSymbol domain={item} index={i} />
 
                   <div className="space-y-3">
-                    <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-foreground">
+                    <h3 className="text-2xl font-black uppercase tracking-tight text-foreground group-hover:text-[var(--accent-color)] transition-colors">
                       {item.domain}
                     </h3>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {item.desc}
                     </p>
 
@@ -384,7 +466,7 @@ function ProjectsContent() {
                       {item.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-medium bg-muted text-foreground border border-border/50"
+                          className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-muted/80 text-foreground border border-border/50"
                         >
                           {skill}
                         </span>
@@ -392,9 +474,9 @@ function ProjectsContent() {
                     </div>
 
                     <motion.div
-                      whileInView={{ width: [0, 80] }}
+                      whileInView={{ width: [0, 60] }}
                       transition={{ duration: 0.8 }}
-                      className="h-1 rounded-full mt-2"
+                      className="h-1 rounded-full mt-3"
                       style={{ backgroundColor: item.accentColor }}
                     />
                   </div>

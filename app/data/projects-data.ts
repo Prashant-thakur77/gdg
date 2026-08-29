@@ -173,77 +173,105 @@ The platform also includes a live operations dashboard for creating geofences, v
 ];
 
 export interface DomainInfo {
+  id: string;
   domain: string;
-  img: string;
+  iconType: "globe" | "smartphone" | "brain" | "blocks" | "palette" | "code" | "megaphone" | "shield" | "video";
   color: string;
   accentColor: string;
+  tagline: string;
   desc: string;
   skills: string[];
 }
 
 export const domainsData: DomainInfo[] = [
   {
+    id: "web-dev",
     domain: "Web Development",
-    img: "/web-dev.png",
+    iconType: "globe",
     color: "border-[#4285F4]",
     accentColor: "#4285F4",
-    desc: "Building scalable, high-performance web architectures using Next.js, React, TypeScript, and modern full-stack cloud ecosystems.",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "REST / GraphQL"]
+    tagline: "High-Performance Full-Stack Web Ecosystems",
+    desc: "Building scalable, accessible, and ultra-fast web architectures using Next.js, React, TypeScript, server actions, and cloud microservices.",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "REST / GraphQL", "SSR / ISR"]
   },
   {
+    id: "app-dev",
     domain: "App Development",
-    img: "/app-dev.png",
+    iconType: "smartphone",
     color: "border-[#EA4335]",
     accentColor: "#EA4335",
-    desc: "Crafting intuitive, cross-platform mobile experiences with Flutter, React Native, and Firebase across Android and iOS platforms.",
-    skills: ["Flutter", "Dart", "React Native", "Firebase", "Android Jetpack", "State Management"]
+    tagline: "Cross-Platform Mobile Engineering",
+    desc: "Crafting fluid, native-feel mobile applications with Flutter, React Native, Kotlin, and Firebase for Android and iOS devices.",
+    skills: ["Flutter", "Dart", "React Native", "Firebase", "Android SDK", "State Management", "Offline Sync"]
   },
   {
+    id: "ai-ml",
     domain: "AI / ML",
-    img: "/ai-robot.png",
+    iconType: "brain",
     color: "border-[#FBBC05]",
     accentColor: "#FBBC05",
-    desc: "Designing intelligent systems with PyTorch, TensorFlow, Google Gemini, GenAI agents, and deep neural network architectures.",
-    skills: ["PyTorch", "TensorFlow", "Google Gemini ADK", "LLMs & RAG", "Computer Vision", "GNNs"]
+    tagline: "Intelligent Agentic Systems & Deep Learning",
+    desc: "Designing neural networks, computer vision pipelines, multi-agent frameworks with Google Gemini ADK, and graph machine learning models.",
+    skills: ["PyTorch", "TensorFlow", "Google Gemini ADK", "LLMs & RAG", "Computer Vision", "GNNs", "LangChain"]
   },
   {
+    id: "blockchain",
     domain: "Blockchain",
-    img: "/blockchain-tech.png",
+    iconType: "blocks",
     color: "border-[#34A853]",
     accentColor: "#34A853",
-    desc: "Developing decentralized applications (dApps), smart contracts, and cryptographic protocols on Ethereum and Web3 networks.",
-    skills: ["Ethereum", "Solidity", "Smart Contracts", "Web3.js / Ethers", "DeFi Protocols", "Hardhat"]
+    tagline: "Decentralized Protocols & Smart Contracts",
+    desc: "Developing verifiable Web3 protocols, Ethereum smart contracts, and dApps for transparent civic governance and asset tracking.",
+    skills: ["Ethereum", "Solidity", "Smart Contracts", "Web3.js / Ethers", "DeFi", "Hardhat", "Zero Knowledge"]
   },
   {
+    id: "ui-ux",
     domain: "UI / UX",
-    img: "/uiux.png",
+    iconType: "palette",
     color: "border-[#4285F4]",
     accentColor: "#4285F4",
-    desc: "Crafting accessible, human-centered digital experiences, comprehensive design systems, interactive prototypes, and wireframes.",
-    skills: ["Figma", "User Research", "Wireframing", "Design Systems", "Prototyping", "Accessibility"]
+    tagline: "Human-Centered Design Systems",
+    desc: "Transforming complex logic into intuitive, visually stunning interfaces through user research, Figma design systems, and rapid prototyping.",
+    skills: ["Figma", "Design Systems", "User Research", "Wireframing", "Micro-Interactions", "Accessibility (a11y)"]
   },
   {
+    id: "dsa",
     domain: "DSA",
-    img: "/assets/Coding.jpg",
+    iconType: "code",
     color: "border-[#EA4335]",
     accentColor: "#EA4335",
-    desc: "Mastering competitive programming, core algorithmic problem solving, graph algorithms, and efficient data structure design.",
-    skills: ["C++", "Competitive Programming", "Graph Theory", "Dynamic Programming", "Trees & Heaps", "Codeforces"]
+    tagline: "Algorithms & Competitive Programming",
+    desc: "Honing algorithmic mastery, graph algorithms, dynamic programming, and computational efficiency for premier coding arenas.",
+    skills: ["C++", "Competitive Programming", "Graph Theory", "Dynamic Programming", "Trees & Heaps", "Codeforces / LeetCode"]
   },
   {
+    id: "pr-media",
     domain: "PR & Media",
-    img: "/assets/about.png",
+    iconType: "megaphone",
     color: "border-[#FBBC05]",
     accentColor: "#FBBC05",
-    desc: "Leading community outreach, brand storytelling, event documentation, visual media production, and social engagement.",
-    skills: ["Brand Strategy", "Content Writing", "Event Management", "Public Relations", "Video Production", "Community"]
+    tagline: "Community Outreach & Brand Storytelling",
+    desc: "Leading GDG chapter brand advocacy, technical writing, public relations, sponsorship relations, and developer community engagement.",
+    skills: ["Brand Strategy", "Technical Writing", "Public Relations", "Event Management", "Community Growth", "Podcasts"]
   },
   {
+    id: "cybersecurity",
     domain: "Cybersecurity",
-    img: "/assets/abyss_art.png",
+    iconType: "shield",
     color: "border-[#34A853]",
     accentColor: "#34A853",
-    desc: "Securing systems through vulnerability assessments, penetration testing, cryptography, network defense, and CTF challenges.",
-    skills: ["CTF (Capture The Flag)", "Network Security", "Cryptography", "Reverse Engineering", "Web Exploitation", "Pen Testing"]
+    tagline: "Threat Intelligence, Defense & CTF",
+    desc: "Safeguarding digital infrastructure through vulnerability audits, penetration testing, cryptography, binary analysis, and Capture The Flag competitions.",
+    skills: ["CTF (Capture The Flag)", "Network Defense", "Cryptography", "Reverse Engineering", "Web Exploitation", "Pen Testing"]
+  },
+  {
+    id: "video-editing",
+    domain: "Video Editing",
+    iconType: "video",
+    color: "border-[#EA4335]",
+    accentColor: "#EA4335",
+    tagline: "Motion Graphics, Cinematic VFX & Post-Production",
+    desc: "Crafting captivating chapter trailers, event aftermovies, developer tutorials, 3D motion graphics, and high-impact visual narratives.",
+    skills: ["Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Color Grading", "Motion Graphics", "Sound Design", "3D VFX"]
   }
 ];
