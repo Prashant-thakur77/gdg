@@ -1,7 +1,6 @@
 "use client";
 
-import type React from "react";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ProfileCard from "./ProfileCard";
 
@@ -89,10 +88,81 @@ const CATEGORIES = [
   { id: "Volunteers", label: "Volunteers", icon: "🤝" }
 ];
 
+const AnimatedBackground = memo(({ safeMembers, isPageVisible }: { safeMembers: TeamMember[], isPageVisible: boolean }) => {
+  if (!safeMembers || safeMembers.length === 0) return null;
+
+  return (
+    <>
+      <style>{`
+        @keyframes marquee-up {
+          0% { transform: translateY(0); }
+          100% { transform: translateY(-50%); }
+        }
+        @keyframes marquee-down {
+          0% { transform: translateY(-50%); }
+          100% { transform: translateY(0); }
+        }
+        .animate-marquee-up { 
+          animation: marquee-up linear infinite; 
+          will-change: transform;
+          backface-visibility: hidden;
+        }
+        .animate-marquee-down { 
+          animation: marquee-down linear infinite; 
+          will-change: transform;
+          backface-visibility: hidden;
+        }
+      `}</style>
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10 dark:opacity-[0.05] flex gap-4 md:gap-8 justify-center min-w-[150vw] xl:min-w-[120vw] left-1/2 -translate-x-1/2 h-full">
+        {Array.from({ length: 12 }).map((_, colIndex) => {
+          const reverse = colIndex % 2 !== 0;
+          const speed = 25 + (colIndex % 4) * 10;
+          const mtClass = ["mt-0", "mt-12", "mt-24", "mt-8"][colIndex % 4];
+          const sliceStart = (colIndex * 6) % Math.max(1, safeMembers.length - 6);
+          const sliceEnd = sliceStart + 6;
+          const columnImages = safeMembers.slice(sliceStart, sliceEnd);
+          const duplicatedImages = [...columnImages, ...columnImages];
+
+          return (
+            <div key={colIndex} className={`w-[120px] md:w-[180px] shrink-0 ${mtClass}`}>
+              <div
+                className={`flex flex-col gap-4 md:gap-8 h-max ${reverse ? 'animate-marquee-down' : 'animate-marquee-up'}`}
+                style={{ 
+                  animationDuration: `${speed}s`, 
+                  willChange: "transform",
+                  animationPlayState: isPageVisible ? 'running' : 'paused' 
+                }}
+              >
+                {duplicatedImages.map((m, i) => (
+                  <img 
+                    key={`${colIndex}-${i}`} 
+                    src={m.image} 
+                    alt="" 
+                    loading={i < 4 ? "eager" : "lazy"} 
+                    className="w-full h-[120px] md:h-[180px] shrink-0 object-cover rounded-xl pointer-events-none" 
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+});
+
 const TeamSelector: React.FC = () => {
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [activeCategory, setActiveCategory] = useState("Leadership");
+  const [isPageVisible, setIsPageVisible] = useState(true);
+  const [isBackgroundReady, setIsBackgroundReady] = useState(false);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => setIsPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, []);
 
   // Fetch team data from JSON file
   useEffect(() => {
@@ -105,6 +175,8 @@ const TeamSelector: React.FC = () => {
         console.error('Error fetching team data:', error);
       } finally {
         setIsLoading(false);
+        // Defer background rendering slightly to allow main UI to paint first
+        setTimeout(() => setIsBackgroundReady(true), 150);
       }
     };
 
@@ -145,59 +217,8 @@ const TeamSelector: React.FC = () => {
   return (
     <div className="bg-neutral-50 dark:bg-neutral-950 min-h-screen pt-48 sm:pt-56 pb-16 px-4 sm:px-6 lg:px-8 relative">
       {/* Animated Background - GPU Accelerated CSS Marquee */}
-      {safeMembers.length > 0 && (
-        <>
-          <style>{`
-            @keyframes marquee-up {
-              0% { transform: translateY(0); }
-              100% { transform: translateY(-50%); }
-            }
-            @keyframes marquee-down {
-              0% { transform: translateY(-50%); }
-              100% { transform: translateY(0); }
-            }
-            .animate-marquee-up { 
-              animation: marquee-up linear infinite; 
-              will-change: transform;
-              backface-visibility: hidden;
-            }
-            .animate-marquee-down { 
-              animation: marquee-down linear infinite; 
-              will-change: transform;
-              backface-visibility: hidden;
-            }
-          `}</style>
-          <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10 dark:opacity-[0.05] flex gap-4 md:gap-8 justify-center min-w-[150vw] xl:min-w-[120vw] left-1/2 -translate-x-1/2 h-full">
-            {Array.from({ length: 12 }).map((_, colIndex) => {
-              const reverse = colIndex % 2 !== 0;
-              const speed = 25 + (colIndex % 4) * 10;
-              const mtClass = ["mt-0", "mt-12", "mt-24", "mt-8"][colIndex % 4];
-              const sliceStart = (colIndex * 10) % Math.max(1, safeMembers.length - 10);
-              const sliceEnd = sliceStart + 10;
-              const columnImages = safeMembers.slice(sliceStart, sliceEnd);
-              const duplicatedImages = [...columnImages, ...columnImages];
-
-              return (
-                <div key={colIndex} className={`w-[120px] md:w-[180px] shrink-0 ${mtClass}`}>
-                  <div
-                    className={`flex flex-col gap-4 md:gap-8 h-max ${reverse ? 'animate-marquee-down' : 'animate-marquee-up'}`}
-                    style={{ animationDuration: `${speed}s`, willChange: "transform" }}
-                  >
-                    {duplicatedImages.map((m, i) => (
-                      <img 
-                        key={`${colIndex}-${i}`} 
-                        src={m.image} 
-                        alt="" 
-                        loading={i < 4 ? "eager" : "lazy"} 
-                        className="w-full h-[120px] md:h-[180px] shrink-0 object-cover rounded-xl pointer-events-none" 
-                      />
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </>
+      {isBackgroundReady && safeMembers.length > 0 && (
+        <AnimatedBackground safeMembers={safeMembers} isPageVisible={isPageVisible} />
       )}
 
       <div className="max-w-7xl mx-auto relative z-10">
