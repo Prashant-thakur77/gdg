@@ -156,8 +156,16 @@ const TeamSelector: React.FC = () => {
               0% { transform: translateY(-50%); }
               100% { transform: translateY(0); }
             }
-            .animate-marquee-up { animation: marquee-up linear infinite; }
-            .animate-marquee-down { animation: marquee-down linear infinite; }
+            .animate-marquee-up { 
+              animation: marquee-up linear infinite; 
+              will-change: transform;
+              backface-visibility: hidden;
+            }
+            .animate-marquee-down { 
+              animation: marquee-down linear infinite; 
+              will-change: transform;
+              backface-visibility: hidden;
+            }
           `}</style>
           <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10 dark:opacity-[0.05] flex gap-4 md:gap-8 justify-center min-w-[150vw] xl:min-w-[120vw] left-1/2 -translate-x-1/2 h-full">
             {Array.from({ length: 12 }).map((_, colIndex) => {
@@ -176,7 +184,13 @@ const TeamSelector: React.FC = () => {
                     style={{ animationDuration: `${speed}s` }}
                   >
                     {duplicatedImages.map((m, i) => (
-                      <img key={`${colIndex}-${i}`} src={m.image} alt="" loading="eager" fetchPriority="high" className="w-full h-[120px] md:h-[180px] shrink-0 object-cover rounded-xl" />
+                      <img 
+                        key={`${colIndex}-${i}`} 
+                        src={m.image} 
+                        alt="" 
+                        loading={i < 4 ? "eager" : "lazy"} 
+                        className="w-full h-[120px] md:h-[180px] shrink-0 object-cover rounded-xl" 
+                      />
                     ))}
                   </div>
                 </div>
