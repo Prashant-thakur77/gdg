@@ -41,6 +41,11 @@ export const appConfig = {
       href: "/projects",
       type: "link",
     },
+    {
+      title: "Contact",
+      href: "/contact",
+      type: "link",
+    },
   ] as LinkNavLinksType[],
   members: [],
 };
@@ -82,7 +87,7 @@ export const orgConfig = {
   },
   contact: {
     email: "registrar@nith.ac.in",
-    phone: "+91-1972-254001",
+    phone: "+91 70181 33694",
     fax: "+91-1972-223834",
   },
 };

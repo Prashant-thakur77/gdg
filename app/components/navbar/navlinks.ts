@@ -9,7 +9,7 @@ const navlinks: INavLinks[] = [
   { text: "Events", to: "/events" },
   { text: "Team", to: "/team" },
   { text: "Projects", to: "/projects" },
-  { text: "Contact Us", to: "/contact", anchorId: "contact" },
+  { text: "Contact Us", to: "/contact" },
 ];
 
 export const LINKS_GROUP_ONE_COUNT = 4;
