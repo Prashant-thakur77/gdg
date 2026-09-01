@@ -91,7 +91,7 @@ export const Navbar = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 md:px-12 mx-auto",
+          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 sm:px-6 md:px-12 mx-auto",
           scrolled && "shadow-lg bg-card/10" // Enhance visibility on scroll
         )}
         style={{ maxWidth: "1600px" }} // Ensure it doesn't get too wide on clear state
@@ -109,10 +109,10 @@ export const Navbar = () => {
           </div>
         </Link>
 
-        {/* Center: Social Icons */}
+        {/* Center: Social Icons (Visible on tablet/desktop to avoid mobile overlap with theme switcher) */}
         <motion.div
           animate={{ opacity: 1, scale: 1 }}
-          className="flex items-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto gap-4 sm:gap-6"
+          className="hidden md:flex items-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto gap-4 md:gap-6"
           id="social-links"
         >
           {socialLinks.map((link) => {
@@ -186,7 +186,7 @@ export const Navbar = () => {
             </div>
 
             {/* Content Container */}
-            <div className="flex-1 flex flex-col md:flex-row max-w-7xl mx-auto w-full p-6 md:p-12">
+            <div className="flex-1 flex flex-col md:flex-row max-w-7xl mx-auto w-full p-6 md:p-12 overflow-y-auto">
 
               {/* Left Column: Navigation Links */}
               <div className="flex-1 flex flex-col justify-center space-y-4 md:space-y-6">
