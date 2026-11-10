@@ -1,144 +1,153 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Linkedin, Instagram, Twitter, Github } from "lucide-react";
-import TapeSection from "./home/sections/TapeSection";
-import { ApplicationInfo } from "./logo";
-import { smoothScrollTo } from "@/lib/utils";
+import {
+  IconBrandGithub,
+  IconBrandInstagram,
+  IconBrandLinkedin,
+  IconMail,
+} from "@tabler/icons-react";
+import { FooterWordmark } from "./footer-wordmark";
 
+const CONTAINER = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 
-const lists = {
-  "ABOUT US": [
-    { title: "Home", anchorId: "home" },
-    { title: "Team", anchorId: "team" },
-    { title: "Events", anchorId: "events" },
-  ],
-  "GET INVOLVED": [
-    { title: "GitHub", link: "https://github.com/GDSC-NITH" },
-    { title: "Instagram", link: "https://www.instagram.com/nith_gdgl?igsh=MXNkODU4bGh1eGo1NQ==" },
-    { title: "Our Projects", link: "/coming-soon" },
-  ],
-};
+const socials = [
+  { label: "GitHub", href: "https://github.com/GDSC-NITH", Icon: IconBrandGithub },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/nith_gdgl?igsh=MXNkODU4bGh1eGo1NQ==",
+    Icon: IconBrandInstagram,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/dsc-nit-hamirpur/",
+    Icon: IconBrandLinkedin,
+  },
+  { label: "Email", href: "mailto:gdscnith@gmail.com", Icon: IconMail },
+];
+
+const columns: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Home", href: "/#home" },
+      { label: "About", href: "/#about" },
+      { label: "Events", href: "/events" },
+      { label: "Team", href: "/team" },
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      { label: "Projects", href: "/coming-soon" },
+      { label: "GitHub", href: "https://github.com/GDSC-NITH" },
+    ],
+  },
+  {
+    title: "Contact",
+    links: [
+      { label: "gdscnith@gmail.com", href: "mailto:gdscnith@gmail.com" },
+      { label: "Instagram", href: socials[1].href },
+      { label: "LinkedIn", href: socials[2].href },
+    ],
+  },
+];
+
+const isExternal = (href: string) => href.startsWith("http");
+
+const linkClass =
+  "rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link";
 
 export default function Footer() {
-  const pathname = usePathname();
-  const { scrollYProgress } = useScroll();
-
-  const handleFooterNavClick = (item: any) => {
-    if (item.anchorId) {
-      // About Us links with anchor IDs
-      if (pathname === "/") {
-        // On home page - smooth scroll
-        smoothScrollTo(item.anchorId, 600);
-      } else {
-        // Not on home page - navigate to home then scroll
-        window.location.href = "/?section=" + item.anchorId;
-      }
-    }
-  };
-
-  const footerScale = useTransform(scrollYProgress, [0.9, 1], [0.95, 1]);
-  const footerOpacity = useTransform(scrollYProgress, [0.9, 0.98], [0, 1]);
-
   return (
-    <>
-      <div className="h-px md:h-screen -z-1" /> {/* Reduced spacer on mobile since footer is static */}
-
-      <footer
-        className="relative md:fixed z-0 bottom-0 left-0 w-full h-auto md:h-[400px] text-foreground flex flex-col justify-end"
-      >
-        <motion.div
-          style={{ scale: footerScale, opacity: footerOpacity }}
-          className="bg-neutral-50/50 dark:bg-black/40 border-t border-neutral-200 dark:border-white/5 pt-10 pb-8 px-6 md:pt-16 md:px-8"
-        >
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
-
-            {/* Branding Column */}
-            <div className="md:col-span-5 flex flex-col gap-6">
-              <Link href="/" className="group flex items-center gap-4 w-fit">
-                <div className="relative w-10 h-8">
-
-                </div>
-
-
-                <div className="flex flex-col">
-                  <ApplicationInfo />
-                </div>
-              </Link>
-
-              <p className="text-muted-foreground text-sm leading-relaxed max-w-xs font-light">
-                Community of student developers at NIT Hamirpur. Affiliated with GDG Ludhiana.
-              </p>
-
-              {/* SOCIAL BUTTONS with Hover Effects */}
-              <div className="flex gap-4">
-                {[
-                  { Icon: Linkedin, href: "https://www.linkedin.com/company/dsc-nit-hamirpur/" },
-                  { Icon: Instagram, href: "https://www.instagram.com/nith_gdgl?igsh=MXNkODU4bGh1eGo1NQ==" },
-                  { Icon: Github, href: "https://github.com/GDSC-NITH" }
-                ].map((social, i) => (
-                  <motion.a
-                    key={i}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ y: -4, scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="p-2 rounded-xl border border-neutral-200 dark:border-white/5 text-muted-foreground hover:text-[#4285F4] hover:border-[#4285F4]/30 hover:bg-white dark:hover:bg-neutral-800 transition-all shadow-sm"
+    <footer id="contact" className="scroll-mt-20 bg-background">
+      <div className={`${CONTAINER} pt-12`}>
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <Image
+                src="/assets/gdgLogo.gif"
+                alt=""
+                width={36}
+                height={36}
+                unoptimized
+                className="size-9 object-contain"
+              />
+              <span className="flex flex-col leading-tight">
+                <span className="text-lg font-bold tracking-tight">GDG NIT Hamirpur</span>
+                <span className="text-xs text-muted-foreground">Affiliated with GDG Ludhiana</span>
+              </span>
+            </Link>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              A community of student developers at NIT Hamirpur who learn, build and ship
+              together.
+            </p>
+            <ul className="mt-6 flex gap-2">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    aria-label={label}
+                    {...(isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
                   >
-                    <social.Icon size={18} />
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-
-            {/* Links Column */}
-            <div className="md:col-span-7 grid grid-cols-2 gap-8 md:ml-auto">
-              {Object.entries(lists).map(([key, value]) => (
-                <div key={key} className="flex flex-col gap-4">
-                  <span className="text-muted-foreground text-[10px] tracking-[0.4em] font-black uppercase opacity-50">{key}</span>
-                  <ul className="flex flex-col gap-3">
-                    {value.map((item: any) => {
-                      // Check if it's an ABOUT US item (with anchorId) or GET INVOLVED item (with link)
-                      if (item.anchorId) {
-                        return (
-                          <li key={item.title}>
-                            <button
-                              onClick={() => handleFooterNavClick(item)}
-                              className="text-foreground/70 text-xs font-light hover:text-[#4285F4] transition-all hover:pl-1 inline-block cursor-pointer bg-none border-none p-0"
-                            >
-                              {item.title}
-                            </button>
-                          </li>
-                        );
-                      } else {
-                        return (
-                          <li key={item.title}>
-                            <Link
-                              href={item.link}
-                              className="text-foreground/70 text-xs font-light hover:text-[#4285F4] transition-all hover:pl-1 inline-block"
-                            >
-                              {item.title}
-                            </Link>
-                          </li>
-                        );
-                      }
-                    })}
-                  </ul>
-                </div>
+                    <Icon className="size-[18px]" stroke={1.75} />
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Bottom Bar Links */}
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7"
+          >
+            {columns.map((col) => (
+              <div key={col.title}>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                  {col.title}
+                </p>
+                <ul className="mt-4 space-y-3">
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      {isExternal(l.href) || l.href.startsWith("mailto:") ? (
+                        <a
+                          href={l.href}
+                          className={linkClass}
+                          {...(isExternal(l.href)
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                        >
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link href={l.href} className={linkClass}>
+                          {l.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
 
-          <TapeSection />
-        </motion.div>
-      </footer>
-  </>
+        <FooterWordmark />
+      </div>
+
+      <div>
+        <div
+          className={`${CONTAINER} flex flex-col gap-2 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between`}
+        >
+          <p>© {new Date().getFullYear()} GDG on Campus, NIT Hamirpur</p>
+          <p className="flex items-center gap-1.5" aria-hidden>
+            <span className="size-1.5 rounded-full bg-google-blue" />
+            <span className="size-1.5 rounded-full bg-google-red" />
+            <span className="size-1.5 rounded-full bg-google-yellow" />
+            <span className="size-1.5 rounded-full bg-google-green" />
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

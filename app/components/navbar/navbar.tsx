@@ -90,10 +90,10 @@ export const Navbar = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 md:px-12 mx-auto",
-          scrolled && "shadow-lg bg-card/10" // Enhance visibility on scroll
+          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8 mx-auto",
+          scrolled && "shadow-lg bg-background/80" // Enhance visibility on scroll
         )}
-        style={{ maxWidth: "1600px" }} // Ensure it doesn't get too wide on clear state
+        style={{ maxWidth: "80rem" }} // Same width + gutters as page content (max-w-7xl) so edges line up
       >
         {/* Left Side: Logo + Brand Name */}
         <Link href="/" className="pointer-events-auto flex items-center gap-4 group">
@@ -155,6 +155,7 @@ export const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
+            data-lenis-prevent
             className="fixed inset-0 z-60 bg-card/90 backdrop-blur-xl flex flex-col"
           >
             {/* Overlay Header (Logo + Close Button) */}

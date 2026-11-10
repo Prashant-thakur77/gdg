@@ -29,8 +29,9 @@ export function Provider({ children }: { children: React.ReactNode }) {
       />
       <NextThemesProvider
         themes={all_themes as unknown as string[]}
-        defaultTheme="light"
-        enableSystem={false}
+        defaultTheme="system"
+        enableSystem
+        disableTransitionOnChange
         attribute="class"
       >
         <div 

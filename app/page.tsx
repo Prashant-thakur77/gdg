@@ -1,40 +1,23 @@
-
-
 import Footer from "./components/footer";
-import { BaseHeroSection } from "./components/home/sections/hero-section";
-import SophomoreInterviewBanner from "./components/home/sections/promo-banner";
-import { AboutScrollSection } from "./components/about/about-scroll-section";
-import { TeamsSection } from "./components/teams/teams-section";
-import EventsSection from "./components/home/sections/EventsSection";
-import { SocietyLeadSection } from "./components/home/sections/LeadSection";
+import { HomeFx } from "./components/home/fx/home-fx";
+import { HomeHero } from "./components/home/sections/home-hero";
+import { HomeAbout } from "./components/home/sections/home-about";
+import { HomeEvents } from "./components/home/sections/home-events";
+import { HomeTeam } from "./components/home/sections/home-team";
+import { HomeCta } from "./components/home/sections/home-cta";
 
 export default function Home() {
-
   return (
-    <div className="flex flex-col min-h-screen max-w-full overflow-x-hidden relative">
-      <section id="home">
-        <BaseHeroSection description="Empowering Developers, Elevating Innovation at GDG NITH Chapter." />
-      </section>
-
-      <section id="sophomore-registration">
-        <SophomoreInterviewBanner />
-      </section>
-
-      <section id="about">
-        <AboutScrollSection />
-      </section>
-      <section id="events">
-        <EventsSection />
-      </section>
-      
-      <section id="team">
-        <TeamsSection />
-      </section>
-      <section id="contact">
-        <Footer />
-      </section>
-
-
-    </div>
+    <>
+      <HomeFx />
+      <main className="relative bg-background">
+        <HomeHero />
+        <HomeAbout />
+        <HomeEvents />
+        <HomeTeam />
+        <HomeCta />
+      </main>
+      <Footer />
+    </>
   );
 }
