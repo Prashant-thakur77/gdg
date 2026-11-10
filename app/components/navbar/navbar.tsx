@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react"; // Import X icon for Close button
 import navlinks from "./navlinks";
@@ -42,6 +42,7 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   // Handle scroll detection with standard React hooks to avoid Turbopack issues
   useEffect(() => {
@@ -90,7 +91,7 @@ export const Navbar = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8 mx-auto",
+          "fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 sm:px-6 lg:px-8 mx-auto",
           scrolled && "shadow-lg bg-background/80" // Enhance visibility on scroll
         )}
         style={{ maxWidth: "80rem" }} // Same width + gutters as page content (max-w-7xl) so edges line up
@@ -108,10 +109,10 @@ export const Navbar = () => {
           </div>
         </Link>
 
-        {/* Center: Social Icons (Hidden on mobile) */}
+        {/* Center: Social Icons (Visible on tablet/desktop to avoid mobile overlap with theme switcher) */}
         <motion.div
           animate={{ opacity: 1, scale: 1 }}
-          className="hidden md:flex absolute left-1/2 -translate-x-1/2 pointer-events-auto gap-4"
+          className="hidden md:flex items-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto gap-4 md:gap-6"
           id="social-links"
         >
           {socialLinks.map((link) => {
@@ -123,7 +124,8 @@ export const Navbar = () => {
                 key={link.name}
                 target={isExternal && !isMailto ? "_blank" : undefined}
                 rel={isExternal && !isMailto ? "noopener noreferrer" : undefined}
-                className="text-foreground hover:text-primary transition-colors"
+                className="text-foreground/75 hover:text-[#4285F4] dark:hover:text-[#4285F4] transition-all hover:scale-110 flex items-center justify-center p-1"
+                title={link.name}
               >
                 <link.icon className="size-5" />
               </a>
@@ -185,7 +187,7 @@ export const Navbar = () => {
             </div>
 
             {/* Content Container */}
-            <div className="flex-1 flex flex-col md:flex-row max-w-7xl mx-auto w-full p-6 md:p-12">
+            <div className="flex-1 flex flex-col md:flex-row max-w-7xl mx-auto w-full p-6 md:p-12 overflow-y-auto">
 
               {/* Left Column: Navigation Links */}
               <div className="flex-1 flex flex-col justify-center space-y-4 md:space-y-6">
@@ -206,25 +208,28 @@ export const Navbar = () => {
                       exit={{ x: -50, opacity: 0 }}
                       transition={{ delay: 0.1 + idx * 0.05, duration: 0.4 }}
                     >
-                      <a
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setIsOpen(false);
-                          
-                          if (pathname === "/" && link.anchorId) {
-                            // On home page with anchor - smooth scroll
-                            smoothScrollTo(link.anchorId, 600);
-                          } else {
-                            // Navigate to different page
-                            window.location.href = link.to;
-                          }
-                        }}
-                        href="#"
-                        className="text-4xl md:text-6xl font-bold text-muted-foreground hover:text-(--hover-color) transition-colors duration-300 block w-max cursor-pointer"
-                        style={{ "--hover-color": hoverColor } as React.CSSProperties}
-                      >
-                        {link.text}
-                      </a>
+                      {link.anchorId && pathname === "/" ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsOpen(false);
+                            smoothScrollTo(link.anchorId!, 600);
+                          }}
+                          className="text-4xl md:text-6xl font-bold text-muted-foreground hover:text-(--hover-color) transition-colors duration-300 block w-max cursor-pointer text-left"
+                          style={{ "--hover-color": hoverColor } as React.CSSProperties}
+                        >
+                          {link.text}
+                        </button>
+                      ) : (
+                        <Link
+                          href={link.to}
+                          onClick={() => setIsOpen(false)}
+                          className="text-4xl md:text-6xl font-bold text-muted-foreground hover:text-(--hover-color) transition-colors duration-300 block w-max cursor-pointer"
+                          style={{ "--hover-color": hoverColor } as React.CSSProperties}
+                        >
+                          {link.text}
+                        </Link>
+                      )}
                     </motion.div>
                   );
                 })}

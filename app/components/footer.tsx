@@ -38,13 +38,14 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Get involved",
     links: [
-      { label: "Projects", href: "/coming-soon" },
+      { label: "Projects", href: "/projects" },
       { label: "GitHub", href: "https://github.com/GDSC-NITH" },
     ],
   },
   {
     title: "Contact",
     links: [
+      { label: "Contact us", href: "/contact" },
       { label: "gdscnith@gmail.com", href: "mailto:gdscnith@gmail.com" },
       { label: "Instagram", href: socials[1].href },
       { label: "LinkedIn", href: socials[2].href },

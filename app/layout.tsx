@@ -4,7 +4,6 @@ import "./globals.css";
 import { Provider } from "./provider";
 import { Navbar } from "./components/navbar/navbar";
 
-
 const productSans = localFont({
   src: [
     {
@@ -38,7 +37,7 @@ const productSans = localFont({
 
 export const metadata: Metadata = {
   title: "GDG",
-  description: "Google Developer Groups - NIT Hamirpur-Chapter",
+  description: "Google Developer Groups",
   icons: {
     icon: "/assets/logo.png",
   },

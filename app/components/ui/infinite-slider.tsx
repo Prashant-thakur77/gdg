@@ -17,7 +17,7 @@ export type InfiniteSliderProps = {
 export function InfiniteSlider({
   children,
   gap = 16,
-  speed = 100,
+  speed = 150,
   speedOnHover,
   direction = 'horizontal',
   reverse = false,

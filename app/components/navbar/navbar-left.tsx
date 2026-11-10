@@ -13,7 +13,7 @@ interface NavbarLeftProps {
 
 export function NavbarLeft({
   logo,
-  badgeText = "GDG NITH",
+  badgeText = "GDG",
   href = "/",
   className,
 }: NavbarLeftProps) {

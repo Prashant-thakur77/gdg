@@ -6,12 +6,12 @@ interface INavLinks {
 
 const navlinks: INavLinks[] = [
   { text: "Home", to: "/", anchorId: "home" },
-  { text: "Events", to: "/events", anchorId: "events" },
-  { text: "Team", to: "/team", anchorId: "team" },
-  { text: "Projects", to: "/coming-soon" },
-  { text: "Contact Us", to: "/#contact", anchorId: "contact" },
+  { text: "Events", to: "/events" },
+  { text: "Team", to: "/team" },
+  { text: "Projects", to: "/projects" },
+  { text: "Contact Us", to: "/contact" },
 ];
 
-export const LINKS_GROUP_ONE_COUNT = 5;
+export const LINKS_GROUP_ONE_COUNT = 4;
 
 export default navlinks;
