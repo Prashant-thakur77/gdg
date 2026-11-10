@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { events } from "@/app/data/events-data";
+import { UPCOMING_EVENT } from "@/app/data/upcoming";
 import { TEAM_SIZE } from "@/app/data/chapter";
 import { CountUp } from "../fx/count-up";
 import { BUTTON_OUTLINE, BUTTON_PRIMARY, CONTAINER, GOOGLE_COLORS, type GoogleColor } from "../primitives";
@@ -74,22 +75,47 @@ export function HomeHero() {
         )}
       >
         <div className="lg:col-span-7">
-          <Link
-            href={`/events/${latest.id}`}
-            className="group fade-up inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-background py-1.5 pl-3 pr-4 text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
-          >
-            <span aria-hidden className="relative flex size-2 shrink-0">
-              <span className="absolute inline-flex size-full rounded-full bg-google-blue opacity-60 motion-safe:animate-ping" />
-              <span className="relative inline-flex size-2 rounded-full bg-google-blue" />
-            </span>
-            <span className="truncate">
-              <span className="text-muted-foreground">Latest:</span> {latest.title.split(" — ")[0]}
-            </span>
-            <ArrowRight
-              aria-hidden
-              className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
-            />
-          </Link>
+          {UPCOMING_EVENT ? (
+            // Pinned event: animated Google-colour ring around the pill
+            <a
+              href={UPCOMING_EVENT.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group fade-up g-border inline-flex max-w-full rounded-full p-[1.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span className="inline-flex min-w-0 items-center gap-2.5 rounded-full bg-background py-1.5 pl-3 pr-4 text-sm text-foreground transition-colors group-hover:bg-muted">
+                <span aria-hidden className="relative flex size-2 shrink-0">
+                  <span className="absolute inline-flex size-full rounded-full bg-google-green opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex size-2 rounded-full bg-google-green" />
+                </span>
+                <span className="truncate">
+                  <span className="text-muted-foreground">Upcoming {UPCOMING_EVENT.kind}:</span>{" "}
+                  <span className="font-semibold">{UPCOMING_EVENT.name}</span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </span>
+            </a>
+          ) : (
+            <Link
+              href={`/events/${latest.id}`}
+              className="group fade-up inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-background py-1.5 pl-3 pr-4 text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+            >
+              <span aria-hidden className="relative flex size-2 shrink-0">
+                <span className="absolute inline-flex size-full rounded-full bg-google-blue opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex size-2 rounded-full bg-google-blue" />
+              </span>
+              <span className="truncate">
+                <span className="text-muted-foreground">Latest:</span> {latest.title.split(" — ")[0]}
+              </span>
+              <ArrowRight
+                aria-hidden
+                className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
+          )}
 
           <h1 className="mt-8">
             <span

@@ -31,7 +31,6 @@ export function Provider({ children }: { children: React.ReactNode }) {
         themes={all_themes as unknown as string[]}
         defaultTheme="system"
         enableSystem
-        disableTransitionOnChange
         attribute="class"
       >
         <div 

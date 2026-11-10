@@ -15,7 +15,7 @@ export function HomeTeam() {
     <section id="team" className={SECTION}>
       <div className={CONTAINER}>
         <SectionHeading
-          index="03"
+          index="04"
           label="Team"
           color="yellow"
           title="The people behind GDG NITH"

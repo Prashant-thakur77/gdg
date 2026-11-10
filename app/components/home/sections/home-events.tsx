@@ -25,7 +25,7 @@ export function HomeEvents() {
     <section id="events" className={cn(SECTION, "overflow-x-clip")}>
       <div className={CONTAINER}>
         <SectionHeading
-          index="02"
+          index="03"
           label="Events"
           color="red"
           title="Recent events"
