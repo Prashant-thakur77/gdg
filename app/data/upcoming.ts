@@ -1,7 +1,7 @@
 /**
  * The event pinned on the home page (hero pill + "Upcoming" section).
  * Set UPCOMING_EVENT to null to unpin it once the event is over.
- * Details from https://labyrinth-gdg.vercel.app/
+ * Details from https://gdg.nith.ac.in/labyrinth/
  */
 export type UpcomingEvent = {
   name: string;
@@ -20,12 +20,12 @@ export type UpcomingEvent = {
 export const UPCOMING_EVENT: UpcomingEvent | null = {
   name: "Labyrinth",
   kind: "GDG Hackathon",
-  url: "https://labyrinth-gdg.vercel.app/",
-  host: "labyrinth-gdg.vercel.app",
+  url: "https://gdg.nith.ac.in/labyrinth/",
+  host: "labyrinth",
   tagline: "A 36-hour hackathon. Find your way through the maze, build something real.",
-  startsAt: "2027-01-17T09:00:00+05:30",
-  endsAt: "2027-01-18T18:00:00+05:30",
-  dateLabel: "Jan 17–18, 2027",
+  startsAt: "2027-01-16T09:00:00+05:30",
+  endsAt: "2027-01-17T18:00:00+05:30",
+  dateLabel: "Jan 16–17, 2027",
   venue: "New Lecture Hall, NIT Hamirpur",
   image: "/assets/labyrinth.jpg",
   stats: [
