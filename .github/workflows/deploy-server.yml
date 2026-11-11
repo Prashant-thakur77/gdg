@@ -43,11 +43,20 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        # SERVER_SSH_KEY may be the private key as-is or base64 of it on one line
+        # (`base64 -w0 key`), which survives copy-paste without mangled line breaks.
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          umask 077
+          case "$SSH_KEY" in
+            *"-----BEGIN"*) printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key ;;
+            *) printf '%s' "$SSH_KEY" | tr -d ' \r\n' | base64 -d > ~/.ssh/deploy_key ;;
+          esac
+          if ! ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1; then
+            echo "::error::SERVER_SSH_KEY is not a valid private key. Re-paste it (base64 one-liner is safest)."
+            exit 1
+          fi
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
 
       - name: Ship image and swap container
         env:
