@@ -1,0 +1,12 @@
+.git
+.github
+.next
+.vercel
+node_modules
+npm-debug.log*
+Dockerfile
+.dockerignore
+deploy
+# Local dev secrets; the build uses .env.production written by CI
+.env.local
+.env.*.local

@@ -1,0 +1,63 @@
+name: Deploy to college server
+
+# Builds the Docker image here and streams it to gdg.nith.ac.in over SSH.
+# The server's CI key is locked to /opt/gdg/deploy.sh, which loads the image,
+# swaps the container and rolls back if the new one doesn't come up.
+#
+# Repo secrets needed:
+#   SERVER_HOST, SERVER_USER, SERVER_SSH_KEY, SERVER_KNOWN_HOSTS,
+#   NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY
+# Turn it on with the repo variable SERVER_DEPLOY_ENABLED=true
+# (Settings → Secrets and variables → Actions → Variables) once the server is set up.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Skips (instead of failing) until the server secrets have been added
+    if: ${{ vars.SERVER_DEPLOY_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write build-time env
+        # NEXT_PUBLIC_* values are inlined into the bundle during `next build`
+        env:
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          printf 'NEXT_PUBLIC_SUPABASE_URL=%s\nNEXT_PUBLIC_SUPABASE_ANON_KEY=%s\n' \
+            "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > .env.production
+
+      - name: Build image
+        run: docker build -t gdg-site:latest .
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Ship image and swap container
+        env:
+          SERVER: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
+        run: |
+          docker save gdg-site:latest | gzip -1 \
+            | ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$SERVER" deploy
+
+      - name: Check the live site
+        run: curl -fsS -o /dev/null -w "https://gdg.nith.ac.in -> %{http_code}\n" https://gdg.nith.ac.in/
