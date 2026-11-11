@@ -7,8 +7,7 @@ name: Deploy to college server
 # Repo secrets needed:
 #   SERVER_HOST, SERVER_USER, SERVER_SSH_KEY, SERVER_KNOWN_HOSTS,
 #   NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY
-# Turn it on with the repo variable SERVER_DEPLOY_ENABLED=true
-# (Settings → Secrets and variables → Actions → Variables) once the server is set up.
+# Server side was set up once with deploy/server-setup.sh.
 
 on:
   push:
@@ -25,8 +24,6 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Skips (instead of failing) until the server secrets have been added
-    if: ${{ vars.SERVER_DEPLOY_ENABLED == 'true' }}
     steps:
       - uses: actions/checkout@v4
 

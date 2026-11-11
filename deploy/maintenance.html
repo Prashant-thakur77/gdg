@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="10">
+<title>GDG NIT Hamirpur</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #202124; --muted: #5f6368; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0f17; --fg: #e8eaed; --muted: #9aa0a6; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+         background: var(--bg); color: var(--fg); text-align: center;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .dots { display: flex; gap: 10px; justify-content: center; margin-bottom: 28px; }
+  .dots span { width: 14px; height: 14px; border-radius: 50%; animation: hop 1.2s ease-in-out infinite; }
+  .dots span:nth-child(1) { background: #4285f4; }
+  .dots span:nth-child(2) { background: #ea4335; animation-delay: .15s; }
+  .dots span:nth-child(3) { background: #fbbc04; animation-delay: .3s; }
+  .dots span:nth-child(4) { background: #34a853; animation-delay: .45s; }
+  @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .dots span { animation: none; } }
+  h1 { font-size: 1.5rem; font-weight: 600; }
+  p { color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h1>We're shipping an update</h1>
+    <p>GDG NIT Hamirpur will be back in a few seconds. This page refreshes itself.</p>
+  </main>
+</body>
+</html>
