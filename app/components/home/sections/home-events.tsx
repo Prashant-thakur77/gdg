@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { events } from "@/app/data/events-data";
-import { CONTAINER, GOOGLE_COLORS, SECTION, SectionHeading, TEXT_LINK } from "../primitives";
+import { BUTTON_OUTLINE, CONTAINER, GOOGLE_COLORS, SECTION, SectionHeading, TEXT_LINK } from "../primitives";
 
 // events-data.ts is ordered newest first
 const featured = events.slice(0, 4);
@@ -32,7 +32,7 @@ export function HomeEvents() {
           description="Workshops, hackathons and flagship fests from the 2025–26 session."
           action={
             <Link href="/events" className={TEXT_LINK}>
-              All {events.length} events
+              All events
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           }
@@ -139,6 +139,17 @@ export function HomeEvents() {
             );
           })}
         </ol>
+
+        {/* View all events */}
+        <div data-reveal className="mt-16 flex justify-center lg:mt-24">
+          <Link
+            href="/events"
+            className={cn(BUTTON_OUTLINE, "gap-2")}
+          >
+            View all events
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

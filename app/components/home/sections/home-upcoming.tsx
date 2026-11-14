@@ -30,7 +30,7 @@ export function HomeUpcoming() {
           label="Upcoming"
           color="green"
           title="Our next hackathon is almost here"
-          description="Thirty-six hours, ₹1.5 lakh in prizes and 300+ builders at NIT Hamirpur. Grab your team."
+          description="A 24 hour overnight hackathon at NIT Hamirpur with ₹1.5 lakh in prizes. Find your way through the maze, build something real."
           action={
             <a href={ev.url} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
               {ev.host}
@@ -188,6 +188,7 @@ export function HomeUpcoming() {
             </div>
           </div>
         </div>
+
       </div>
     </section>
   );
