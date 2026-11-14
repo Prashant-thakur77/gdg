@@ -101,7 +101,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                     <MapPin className="w-4 sm:w-5 h-4 sm:h-5 text-red-600 dark:text-red-500 mt-0.5 mr-3 sm:mr-4 shrink-0" />
                     <div>
                       <p className="text-xs sm:text-sm text-slate-500 dark:text-gray-500">Location</p>
-                      <p className="font-medium text-xs sm:text-sm text-slate-900 dark:text-white">Virtual / Global</p>
+                      <p className="font-medium text-xs sm:text-sm text-slate-900 dark:text-white">{event.location ?? "Virtual / Global"}</p>
                     </div>
                   </div>
 

@@ -22,5 +22,6 @@ export interface EventData {
   image: string;
   details: string;
   participants?: string;
+  location?: string;
 }
 

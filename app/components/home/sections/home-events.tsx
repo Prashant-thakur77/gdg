@@ -6,19 +6,20 @@ import { events } from "@/app/data/events-data";
 import { BUTTON_OUTLINE, CONTAINER, GOOGLE_COLORS, SECTION, SectionHeading, TEXT_LINK } from "../primitives";
 
 // events-data.ts is ordered newest first
-const featured = events.slice(0, 4);
+const featured = events.slice(0, 5);
 
 // Fixed "random" looks so server and client render the same thing
-const TILT = [-5, 4, -3, 6];
-const PARALLAX = [0.08, -0.06, 0.1, -0.05];
-const TAPE = [GOOGLE_COLORS.yellow, GOOGLE_COLORS.blue, GOOGLE_COLORS.green, GOOGLE_COLORS.red];
+const TILT = [-5, 4, -3, 6, -4];
+const PARALLAX = [0.08, -0.06, 0.1, -0.05, 0.07];
+const TAPE = [GOOGLE_COLORS.yellow, GOOGLE_COLORS.blue, GOOGLE_COLORS.green, GOOGLE_COLORS.red, GOOGLE_COLORS.yellow];
 const STICKER = [
   { bg: "#1a73e8", fg: "#fff" },
   { bg: "#d93025", fg: "#fff" },
   { bg: "#fbbc04", fg: "#202124" },
   { bg: "#188038", fg: "#fff" },
+  { bg: "#1a73e8", fg: "#fff" },
 ];
-const NUMBER_INK = ["#1a73e8", "#d93025", "#e37400", "#188038"];
+const NUMBER_INK = ["#1a73e8", "#d93025", "#e37400", "#188038", "#1a73e8"];
 
 export function HomeEvents() {
   return (
