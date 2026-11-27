@@ -651,7 +651,7 @@ export default function AbyssEventPage() {
 
       <footer className="py-20 text-center text-neutral-600 text-xs border-t border-neutral-900 bg-black">
         <p className="mb-4 text-red-900/50 tracking-[1em]">GAME OVER</p>
-        <p>© 2026 NIT HAMIRPUR CHAPTER - GDG LUDHIANA</p>
+        <p>© 2026 GDG NIT HAMIRPUR CHAPTER</p>
       </footer>
 
       {/* Modal Overlay */}

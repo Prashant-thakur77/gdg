@@ -136,7 +136,7 @@ export function MembershipFormModal({
                   Join NIT Hamirpur Chapter
                 </DialogTitle>
                 <DialogDescription className="text-base text-muted-foreground mt-1">
-                  GDG Ludhiana — Become a part of our developer community
+                  GDG NIT Hamirpur — Become a part of our developer community
                 </DialogDescription>
               </DialogHeader>
 

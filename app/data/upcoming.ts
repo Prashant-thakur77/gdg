@@ -1,7 +1,7 @@
 /**
  * The event pinned on the home page (hero pill + "Upcoming" section).
  * Set UPCOMING_EVENT to null to unpin it once the event is over.
- * Details from https://gdg.nith.ac.in/labyrinth/
+ * Details from https://gdg.nith.ac.in/peakhacks/
  */
 export type UpcomingEvent = {
   name: string;
@@ -18,16 +18,16 @@ export type UpcomingEvent = {
 };
 
 export const UPCOMING_EVENT: UpcomingEvent | null = {
-  name: "Labyrinth",
+  name: "PeakHacks",
   kind: "GDG Hackathon",
   url: "https://gdg.nith.ac.in/labyrinth/",
-  host: "labyrinth",
-  tagline: "A 24 hour overnight hackathon. Find your way through the maze, build something real.",
+  host: "peakhacks",
+  tagline: "A 24 hour overnight hackathon. Find your way to the peak, build something real.",
   startsAt: "2027-01-16T09:00:00+05:30",
   endsAt: "2027-01-17T09:00:00+05:30",
   dateLabel: "Jan 16–17, 2027",
   venue: "New Lecture Hall, NIT Hamirpur",
-  image: "/assets/labyrinth.jpg",
+  image: "/assets/peakhacks.jpg",
   stats: [
     { value: "Jan 16-17", label: "2027" },
     { value: "NIT Hamirpur", label: "New Lecture Hall" },

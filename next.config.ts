@@ -20,6 +20,30 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/peakhacks",
+        destination: "https://gdg.nith.ac.in/labyrinth/",
+        permanent: false,
+      },
+      {
+        source: "/peakhacks/:path*",
+        destination: "https://gdg.nith.ac.in/labyrinth/:path*",
+        permanent: false,
+      },
+      {
+        source: "/peakhaks",
+        destination: "https://gdg.nith.ac.in/labyrinth/",
+        permanent: false,
+      },
+      {
+        source: "/peakhaks/:path*",
+        destination: "https://gdg.nith.ac.in/labyrinth/:path*",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

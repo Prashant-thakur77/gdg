@@ -530,6 +530,7 @@ html.fx [data-reveal].is-in {
 }
 
 /* Title: sky blue → green sheen that slowly drifts */
+.peakhacks-title,
 .labyrinth-title {
   background: linear-gradient(100deg, #aecbfa 0%, #8ab4f8 30%, #81c995 60%, #fde293 80%, #aecbfa 100%);
   background-size: 220% 100%;
@@ -538,6 +539,7 @@ html.fx [data-reveal].is-in {
   color: transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .peakhacks-title,
   .labyrinth-title {
     animation: title-sheen 8s ease-in-out infinite alternate;
   }

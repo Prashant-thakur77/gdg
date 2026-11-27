@@ -58,8 +58,8 @@ export function HomeAbout() {
               welcome, as long as you want to grow as a developer.
             </p>
             <p>
-              At NIT Hamirpur we are affiliated with GDG Ludhiana and part of a global
-              network of developers who care about learning, building and sharing.
+              At NIT Hamirpur we are part of a global network of developers who care
+              about learning, building and sharing.
             </p>
           </div>
           <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="lg:col-span-7">

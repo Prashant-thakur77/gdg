@@ -73,10 +73,7 @@ export default function Footer() {
                 unoptimized
                 className="size-9 object-contain"
               />
-              <span className="flex flex-col leading-tight">
-                <span className="text-lg font-bold tracking-tight">GDG NIT Hamirpur</span>
-                <span className="text-xs text-muted-foreground">Affiliated with GDG Ludhiana</span>
-              </span>
+              <span className="text-lg font-bold tracking-tight">GDG NIT Hamirpur</span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               A community of student developers at NIT Hamirpur who learn, build and ship
