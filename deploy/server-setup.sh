@@ -59,10 +59,46 @@ write_vhost() {
     SSLCertificateKeyFile   /etc/apache2/ssl/nith.ac.in.key
     SSLCertificateChainFile /etc/apache2/ssl/intermediate.crt
 
-    # Keep old hackathon links working and open PeakHacks in page view.
+    # Serve the Vercel deployment under the college URL, including its assets.
+    SSLProxyEngine On
+    SSLProxyVerify require
+    SSLProxyVerifyDepth 3
+    SSLProxyCACertificateFile /etc/ssl/certs/ca-certificates.crt
     RewriteEngine On
     RewriteRule "^/(?:labyrinth|labrynith|peakhaks)(?:/.*)?$" "https://gdg.nith.ac.in/peakhacks" [R=308,L,NE]
-    RewriteRule "^/peakhacks(?:/.*)?$" "https://gdg-hackathon-cyan.vercel.app/?plain" [R=307,L,NE,QSA]
+    RewriteRule "^/peakhacks/?$" "https://gdg-hackathon-cyan.vercel.app/?plain" [P,L,QSA]
+
+    <LocationMatch "^/peakhacks(?:/|$)">
+        ProxyPreserveHost Off
+        ProxyAddHeaders Off
+        RequestHeader unset Authorization
+        RequestHeader unset Cookie
+        Header unset Set-Cookie
+        Header always unset Set-Cookie
+    </LocationMatch>
+
+    # Filter complete, uncompressed responses for the two files adapted to this mount.
+    <LocationMatch "^/peakhacks(?:/?$|/site/pv/start[.]js$)">
+        RequestHeader unset Accept-Encoding
+        RequestHeader unset If-None-Match
+        RequestHeader unset If-Modified-Since
+        RequestHeader unset Range
+        Header unset ETag
+        Header unset Last-Modified
+        Header unset Accept-Ranges
+    </LocationMatch>
+
+    <LocationMatch "^/peakhacks/?$">
+        AddOutputFilterByType SUBSTITUTE text/html
+        Substitute "s|<head>|<head><base href='/peakhacks/'>|n"
+        # Select page view by default without adding ?plain to the visitor's URL.
+        Substitute "s|const params = new URLSearchParams(location.search);|const params = new URLSearchParams(location.search); if (!params.has('3d')) params.set('plain', '');|n"
+    </LocationMatch>
+
+    <Location "/peakhacks/site/pv/start.js">
+        AddOutputFilterByType SUBSTITUTE application/javascript text/javascript
+        Substitute "s|new URLSearchParams[(]location[.]search[)][.]has[(]['\"]plain['\"][)]|document.documentElement.classList.contains('pv-boot')|"
+    </Location>
 
     # Shown when Apache can't reach the container (a few seconds during each deploy)
     Alias /_maintenance/ $MAINT/
@@ -74,6 +110,8 @@ write_vhost() {
 
     ProxyPreserveHost On
     ProxyPass        /_maintenance/ !
+    ProxyPass        /peakhacks/ https://gdg-hackathon-cyan.vercel.app/ connectiontimeout=5 timeout=15 disablereuse=On
+    ProxyPassReverse /peakhacks/ https://gdg-hackathon-cyan.vercel.app/
     ProxyPass        / http://127.0.0.1:$PORT/ retry=0 connectiontimeout=5 timeout=60
     ProxyPassReverse / http://127.0.0.1:$PORT/
     RequestHeader set X-Forwarded-Proto "https"
@@ -100,7 +138,7 @@ switch_apache() {
   [ -f "$VHOST" ] && cp -p "$VHOST" "$backup" && echo "backed up old vhost to $backup"
 
   write_vhost "$VHOST"
-  a2enmod -q proxy proxy_http headers ssl rewrite >/dev/null
+  a2enmod -q proxy proxy_http headers ssl rewrite filter substitute >/dev/null
   a2ensite -q gdg.nith.ac.in >/dev/null 2>&1 || true
 
   if ! apache2ctl configtest; then
