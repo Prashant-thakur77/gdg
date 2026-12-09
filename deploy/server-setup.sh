@@ -59,6 +59,11 @@ write_vhost() {
     SSLCertificateKeyFile   /etc/apache2/ssl/nith.ac.in.key
     SSLCertificateChainFile /etc/apache2/ssl/intermediate.crt
 
+    # Keep old hackathon links working and open PeakHacks in page view.
+    RewriteEngine On
+    RewriteRule "^/(?:labyrinth|labrynith|peakhaks)(?:/.*)?$" "https://gdg.nith.ac.in/peakhacks" [R=308,L,NE]
+    RewriteRule "^/peakhacks(?:/.*)?$" "https://gdg-hackathon-cyan.vercel.app/?plain" [R=307,L,NE,QSA]
+
     # Shown when Apache can't reach the container (a few seconds during each deploy)
     Alias /_maintenance/ $MAINT/
     <Directory $MAINT>
@@ -95,7 +100,7 @@ switch_apache() {
   [ -f "$VHOST" ] && cp -p "$VHOST" "$backup" && echo "backed up old vhost to $backup"
 
   write_vhost "$VHOST"
-  a2enmod -q proxy proxy_http headers ssl >/dev/null
+  a2enmod -q proxy proxy_http headers ssl rewrite >/dev/null
   a2ensite -q gdg.nith.ac.in >/dev/null 2>&1 || true
 
   if ! apache2ctl configtest; then
