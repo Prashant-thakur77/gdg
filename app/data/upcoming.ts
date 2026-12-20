@@ -1,7 +1,7 @@
 /**
  * The event pinned on the home page (hero pill + "Upcoming" section).
  * Set UPCOMING_EVENT to null to unpin it once the event is over.
- * Details from https://gdg.nith.ac.in/peakhacks
+ * Details from https://gdg.nith.ac.in/peakhacks2027
  */
 export type UpcomingEvent = {
   name: string;
@@ -20,7 +20,7 @@ export type UpcomingEvent = {
 export const UPCOMING_EVENT: UpcomingEvent | null = {
   name: "PeakHacks",
   kind: "GDG Hackathon",
-  url: "https://gdg.nith.ac.in/peakhacks",
+  url: "https://gdg.nith.ac.in/peakhacks2027",
   host: "peakhacks",
   tagline: "A 24 hour overnight hackathon. Find your way to the peak, build something real.",
   startsAt: "2027-01-16T09:00:00+05:30",

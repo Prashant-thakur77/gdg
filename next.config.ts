@@ -20,6 +20,40 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/peakhacks2027",
+        destination: "/peakhacks2027/index.html",
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/peakhacks2027/homecraft.json",
+        headers: [
+          {
+            key: "Access-Control-Allow-Origin",
+            value: "*",
+          },
+          {
+            key: "Cache-Control",
+            value: "no-cache",
+          },
+        ],
+      },
+      {
+        source: "/peakhacks2027/:path*.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
