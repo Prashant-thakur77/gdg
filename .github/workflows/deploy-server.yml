@@ -85,8 +85,18 @@ jobs:
         env:
           SERVER: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
         run: |
-          docker save gdg-site:latest | gzip -1 \
-            | ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$SERVER" deploy
+          docker save gdg-site:latest | gzip -6 > /tmp/gdg-site.tar.gz
+          ls -lh /tmp/gdg-site.tar.gz
+          for attempt in 1 2; do
+            rc=0
+            ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=20 \
+              -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+              "$SERVER" deploy < /tmp/gdg-site.tar.gz || rc=$?
+            [ "$rc" -eq 0 ] && exit 0
+            echo "::warning::Deploy attempt ${attempt} failed (exit ${rc})"
+            [ "$attempt" -lt 2 ] && sleep 10
+          done
+          exit 1
 
       - name: Check the live site
         run: |
