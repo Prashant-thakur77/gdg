@@ -1,1 +1,0 @@
-import r from"./welcome.js";import o from"./tracks.js";import m from"./schedule.js";import t from"./prizes.js";import p from"./sponsors.js";import e from"./team.js";import i from"./faq.js";import f from"./venue.js";import s from"./register.js";const q={welcome:r,tracks:o,schedule:m,prizes:t,sponsors:p,team:e,faq:i,venue:f,register:s};export{q as BUILDS};

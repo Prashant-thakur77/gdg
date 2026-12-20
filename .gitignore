@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/peakhacks2027/
 
 # misc
 .DS_Store

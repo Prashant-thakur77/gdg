@@ -1,1 +1,0 @@
-const M={south:0,east:Math.PI/2,north:Math.PI,west:-Math.PI/2},a=t=>typeof t=="number"?t:M[t]??0;function c(t,e,o,n,s){const r=Math.cos(o),h=Math.sin(o);return[t+n*r+s*h,e-n*h+s*r]}export{M as FACING,c as toWorld,a as yawOf};

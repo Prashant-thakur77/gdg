@@ -12,6 +12,8 @@ name: Deploy to college server
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [peakhacks-updated]
   workflow_dispatch:
 
 concurrency:
@@ -26,6 +28,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build PeakHacks into public/peakhacks2027
+        run: |
+          rm -rf .peakhacks-src public/peakhacks2027
+          git clone --depth 1 --branch main https://github.com/gdgoc-nith/gdg-hackathon.git .peakhacks-src
+          bash .peakhacks-src/tools/build.sh
+          cp -R .peakhacks-src/dist public/peakhacks2027
+          rm -rf .peakhacks-src public/peakhacks2027/_headers
+          find public/peakhacks2027 -type f \( -name '*.gz' -o -name '*.br' \) -delete
+          node -e '
+            const fs = require("fs");
+            const p = "public/peakhacks2027/index.html";
+            const s = fs.readFileSync(p, "utf8");
+            if (!s.includes("<head>")) throw new Error("<head> not found in PeakHacks index.html");
+            const inject = `<head>\n  <base href="/peakhacks2027/">\n  <script>if (!location.pathname.endsWith("/")) history.replaceState(history.state, "", location.pathname + "/" + location.search + location.hash);</script>`;
+            fs.writeFileSync(p, s.replace("<head>", inject));
+          '
 
       - name: Write build-time env
         # NEXT_PUBLIC_* values are inlined into the bundle during `next build`
@@ -66,4 +89,6 @@ jobs:
             | ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$SERVER" deploy
 
       - name: Check the live site
-        run: curl -fsS -o /dev/null -w "https://gdg.nith.ac.in -> %{http_code}\n" https://gdg.nith.ac.in/
+        run: |
+          curl -fsS -o /dev/null -w "https://gdg.nith.ac.in/ -> %{http_code}\n" https://gdg.nith.ac.in/
+          curl -fsS -o /dev/null -w "https://gdg.nith.ac.in/peakhacks2027 -> %{http_code}\n" https://gdg.nith.ac.in/peakhacks2027
