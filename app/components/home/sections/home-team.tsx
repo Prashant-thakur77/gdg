@@ -36,8 +36,8 @@ export function HomeTeam() {
           >
             <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-muted sm:aspect-auto sm:w-48 lg:w-44 xl:w-52">
               <Image
-                src="/assets/soham.jpeg"
-                alt="Soham Juneja"
+                src="https://res.cloudinary.com/dzk3zgcxy/image/upload/v1798128898/team/year-3/harsh-bhushan-pathak.jpg"
+                alt="Harsh Bhushan Pathak"
                 fill
                 sizes="(min-width: 640px) 208px, 100vw"
                 className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.06]"
@@ -49,7 +49,7 @@ export function HomeTeam() {
                 first, technology will follow.”
               </blockquote>
               <figcaption>
-                <p className="font-semibold">Soham Juneja</p>
+                <p className="font-semibold">Harsh Bhushan Pathak</p>
                 <Eyebrow color="blue" className="mt-1.5 text-[11px]">
                   Campus Lead
                 </Eyebrow>
