@@ -1,439 +1,777 @@
 {
   "teamMembers": [
     {
-      "image": "/assets/soham.jpeg",
+      "image": "",
       "name": "Soham Juneja",
-      "position": "Lead",
-      "category": "",
-      "year": "Year 3",
+      "position": "GDGoC Organizer",
+      "category": "Leadership",
+      "year": "4th Year",
       "github": "",
-      "linkedin": "https://www.linkedin.com/in/omanshi-rajpurohit-662953367",
-      "instagram": "https://www.instagram.com/gdg_example",
-      "x": "https://x.com/gdg_example",
-      "github": "https://github.com/gdg-example"
+      "linkedin": "",
+      "skills": ""
     },
     {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknxTo1RWkMsLTbkIEHyO29v6BDjWQYaSclGeJu",
-      "name": "Ujjwal Maheshwari",
-      "position": "Co-Lead",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn87JZRO0iOsgMJVC6k0cSFz7puAtqbTDExLlh",
-      "name": "Sambhav",
-      "position": "Android Team Lead",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn8pIaCq0iOsgMJVC6k0cSFz7puAtqbTDExLlh",
-      "name": "Nandini",
-      "position": "UI/UX Designer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn8NtzVhX0iOsgMJVC6k0cSFz7puAtqbTDExLl",
-      "name": "Manavi",
-      "position": "Co-Lead",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknoTzK2AY5CGEsI481buQaO0ATDfYPKjqxUwBh",
-      "name": "Ishita",
-      "position": "UI/UX Researcher",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkneXz5i9XnhRlPMGKdSxW3tvue5kFCVBYjwL2f",
-      "name": "Sourabh",
-      "position": "Web Developer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknvwQmKde0VcO7zuFfCtMpe61jyU3rR4YmJB2n",
-      "name": "Arjun",
-      "position": "Android Team Lead",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknnW1ARtZaFYKcj2zlMoVT4Cv9Ng80syPRIfE7",
-      "name": "Sauren",
-      "position": "AI/ML Specialist",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknudE5GMDS6bELnkGlHtrvQhsKazpBoc7XyeNV",
-      "name": "Virender",
-      "position": "Web Team Lead",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknWbshx0pJS1mFNqjrtRbeYMJQ9XpVOBs2PdgA",
-      "name": "Rahul",
-      "position": "AI/ML Lead",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknCdeamS1q86pRhPXiSa7OGjsUmHbTfKZedN4u",
-      "name": "Anshi",
-      "position": "Web Developer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn2s3kAB4zSgmelTsUJd1pYO2k0qQyXABC6F3r",
-      "name": "Harshit Sethi",
-      "position": "UI/UX Designer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknevUtFmnhRlPMGKdSxW3tvue5kFCVBYjwL2fI",
-      "name": "Rishabh",
-      "position": "Android Developer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknKJCQooyFuS4N6AgzcnwqTC7bM8PQBm9le0VG",
-      "name": "Lokesh",
-      "position": "AI/ML Researcher",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknvbF0DBe0VcO7zuFfCtMpe61jyU3rR4YmJB2n",
-      "name": "Aniket",
-      "position": "Web Developer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknxPqYhskMsLTbkIEHyO29v6BDjWQYaSclGeJu",
-      "name": "Ujjwal Kumar",
-      "position": "UI/UX Designer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkni7yIW9v1o56j4sV7fikUxrmacPRqgnFJ2zOW",
-      "name": "Ananya",
-      "position": "Web Designer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknzMSWqsI38QKvqp0w95JdgSIYWLc4kufNDb72",
-      "name": "Ishaan",
-      "position": "Android Developer",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknkQ764lOOw1VM5YclZyNSRAiFfgXuJIBp9z3e",
-      "name": "Harsh",
-      "position": "AI/ML Specialist",
-      "category": "",
-      "year": "Year 3",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknXuJgYvoiRODFoY8zELUatCZXPB7wh1lpTygH",
-      "name": "Daksh",
-      "position": "EXECUTIVE MEMBER",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknmBOcwR2ohS4gx0sWtKF5ePjqv6cT7Ekw3VDQ",
-      "name": "Jatin Sharma",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknQkyXBoXrFzHAe0o3mlfNtGV7JZE9KWnqpOwk",
-      "name": "Bhavya Aggrawal",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknfWCecD3SLH59kKU14G6p83TQw7WZxehrifsn",
-      "name": "Lakshay Deol",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknVctdMhTAy0FgPerk1c7tUDBjzbiaMRXxlN93",
-      "name": "Shravani Vaishnav",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknOuf2QvikUiNpPAYTjM8L7catV1FZ6efhw5vO",
-      "name": "Tanuj",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknMu7DiFmmXscKRFYfClNSahrwdiuVQI4je9GL",
-      "name": "Jatin Sood",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknWVjuQhJS1mFNqjrtRbeYMJQ9XpVOBs2PdgA8",
-      "name": "Somya Verma",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknyj3MCnDzDAKlJ7MrpaL1oHFGPidm90Xbhqgc",
-      "name": "Shlok Goyal",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknxIB8dykMsLTbkIEHyO29v6BDjWQYaSclGeJu",
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128855/team/year-3/saurabh.jpg",
       "name": "Saurabh",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
+      "position": "Web Dev Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/Saurabh-1785",
+      "linkedin": "https://www.linkedin.com/in/saurabh-chauhan786",
+      "skills": "Tech-Web Development and Non Tech- PR, Marketing"
     },
     {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkny0RnoWzDAKlJ7MrpaL1oHFGPidm90Xbhqgct",
-      "name": "Pradyumna Sharma",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn8Ncj9ki0iOsgMJVC6k0cSFz7puAtqbTDExLl",
-      "name": "Anuj",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknI13vJlHjDUh2Ep8I9TPu74LZ1onNjxez3BgV",
-      "name": "Kshitij Chauhan",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknlwtAz4aD3vtcS7qHonQOE40sxY6WXGaKjgBI",
-      "name": "Mridul Ahluwalia",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknSJRyBwvY7Kj35uhtyio8x6N9lOFVYkzaP1I0",
-      "name": "Pranjal Thakur",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknnxrsRVZaFYKcj2zlMoVT4Cv9Ng80syPRIfE7",
-      "name": "Sarthak",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknPFglljdnuUGEYyv2oK1Pr3zj40O8tCbkNWBZ",
-      "name": "Zulikha Banoo",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknI1NpmhxjDUh2Ep8I9TPu74LZ1onNjxez3BgV",
-      "name": "Prashant Bahuguna",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknEJoLa0pQc1XhOwv8opeyDMjiktGmaLUAgJdF",
-      "name": "Atul",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknHlNAyrbuobknReJ90tLlM6Ka8yTB3zjNsEhf",
-      "name": "Raman Bansal",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknOK8nI9ikUiNpPAYTjM8L7catV1FZ6efhw5vO",
-      "name": "Omanshi",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknKkRD3WyFuS4N6AgzcnwqTC7bM8PQBm9le0VG",
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798129646/divyansh-jamwal.webp",
       "name": "Divyansh",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
+      "position": "Co-Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/divyansh-v15-06",
+      "linkedin": "https://www.linkedin.com/in/divyansh-jamwal-95401b341?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "blockchain ,cloud ,devops non tech :pr and marketing"
     },
     {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknahER448qZV7ULz8bG4FnwyBghkOrDje0WA3p",
-      "name": "Saumya Jaiswal",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128906/team/year-3/prashant-bahuguna.jpg",
+      "name": "Prashant Bahuguna",
+      "position": "Web Dev Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/devprashant19",
+      "linkedin": "https://www.linkedin.com/in/prashant-bahuguna19",
+      "skills": "Tech and non tech"
     },
     {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknyjtuaHgzDAKlJ7MrpaL1oHFGPidm90Xbhqgc",
-      "name": "Prashant Thakur",
-      "position": "Executive Member",
-      "category": "Blockchain Team",
-      "year": "Year 2",
-      "github": "https://github.com/danielreed",
-      "linkedin": "https://linkedin.com/in/danielreed"
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798129646/omanshi-rajpurohit.webp",
+      "name": "Omanshi",
+      "position": "PR & Outreach Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/OmanshiRaj",
+      "linkedin": "https://www.linkedin.com/in/omanshi-rajpurohit-662953367/",
+      "skills": "Tech-Web Development Non tech- PR"
     },
     {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn9Ul2ZUCUV5GTupbXJImzZ30kFalfACwKB1DR",
-      "name": "Puneet Yadav",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128895/team/year-3/atul-koundal.jpg",
+      "name": "Atul Koundal",
+      "position": "Media&Marketing Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/Atul-Koundal",
+      "linkedin": "https://www.linkedin.com/in/atul-koundal-396185328",
+      "skills": "Tech-Blockchain,DevOps / Cloud"
     },
     {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknvhtiVoe0VcO7zuFfCtMpe61jyU3rR4YmJB2n",
-      "name": "Kritika",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobknQeukV1rFzHAe0o3mlfNtGV7JZE9KWnqpOwk5",
-      "name": "Harsh Bhushan",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
-      "github": "",
-      "linkedin": ""
-    },
-    {
-      "image": "https://fyv51nxvng.ufs.sh/f/HcwcjQbuobkn9JUZV1CUV5GTupbXJImzZ30kFalfACwKB1DR",
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131210/parthivi-pradhan.webp",
       "name": "Parthivi Pradhan",
-      "position": "Executive Member",
-      "category": "",
-      "year": "Year 2",
+      "position": "GDGoC Organizer",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/parthivipradhan",
+      "linkedin": "https://www.linkedin.com/in/parthivi-pradhan-aba260322/",
+      "skills": "Tech-Blockchain, AI ML, Non Tech- PR, Outreach and Marketing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128902/team/year-3/kritika.jpg",
+      "name": "Kritika Bhandari",
+      "position": "Core member",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/KritikaBhandari",
+      "linkedin": "https://www.linkedin.com/in/kritika-bhandari-a6abb0327/",
+      "skills": "Tech: Hardware ,AI ,Data Analytics ,UI/UX  ; Non Tech: Graphics ,Digital art"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798129646/pradyuman-sharma.webp",
+      "name": "Pradyuman Sharma",
+      "position": "Open Source Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/Pradyuman-aviator",
+      "linkedin": "https://www.linkedin.com/in/pradyuman-sharma-01832631b/",
+      "skills": "Tech and non tech"
+    },
+    {
+      "image": "",
+      "name": "Sarthak Sharma",
+      "position": "Core member",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/sarthak9291",
+      "linkedin": "",
+      "skills": "Tech- Web Development,DevOps / Cloud , Non Tech- Marketing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128908/team/year-3/puneet-yadav.jpg",
+      "name": "Puneet Yadav",
+      "position": "Core member",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/puneetnith28",
+      "linkedin": "https://www.linkedin.com/in/puneet-yadav-541166325",
+      "skills": "Tech- Web Developement, Open Source"
+    },
+    {
+      "image": "",
+      "name": "Zulikha Banoo",
+      "position": "Core member",
+      "category": "Leadership",
+      "year": "3rd Year",
       "github": "",
-      "linkedin": ""
+      "linkedin": "",
+      "skills": "tech - web development, UI/UX Non-tech Graphic design"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798129646/daksh.webp",
+      "name": "Daksh",
+      "position": "Co-Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/Dakshhhhh-ops",
+      "linkedin": "",
+      "skills": "Tech-AI/ML, Non-Tech- marketing, ui/ux"
+    },
+    {
+      "image": "",
+      "name": "Somya Verma",
+      "position": "Core member",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/somya7verma",
+      "linkedin": "https://www.linkedin.com/in/somya-verma-nith/",
+      "skills": "Tech: Web Dev, Hardware, UI/UX non-tech: Graphic Design"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128898/team/year-3/harsh-bhushan-pathak.jpg",
+      "name": "Harsh Bhushan Pathak",
+      "position": "GDGoC Organizer",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/harshbpathak",
+      "linkedin": "https://www.linkedin.com/in/harshbpathak/",
+      "skills": "Tech: AI/ML , Web Development"
+    },
+    {
+      "image": "",
+      "name": "Shlok Goyal",
+      "position": "App Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "https://github.com/Shlok1729",
+      "linkedin": "https://www.linkedin.com/in/shlok-goyal/",
+      "skills": "Tech : App / Web Dev , Ai/Ml , Non-Tech : PR and Outreach"
+    },
+    {
+      "image": "",
+      "name": "Prashant Thakur",
+      "position": "Blockchain Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "",
+      "name": "Raman Bansal",
+      "position": "AI/ML Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "",
+      "name": "Mridul Ahluwalia",
+      "position": "Hardware Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "",
+      "name": "Kshitij Chauhan",
+      "position": "UI/UX Lead",
+      "category": "Leadership",
+      "year": "3rd Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128912/team/year-2/adarsh-babu.jpg",
+      "name": "Adarsh Babu",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/adarshhbabu",
+      "linkedin": "https://www.linkedin.com/in/adarshhbabu/",
+      "skills": "BLOCKCHAIN  + VID EDITING"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128938/team/year-2/mridul.jpg",
+      "name": "Mridul Gupta",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/DevForge255",
+      "linkedin": "https://www.linkedin.com/in/mridul-gupta-bb3060387/",
+      "skills": "Tech"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128922/team/year-2/deepak.jpg",
+      "name": "Deepak Negi",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/DeepakNegi13",
+      "linkedin": "https://www.linkedin.com/in/deepak-negi-6871743a2/",
+      "skills": "Web Development  + AI /ml"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128927/team/year-2/gauri.jpg",
+      "name": "Gauri",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/gaurijaiswal3001",
+      "linkedin": "https://www.linkedin.com/in/gauri-jaiswal-a65a63381",
+      "skills": "Web Development + Design"
+    },
+    {
+      "image": "",
+      "name": "Dyuman Tekchandani",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/dyuman2007",
+      "linkedin": "https://www.linkedin.com/in/dyuman-tekchandani-224a0837b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "ui/ux + vid editing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128951/team/year-2/tirth.jpg",
+      "name": "Tirth Pansariya",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/TirthPansariya21",
+      "linkedin": "https://www.linkedin.com/in/tirth-pansariya-a35aa0381?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "Web-dev + Content writing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128924/team/year-2/dheeraj.jpg",
+      "name": "Dheeraj",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/dheerajxv",
+      "linkedin": "https://www.linkedin.com/in/dheeraj-kumar-53b55b34b/",
+      "skills": "WEB DEV + PR"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128948/team/year-2/shubham-sharma.png",
+      "name": "Shubham Sharma",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/shubhfront",
+      "linkedin": "https://www.linkedin.com/in/shubhfront",
+      "skills": "AI/ML + Design"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128950/team/year-2/tanishka-aggarwal.jpg",
+      "name": "Tanishka Aggarwal",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/tanishkaa9010-code",
+      "linkedin": "https://www.linkedin.com/in/tanishka-aggarwal-621a96382?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "AI/ML+ design"
+    },
+    {
+      "image": "",
+      "name": "Shubham Dhiman",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/shubham2525dhiman-cyber",
+      "linkedin": "https://www.linkedin.com/in/shubham-dhiman-092619382?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "web dev + pr"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128955/team/year-2/yeshika.jpg",
+      "name": "Yeshika",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/yeshikamalhotra",
+      "linkedin": "https://www.linkedin.com/in/yeshika-malhotra",
+      "skills": "AI/ML + pr"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128921/team/year-2/ashish.jpg",
+      "name": "Ashish",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/ashishkumarjaiswal999",
+      "linkedin": "https://www.linkedin.com/in/ashish-kumar-jaiswal-70196a385/",
+      "skills": "web dev + pr"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128931/team/year-2/karmveer.jpg",
+      "name": "Karmveer Singh",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/KarmveerSingh18",
+      "linkedin": "https://www.linkedin.com/in/karmveer-singh-8a3b4a379",
+      "skills": "Tech - Web dev,Blockchain Non tech - PR"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128919/team/year-2/aryan-gupta.jpg",
+      "name": "Aryan Gupta",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/aryan1234-l",
+      "linkedin": "www.linkedin.com/in/aryan-gupta-9aa91221a",
+      "skills": "Web Dev, AI/ML, Cybersec, PR"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128949/team/year-2/simran.jpg",
+      "name": "Simran",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/siimran-27",
+      "linkedin": "https://www.linkedin.com/in/simran-678a603a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+      "skills": "Web dev +PR"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128915/team/year-2/aditya-sharma.jpg",
+      "name": "Aditya",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/itzzadi04",
+      "linkedin": "https://www.linkedin.com/in/aditya-sharma-340773371/",
+      "skills": "Web dev +PR"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128943/team/year-2/rijul.jpg",
+      "name": "Rijul Kaundal",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/IR0NTAIL",
+      "linkedin": "https://www.linkedin.com/in/rijul-kaundal-a941a1399?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "AI/ML , Creative designing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128940/team/year-2/nehin-binu.jpg",
+      "name": "Nehin Binu",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/Nehinn",
+      "linkedin": "https://www.linkedin.com/in/nehin-binu-a27900367/",
+      "skills": "Blockchain + PR"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128934/team/year-2/mahesh-thakur.jpg",
+      "name": "Mahesh Thakur",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/maheshthakur03-a11y",
+      "linkedin": "https://www.linkedin.com/in/mahesh-thakur-060841412?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "Web Dev + Design"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128939/team/year-2/muskan.jpg",
+      "name": "Muskan Thakur",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/muskan413",
+      "linkedin": "https://www.linkedin.com/in/muskan-thakur-545aa4385/",
+      "skills": "web dev +cybersec +script writing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128932/team/year-2/khem-agrawal.jpg",
+      "name": "Khem Agrawal",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/khemagrawal01",
+      "linkedin": "https://www.linkedin.com/in/khem-agrawal-457095362?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "Web Dev+Video Editing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128944/team/year-2/sahu.jpg",
+      "name": "Parth Sahu",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/SahuParth2246",
+      "linkedin": "https://www.linkedin.com/in/parth-sahu-60a7a2382/",
+      "skills": "web Dev + pr"
+    },
+    {
+      "image": "",
+      "name": "Samar Puri",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/spuri9171-sys",
+      "linkedin": "https://www.linkedin.com/in/samar-puri-a6b0b6289/",
+      "skills": "Web dev + design"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128953/team/year-2/vansh.jpg",
+      "name": "Vansh Chauhan",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/VanshChauhan146",
+      "linkedin": "https://www.linkedin.com/in/vansh-chauhan-69545a368",
+      "skills": "Web Dev+ Content Creation"
+    },
+    {
+      "image": "",
+      "name": "Piyush Jha",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/Leibnitz28",
+      "linkedin": "https://www.linkedin.com/in/piyush-jha-080b4b367?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      "skills": "AI/ML+Design"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128917/team/year-2/anushka.jpg",
+      "name": "Anushka Chaudhary",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/Anushka3612",
+      "linkedin": "https://www.linkedin.com/in/anushka-chaudhary-125aa33a9?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      "skills": "Web Dev, AI/ML, Graphic designing and Video editing"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128936/team/year-2/mishty.jpg",
+      "name": "Mishty",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "https://github.com/mish-3000",
+      "linkedin": "https://www.linkedin.com/in/mishtypanchal?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": "webdev. ai/ml"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128946/team/year-2/shivansh.jpg",
+      "name": "Shivansh",
+      "position": "Executive",
+      "category": "Executives",
+      "year": "2nd Year",
+      "github": "http://github.com/shivanshpathak95",
+      "linkedin": "https://www.linkedin.com/in/shivansh-pathak-90257a370/",
+      "skills": "web dev"
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131968/team/year-1/samksh.webp",
+      "name": "Samksh",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131960/team/year-1/manav.jpg",
+      "name": "Manav Hans",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "",
+      "linkedin": "https://www.linkedin.com/in/manav-hans-48a3ab376",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131949/team/year-1/ashutosh.jpg",
+      "name": "Ashutosh",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/Ashutoshv-droid",
+      "linkedin": "https://www.linkedin.com/in/ashutosh-b0b015441?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131977/team/year-1/vaishali.jpg",
+      "name": "Vaishali",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/VAISHALI-KASHIV",
+      "linkedin": "https://www.linkedin.com/in/vaishali-kashiv-ab1937456/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131980/team/year-1/zehra.jpg",
+      "name": "Zehra",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/zehrafatimafzd12-wq",
+      "linkedin": "https://www.linkedin.com/in/zehra-fatima-32a05a441/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131941/team/year-1/adarsh-kashyap.jpg",
+      "name": "Adarsh Kashyap",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/adarshmh4128-create",
+      "linkedin": "https://www.linkedin.com/in/adarsh-kashyap-9b1526425",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131964/team/year-1/nitin.jpg",
+      "name": "Nitin",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131966/team/year-1/samksh-jaryal.jpg",
+      "name": "Samksh Jaryal",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/samksh-dot",
+      "linkedin": "https://www.linkedin.com/in/samksh-jaryal-25318b424/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131972/team/year-1/sushil.jpg",
+      "name": "Sushil",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131946/team/year-1/amarjit.jpg",
+      "name": "Amarjit Verma",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/amarjitvermanith",
+      "linkedin": "https://www.linkedin.com/in/amarjit-verma/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131959/team/year-1/lakshita.jpg",
+      "name": "Lakshita Karakoti",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/LakshitaKarakoti",
+      "linkedin": "https://www.linkedin.com/in/lakshita-karakoti-12b800440/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131951/team/year-1/faraz.png",
+      "name": "Faraz",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/Faraz-1430",
+      "linkedin": "www.linkedin.com/in/mohammad-faraz-977045393",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131955/team/year-1/jyotsna.jpg",
+      "name": "Jyotsna",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/codewgj",
+      "linkedin": "https://www.linkedin.com/in/jyotsna-tard-668b74453/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131950/team/year-1/devina.jpg",
+      "name": "Devina",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/Devina370",
+      "linkedin": "https://www.linkedin.com/in/devina-guleria-8b953b369/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131956/team/year-1/kanika.png",
+      "name": "Kanika Jain",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/kanikajain07430",
+      "linkedin": "https://www.linkedin.com/in/kanika-jain-107894441/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131979/team/year-1/vanshika.jpg",
+      "name": "Vanshika",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/VanshikaSharma3579?tab=repositories",
+      "linkedin": "https://www.linkedin.com/in/vanshika-sharma-81490643b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131947/team/year-1/anshita.jpg",
+      "name": "Anshita",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/Anshita-C",
+      "linkedin": "www.linkedin.com/in/anshita-chhabra",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131953/team/year-1/joshika.jpg",
+      "name": "Joshika Sood",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131974/team/year-1/trisha.jpg",
+      "name": "Trisha",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/trishasharma0108",
+      "linkedin": "www.linkedin.com/in/trisha-sharma-a67467441",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131969/team/year-1/sanskriti.jpg",
+      "name": "Sanskriti Nautiyal",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/sans-nautiyal",
+      "linkedin": "https://www.linkedin.com/in/sanskriti-nautiyal-b26120441",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131961/team/year-1/manmeet.png",
+      "name": "Manmeet Singh",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/mannatstarr",
+      "linkedin": "https://www.linkedin.com/in/manmeet-singh-136ba3344?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131952/team/year-1/joshan.jpg",
+      "name": "Joshan Gnana Amuthan",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "",
+      "linkedin": "",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131943/team/year-1/akshit.jpg",
+      "name": "Akshit",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/akshitlovescoding",
+      "linkedin": "linkedin.com/in/akshit-3803b1432",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131957/team/year-1/keshav.png",
+      "name": "Keshav",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/keshavmax3",
+      "linkedin": "https://www.linkedin.com/in/keshav-rana-4a05b5441/",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131974/team/year-1/tellen.jpg",
+      "name": "Tellen John",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "",
+      "linkedin": "https://www.linkedin.com/in/tellen-john-5913b7436",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131965/team/year-1/prince.jpg",
+      "name": "Prince",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/princelavaniya26-svg",
+      "linkedin": "https://www.linkedin.com/in/prince-l-2310b13a2?utm",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131945/team/year-1/alakh.jpg",
+      "name": "Alakh Mishra",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/Alakh-Mishra-20",
+      "linkedin": "https://www.linkedin.com/in/alakh-mishra-85195137a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": ""
+    },
+    {
+      "image": "",
+      "name": "Sarthak Singh",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/26bcs101",
+      "linkedin": "https://www.linkedin.com/in/sarthak-singh-492593441/?lipi=urn%3Ali%3Apage%3Ap_mwlite_feed%3BwXkuemi2Q6G6vcQn44NLxw%3D%3D",
+      "skills": ""
+    },
+    {
+      "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798131971/team/year-1/srijan.jpg",
+      "name": "Srijan",
+      "position": "Volunteer",
+      "category": "Volunteers",
+      "year": "1st Year",
+      "github": "https://github.com/srijansrj",
+      "linkedin": "https://www.linkedin.com/in/srijan-2096a3436?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "skills": ""
     }
   ]
 }
+
+
+

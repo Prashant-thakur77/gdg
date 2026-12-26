@@ -1,14 +1,42 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import teamData from "@/public/assets/team-data.json";
 import { TEAM_SIZE } from "@/app/data/chapter";
-import { CONTAINER, Eyebrow, SECTION, SectionHeading, TEXT_LINK } from "../primitives";
+import {
+  CONTAINER,
+  Eyebrow,
+  SECTION,
+  SectionHeading,
+  TEXT_LINK,
+} from "../primitives";
 
 const members = teamData.teamMembers;
-// 11 faces + one "+N" tile = 12 tiles: 3 rows of 4 on mobile, 2 rows of 6 above that
-const preview = members.filter((m) => m.image).slice(0, 11);
-const remaining = TEAM_SIZE - preview.length;
+
+// Three main GDGoC organisers
+const organisers = members
+  .filter((m) => m.position?.trim().toLowerCase() === "gdgoc organizer")
+  .slice(0, 3);
+
+// Twelve position holders.
+// Excludes organisers and ordinary core members.
+const positionHolders = members
+  .filter((m) => {
+    const position = m.position?.trim().toLowerCase();
+
+    return (
+      position &&
+      position !== "gdgoc organizer" &&
+      position !== "core member" &&
+      position !== "executive" &&
+      position !== "volunteer"
+    );
+  })
+  .slice(0, 12);
+
+// Default image for members without photographs
+const DEFAULT_IMAGE = "/assets/default-profile.png";
 
 export function HomeTeam() {
   return (
@@ -20,80 +48,84 @@ export function HomeTeam() {
           color="yellow"
           title="The people behind GDG NITH"
           description={`${TEAM_SIZE} students who plan the events, mentor juniors and build in the open.`}
-          action={
-            <Link href="/team" className={TEXT_LINK}>
-              Meet the full team
-              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          }
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          {/* Campus lead */}
-          <figure
-            data-reveal
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card sm:flex-row lg:col-span-5"
-          >
-            <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-muted sm:aspect-auto sm:w-48 lg:w-44 xl:w-52">
-              <Image
-                src="/assets/soham.jpeg"
-                alt="Soham Juneja"
-                fill
-                sizes="(min-width: 640px) 208px, 100vw"
-                className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.06]"
-              />
-            </div>
-            <div className="flex flex-col justify-between gap-6 p-6">
-              <blockquote className="text-lg leading-relaxed text-foreground">
-                “Leadership is not about authority, it is about responsibility. Build people
-                first, technology will follow.”
-              </blockquote>
-              <figcaption>
-                <p className="font-semibold">Soham Juneja</p>
-                <Eyebrow color="blue" className="mt-1.5 text-[11px]">
-                  Campus Lead
-                </Eyebrow>
-              </figcaption>
-            </div>
-          </figure>
+        {/* Main Organisers */}
+        <div className="mt-12">
+          <Eyebrow color="blue" className="text-[11px]">
+            Main Organisers
+          </Eyebrow>
 
-          {/* Member wall */}
-          <div
-            data-reveal
-            style={{ "--i": 1 } as React.CSSProperties}
-            className="rounded-2xl border border-border bg-card p-6 lg:col-span-7"
-          >
-            <Eyebrow color="green" className="text-[11px]">
-              Core team
-            </Eyebrow>
-            <ul className="mt-5 grid grid-cols-4 gap-3 sm:grid-cols-6">
-              {preview.map((m) => (
-                <li
-                  key={m.name}
-                  data-cursor={m.name}
-                  className="group relative aspect-square overflow-hidden rounded-xl bg-muted transition-[border-radius] duration-500 [transition-timing-function:var(--ease-out-expo)] hover:rounded-[50%]"
+          <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {organisers.map((m, index) => (
+              <li
+                key={m.name}
+                data-reveal
+                style={{ "--i": index } as React.CSSProperties}
+                className="group overflow-hidden rounded-2xl border border-border bg-card"
+              >
+                <div
+                 className="relative aspect-[4/3] overflow-hidden bg-muted"
                 >
                   <Image
-                    src={m.image}
+                    src={m.image || DEFAULT_IMAGE}
                     alt={m.name}
                     fill
-                    sizes="(min-width: 1024px) 100px, (min-width: 640px) 16vw, 25vw"
+                    sizes="(min-width: 640px) 33vw, 100vw"
                     className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-110"
                   />
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/team"
-                  className="flex aspect-square items-center justify-center rounded-xl border border-dashed border-border text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
-                  aria-label={`See all ${TEAM_SIZE} team members`}
-                >
-                  +{remaining}
-                </Link>
+                </div>
+
+                <div className="p-5">
+                  <p className="font-semibold text-foreground">
+                    {m.name}
+                  </p>
+                  <Eyebrow color="blue" className="mt-1.5 text-[11px]">
+                    {m.position}
+                  </Eyebrow>
+                </div>
               </li>
-            </ul>
+            ))}
+          </ul>
+        </div>
+
+        {/* core team */}
+        <div className="mt-14" data-reveal>
+          <Eyebrow color="green" className="text-[11px]">
+            Core Team
+          </Eyebrow>
+
+          <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {positionHolders.map((m, index) => (
+              <li
+                key={m.name}
+                data-cursor={m.name}
+                data-reveal
+                style={{ "--i": index } as React.CSSProperties}
+                className="group relative aspect-square overflow-hidden rounded-xl bg-muted transition-[border-radius] duration-500 [transition-timing-function:var(--ease-out-expo)] hover:rounded-[50%]"
+              >
+                <Image
+                  src={m.image || DEFAULT_IMAGE}
+                  alt={m.name}
+                  fill
+                  sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 50vw"
+                  className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-110"
+                />
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex justify-end">
+            <Link href="/team" className={TEXT_LINK}>
+              Meet the full team
+              <ArrowRight
+                aria-hidden
+                className="size-4 transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
           </div>
         </div>
+
       </div>
     </section>
   );
