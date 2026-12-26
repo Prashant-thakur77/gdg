@@ -11,6 +11,7 @@ interface TeamMember {
   name: string;
   position: string;
   category?: string;
+  skills?: string;
   year?: string;
   description?: string;
   github?: string;
@@ -111,16 +112,30 @@ const TeamSelector: React.FC = () => {
     fetchTeamData();
   }, []);
 
-  // Year order for sorting
-  const yearOrder = { "Year 4": 1, "Year 3": 2, "Year 2": 3, "Year 1": 4 };
+  // Role hierarchy for sorting under Leadership
+  const getLeadershipRank = (position?: string) => {
+    const pos = (position || "").toLowerCase();
+    if (pos.includes("organizer") || pos.includes("organiser")) return 1;
+    if (pos.includes("co-lead")) return 2;
+    if (pos.includes("lead")) return 3;
+    if (pos.includes("core member")) return 4;
+    return 5;
+  };
 
-  const sortedTeamMembers = [...teamMembers].sort(
-    (a, b) =>
+  // Year order for sorting within the same tier
+  const yearOrder = { "4th Year": 1, "3rd Year": 2, "2nd Year": 3, "1st Year": 4 };
+
+  const sortedTeamMembers = [...teamMembers].sort((a, b) => {
+    const rankDiff = getLeadershipRank(a.position) - getLeadershipRank(b.position);
+    if (rankDiff !== 0) return rankDiff;
+
+    return (
       (yearOrder[a.year as keyof typeof yearOrder] || 5) -
       (yearOrder[b.year as keyof typeof yearOrder] || 5)
-  );
+    );
+  });
 
-  const filteredMembers = sortedTeamMembers.filter(member => {
+  const filteredMembers = sortedTeamMembers.filter((member) => {
     if (member.category === activeCategory) return true;
 
     // Fallback logic for when JSON categories are empty:
@@ -139,6 +154,56 @@ const TeamSelector: React.FC = () => {
 
     return false;
   });
+
+  const leadershipSections =
+    activeCategory === "Leadership"
+      ? [
+          {
+            title: "Organisers",
+            members: filteredMembers.filter(
+              (m) => getLeadershipRank(m.position) === 1
+            ),
+          },
+          {
+            title: "Position Holders",
+            members: filteredMembers.filter((m) => {
+              const rank = getLeadershipRank(m.position);
+              return rank === 2 || rank === 3;
+            }),
+          },
+          {
+            title: "Core Members",
+            members: filteredMembers.filter(
+              (m) => getLeadershipRank(m.position) === 4
+            ),
+          },
+        ].filter((section) => section.members.length > 0)
+      : [];
+
+  const renderMemberCard = (member: TeamMember, index: number) => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.25, ease: "easeOut", delay: Math.min(index * 0.03, 0.25) }}
+      key={`${member.name}-${member.position}`}
+      className="flex justify-center shrink-0 w-full sm:w-[250px]"
+    >
+      <ProfileCard
+        image={member.image}
+        name={member.name}
+        position={member.position}
+        category={member.category}
+        year={member.year}
+        description={member.description}
+        github={member.github}
+        linkedin={member.linkedin}
+        instagram={member.instagram}
+        x={member.x || member.twitter}
+        index={index}
+      />
+    </motion.div>
+  );
 
   const safeMembers = [...sortedTeamMembers, ...sortedTeamMembers, ...sortedTeamMembers, ...sortedTeamMembers];
 
@@ -228,33 +293,32 @@ const TeamSelector: React.FC = () => {
             <p className="text-center text-neutral-500 dark:text-neutral-400 text-lg">
               Loading team members...
             </p>
+          ) : activeCategory === "Leadership" ? (
+            <div className="w-full space-y-16">
+              {leadershipSections.map((section) => (
+                <section key={section.title} className="w-full">
+                  <div className="mb-8 text-center">
+                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+                      {section.title}
+                    </h2>
+                    <div className="mx-auto mt-2.5 h-1 w-16 rounded-full bg-[#4285F4]" />
+                  </div>
+                  <motion.div className="flex flex-wrap justify-center w-full gap-6 sm:gap-8 lg:gap-10">
+                    <AnimatePresence mode="popLayout">
+                      {section.members.map((member, index) =>
+                        renderMemberCard(member, index)
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                </section>
+              ))}
+            </div>
           ) : (
             <motion.div className="flex flex-wrap justify-center w-full gap-6 sm:gap-8 lg:gap-10">
               <AnimatePresence mode="popLayout">
-                {filteredMembers.map((member, index) => (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.25, ease: "easeOut", delay: Math.min(index * 0.03, 0.25) }}
-                    key={`${member.name}-${member.position}`}
-                    className="flex justify-center shrink-0 w-full sm:w-[250px]"
-                  >
-                    <ProfileCard
-                      image={member.image}
-                      name={member.name}
-                      position={member.position}
-                      category={member.category}
-                      year={member.year}
-                      description={member.description}
-                      github={member.github}
-                      linkedin={member.linkedin}
-                      instagram={member.instagram}
-                      x={member.x || member.twitter}
-                      index={index}
-                    />
-                  </motion.div>
-                ))}
+                {filteredMembers.map((member, index) =>
+                  renderMemberCard(member, index)
+                )}
               </AnimatePresence>
             </motion.div>
           )}
