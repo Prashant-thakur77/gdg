@@ -1,7 +1,7 @@
 {
   "teamMembers": [
     {
-      "image": "",
+      "image": "https://res.cloudinary.com/jdfay1ml/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/soham",
       "name": "Soham Juneja",
       "position": "GDGoC Organizer",
       "category": "Leadership",
@@ -200,6 +200,46 @@
       "linkedin": "",
       "skills": ""
     },
+  {
+    "image": "https://res.cloudinary.com/jdfay1ml/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/Saumya_Jaiswal",
+    "name": "Saumya Jaiswal",
+    "position": "Core member",
+    "category": "Leadership",
+    "year": "3rd Year",
+    "github": "",
+    "linkedin": "",
+    "skills": ""
+  },
+  {
+    "image": "",
+    "name": "Bhavya Aggarwal",
+    "position": "Core member",
+    "category": "Leadership",
+    "year": "3rd Year",
+    "github": "",
+    "linkedin": "",
+    "skills": ""
+  },
+    {
+    "image": "https://res.cloudinary.com/jdfay1ml/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/Tanuj",
+    "name": "Tanuj",
+    "position": "Core member",
+    "category": "Leadership",
+    "year": "3rd Year",
+    "github": "https://github.com/Tanuj-v14",
+    "linkedin": "https://www.linkedin.com/in/tanujverma14?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "skills": "Tech : Hardware, IoT. Non-tech : Graphic design"
+  },
+  {
+    "image": "https://res.cloudinary.com/jdfay1ml/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/Shardul_Sharma",
+    "name": "Shardul Sharma",
+    "position": "Core member",
+    "category": "Leadership",
+    "year": "3rd Year",
+    "github": "https://github.com/ShardulSharma23",
+    "linkedin": "https://www.linkedin.com/in/shardul-sharma-70318529b/",
+    "skills": "Tech: Web Developement, DevOps, Non-Tech: Graphic Design and Digital art"
+  },
     {
       "image": "https://res.cloudinary.com/dzk3zgcxy/image/upload/f_auto,q_auto,c_fill,g_face,w_500,h_760/v1798128912/team/year-2/adarsh-babu.jpg",
       "name": "Adarsh Babu",

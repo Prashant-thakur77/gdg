@@ -165,26 +165,26 @@ const TeamSelector: React.FC = () => {
   const leadershipSections =
     activeCategory === "Leadership"
       ? [
-          {
-            title: "Organisers",
-            members: filteredMembers.filter(
-              (m) => getLeadershipRank(m.position) === 1
-            ),
-          },
-          {
-            title: "Position Holders",
-            members: filteredMembers.filter((m) => {
-              const rank = getLeadershipRank(m.position);
-              return rank === 2 || rank === 3;
-            }),
-          },
-          {
-            title: "Core Members",
-            members: filteredMembers.filter(
-              (m) => getLeadershipRank(m.position) === 4
-            ),
-          },
-        ].filter((section) => section.members.length > 0)
+        {
+          title: "Organisers",
+          members: filteredMembers.filter(
+            (m) => getLeadershipRank(m.position) === 1
+          ),
+        },
+        {
+          title: "Position Holders",
+          members: filteredMembers.filter((m) => {
+            const rank = getLeadershipRank(m.position);
+            return rank === 2 || rank === 3;
+          }),
+        },
+        {
+          title: "Core Members",
+          members: filteredMembers.filter(
+            (m) => getLeadershipRank(m.position) === 4
+          ),
+        },
+      ].filter((section) => section.members.length > 0)
       : [];
 
   const renderMemberCard = (member: TeamMember, index: number) => (
