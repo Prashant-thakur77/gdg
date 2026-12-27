@@ -135,25 +135,32 @@ const TeamSelector: React.FC = () => {
     );
   });
 
-  const filteredMembers = sortedTeamMembers.filter((member) => {
-    if (member.category === activeCategory) return true;
+  const filteredMembers = sortedTeamMembers
+    .filter((member) => {
+      if (member.category === activeCategory) return true;
 
-    // Fallback logic for when JSON categories are empty:
-    if (!member.category || member.category === "") {
-      const pos = member.position?.toLowerCase() || "";
-      if (activeCategory === "Leadership") {
-        if (pos.includes("lead") && !pos.includes("executive")) return true;
+      // Fallback logic for when JSON categories are empty:
+      if (!member.category || member.category === "") {
+        const pos = member.position?.toLowerCase() || "";
+        if (activeCategory === "Leadership") {
+          if (pos.includes("lead") && !pos.includes("executive")) return true;
+        }
+        if (activeCategory === "Executives") {
+          if (pos.includes("executive")) return true;
+        }
+        if (activeCategory === "Volunteers") {
+          if (pos.includes("volunteer")) return true;
+        }
       }
-      if (activeCategory === "Executives") {
-        if (pos.includes("executive")) return true;
-      }
-      if (activeCategory === "Volunteers") {
-        if (pos.includes("volunteer")) return true;
-      }
-    }
 
-    return false;
-  });
+      return false;
+    })
+    .sort((a, b) => {
+      if (activeCategory === "Executives" || activeCategory === "Volunteers") {
+        return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+      }
+      return 0;
+    });
 
   const leadershipSections =
     activeCategory === "Leadership"

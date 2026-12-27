@@ -76,7 +76,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
 
   return (
     <div
-      className="relative w-full max-w-[320px] h-[420px] sm:max-w-[250px] sm:h-[380px] select-none cursor-pointer"
+      className="relative w-full max-w-[190px] h-[270px] sm:max-w-[250px] sm:h-[380px] select-none cursor-pointer"
       style={{ perspective: "1000px" }}
       onClick={() => setIsFlipped((prev) => !prev)}
     >
@@ -130,10 +130,10 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
 
           {/* Bottom Row: Name, Role & Description */}
           <div className="relative z-10 text-left pointer-events-none">
-            <h2 className="text-xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
+            <h2 className="text-base sm:text-xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
               {name}
             </h2>
-            <p className={`text-xs font-semibold ${roleColor} mt-0.5 drop-shadow-sm`}>
+            <p className={`text-[11px] sm:text-xs font-semibold ${roleColor} mt-0.5 drop-shadow-sm`}>
               {position || category || (year ? `${year} Member` : "Core Team Member")}
             </p>
             {description && (
@@ -180,7 +180,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
           {/* Center Info: Round Avatar + Name + Position + Social Tiles */}
           <div className="relative z-10 flex flex-col items-center justify-center my-auto text-center px-1">
             {/* Small circular avatar */}
-            <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-red-500/80 shadow-lg mb-2 bg-neutral-800 pointer-events-none">
+            <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-red-500/80 shadow-lg mb-2 bg-neutral-800 pointer-events-none">
               {image ? (
                 <img src={image} alt={name} className="w-full h-full object-cover object-top" />
               ) : (
@@ -190,15 +190,15 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
               )}
             </div>
 
-            <h3 className="text-lg font-black text-white tracking-tight leading-tight mb-0.5 pointer-events-none">
+            <h3 className="text-base sm:text-lg font-black text-white tracking-tight leading-tight mb-0.5 pointer-events-none">
               {name}
             </h3>
-            <p className="text-[11px] font-semibold text-red-400 mb-4 pointer-events-none">
+            <p className="text-[11px] font-semibold text-red-400 mb-3 sm:mb-4 pointer-events-none">
               {position || category || "Core Team"}
             </p>
 
             {/* Social Media Tiles */}
-            <div className="flex items-center justify-center gap-2.5 w-full">
+            <div className="flex items-center justify-center gap-2 sm:gap-2.5 w-full">
               {/* GitHub */}
               {githubUrl ? (
                 <a
@@ -206,18 +206,18 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-neutral-900 border border-white/20 hover:border-white/50 hover:scale-110 shadow-md shadow-black/50 transition-all cursor-pointer"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white bg-neutral-900 border border-white/20 hover:border-white/50 hover:scale-110 shadow-md shadow-black/50 transition-all cursor-pointer"
                   title="GitHub"
                 >
-                  <FaGithub className="w-4 h-4" />
+                  <FaGithub className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
               ) : (
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-neutral-900 border border-white/20 shadow-md shadow-black/50 opacity-90 cursor-default"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white bg-neutral-900 border border-white/20 shadow-md shadow-black/50 opacity-90 cursor-default"
                   title="GitHub"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <FaGithub className="w-4 h-4" />
+                  <FaGithub className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               )}
 
@@ -228,18 +228,18 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-[#0A66C2] hover:scale-110 shadow-md shadow-blue-600/30 transition-transform cursor-pointer"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white bg-[#0A66C2] hover:scale-110 shadow-md shadow-blue-600/30 transition-transform cursor-pointer"
                   title="LinkedIn"
                 >
-                  <FaLinkedinIn className="w-4 h-4" />
+                  <FaLinkedinIn className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
               ) : (
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-[#0A66C2] shadow-md shadow-blue-600/20 opacity-90 cursor-default"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white bg-[#0A66C2] shadow-md shadow-blue-600/20 opacity-90 cursor-default"
                   title="LinkedIn"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <FaLinkedinIn className="w-4 h-4" />
+                  <FaLinkedinIn className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               )}
 
@@ -250,18 +250,18 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:scale-110 shadow-md shadow-pink-600/30 transition-transform cursor-pointer"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:scale-110 shadow-md shadow-pink-600/30 transition-transform cursor-pointer"
                   title="Instagram"
                 >
-                  <FaInstagram className="w-4 h-4" />
+                  <FaInstagram className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
               ) : (
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] shadow-md shadow-pink-600/20 opacity-90 cursor-default"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] shadow-md shadow-pink-600/20 opacity-90 cursor-default"
                   title="Instagram"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <FaInstagram className="w-4 h-4" />
+                  <FaInstagram className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               )}
             </div>
